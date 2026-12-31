@@ -694,12 +694,12 @@ function genMing() {
     var real = KB.real && KB.real[c];
     var ai = KB.img && KB.img[c];
     var src = real || ai || null;
-    return { c: c, img: src, kind: real ? "真图" : ai ? "艺术示意" : "" };
+    return { c: c, img: src, kind: real ? "真图" : ai ? "艺术示意" : "未收·现代字占位" };
   });
   $("#mingTiles").innerHTML = MING.map(function (m) {
     return '<div class="mtile">' +
       (m.img ? '<img src="' + m.img + '" alt="' + esc(m.c) + '">' : '<div class="mfallback">' + esc(m.c) + "</div>") +
-      '<div class="mchar">' + esc(m.c) + (m.kind ? ' <sup class="mtag ' + (m.kind === "真图" ? "real" : "ai") + '">' + m.kind + "</sup>" : "") + "</div></div>";
+      '<div class="mchar">' + esc(m.c) + (m.kind ? ' <sup class="mtag ' + (m.kind === "真图" ? "real" : m.kind === "艺术示意" ? "ai" : "none") + '">' + m.kind + "</sup>" : "") + "</div></div>";
   }).join("");
   $("#mingOut").classList.remove("hidden");
 }
