@@ -202,18 +202,20 @@ function panelHtml() {
   if (activeTab === "evo") {
     if (!c.levels || !c.levels.length) return emptyPanel();
     var stages = c.levels.slice(0, 5).map(function (lv, i) {
-      var fig;
-      if (i === 0 && KB.svg[lv.svg]) fig = KB.svg[lv.svg];
-      else if (i === 0 && KB.img[c.char]) fig = '<img src="' + KB.img[c.char] + '" alt="oracle bone ' + esc(c.char) + '">';
+      var fig, rl = "";
+      if (i === 0 && KB.real && KB.real[c.char]) { fig = '<img src="' + KB.real[c.char] + '" alt="oracle bone ' + esc(c.char) + '">'; rl = '<sup class="rl">真图</sup>'; }
+      else if (i === 0 && KB.svg[lv.svg]) fig = KB.svg[lv.svg];
+      else if (i === 0 && KB.img[c.char]) { fig = '<img src="' + KB.img[c.char] + '" alt="oracle bone ' + esc(c.char) + '">'; rl = '<sup class="rl ai">艺术示意</sup>'; }
       else if (i === c.levels.length - 1 || /楷/.test(lv.stage || "")) fig = '<span class="glyph big">' + esc(c.char) + "</span>";
       else if (/隶/.test(lv.stage || "")) fig = '<span class="glyph" style="font-family:KaiTi,STKaiti,serif">' + esc(c.char) + "</span>";
       else fig = '<span class="glyph" style="font-family:KaiTi,STKaiti,serif;opacity:.75">' + esc(c.char) + "</span>";
       return '<div class="evo-stage" data-i="' + i + '"><div class="evo-fig">' + fig + "</div>" +
-        '<div class="st">' + esc(lv.stage || "") + "</div>" +
+        '<div class="st">' + esc(lv.stage || "") + rl + "</div>" +
         '<div class="md">' + esc(lv.meaning || "") + "</div>" +
         (lv.note ? '<div class="evo-note">' + esc(lv.note) + "</div>" : "") + "</div>";
     }).join("");
-    return '<div class="panel"><div class="evo-line">' + stages + '</div><div class="evo-play"><button class="btn btn-ghost btn-sm" onclick="ZLK.playEvo()">' + t("btn-replay") + "</button></div></div>";
+    var credit = (KB.real && KB.real[c.char]) ? '<div class="evo-credit">甲骨文字形为真图摹本 · 图源 oraclebone.org（CC BY-NC 4.0）</div>' : (c.levels[0] && (KB.img[c.char] || KB.svg[c.levels[0].svg]) ? '<div class="evo-credit">首帧字形为艺术示意；真图字源库已收录 ' + Object.keys(KB.real || {}).length + ' 字</div>' : "");
+    return '<div class="panel"><div class="evo-line">' + stages + '</div><div class="evo-play"><button class="btn btn-ghost btn-sm" onclick="ZLK.playEvo()">' + t("btn-replay") + "</button></div>" + credit + "</div>";
   }
   if (activeTab === "comp") {
     if (!c.comps || !c.comps.length) return emptyPanel();
