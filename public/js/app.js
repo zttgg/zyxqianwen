@@ -1,0 +1,500 @@
+/* 字里乾坤 v2 · 前端应用 */
+(function () {
+"use strict";
+
+var KB = { chars: [], svg: {}, img: {}, volName: {}, volNameEn: {} };
+var cur = null;          // 当前视图模型
+var lang = "zh";
+var chatHist = [];
+var evoTimer = null;
+
+var $ = function (s) { return document.querySelector(s); };
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (m) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
+  });
+}
+function toast(msg, ms) {
+  var t = $("#toast"); t.textContent = msg; t.classList.remove("hidden");
+  clearTimeout(t._h); t._h = setTimeout(function () { t.classList.add("hidden"); }, ms || 3200);
+}
+
+/* ================= i18n ================= */
+var I18N = {
+  zh: {
+    "nav-work": "解码工作台", "nav-lib": "汉字库", "nav-quiz": "文化测验", "nav-about": "关于作品", "nav-key": "模型密钥",
+    "hero-kicker": "一个汉字 · 一部文明史", "hero-h2": "把汉字讲给世界听",
+    "hero-sub": "输入任意汉字，AI 完成字形演变、构字理据、文化解码与中外对照，同步生成双语传播素材——为来华留学生与海外中文学习者而建。",
+    "hero-go": "解码", "stat1": "校订知识库", "stat2": "字形演变阶段", "stat3": "语言同步输出", "stat4": "任意汉字扩展",
+    "wk-kicker": "DECODER", "wk-title": "解码工作台", "wk-sub": "知识库字符即时呈现 · 其余字符由大模型实时解码",
+    "wk-empty": "在上方输入任意汉字，开始一次跨文化传播的解码之旅",
+    "lib-kicker": "LIBRARY", "lib-title": "主题字簇 · 汉字库", "lib-sub": "按「自然 · 器物 · 伦理 · 传播」四卷组织的校订知识库",
+    "qz-kicker": "QUIZ", "qz-title": "汉字文化小测", "qz-sub": "题目全部来自字源典故——适合课堂与文化交流活动",
+    "ab-kicker": "ABOUT", "ab-title": "关于作品",
+    "ab-h1": "它解决什么问题", "ab-p1": "传统字典止步于「读音+释义」。留学生认得「家」字，却不明白屋顶下为何有一头猪；知道「龙」字，却带着西方 dragon 的偏见。「认字」与「懂文化」之间的鸿沟，正是汉字国际传播的痛点。",
+    "ab-h2": "三层智能体架构", "ab-p2": "① 校订知识库层：30 字精校数据，含字形演变、部件理据与双语典故，演示零延迟；② 解码流水线层：分层提示工程驱动大模型输出九段式结构化 JSON，含字源校验与二次纠错；③ 传播伴学层：对话式追问 + 中外意象对照 + 传播素材一键生成。",
+    "ab-h3": "为国际传播原生设计", "ab-p3": "双语输出不是附加翻译，而是核心信息架构：每个字都产出「中外文化意象对照卡」，以学习者母文化为桥梁（龙/dragon、家/hearth、和/harmony）。可直接服务课堂、短视频与文化活动，让汉字故事走出去。",
+    "ab-h4": "参赛定位", "ab-p4": "一份作品、两赛通用：中国大学生计算机设计大赛国际生「汉学」赛道 + 传智杯全国大学生 AI 生产力挑战赛。团队由中外学生共同组成——产品为谁而建，就由谁来打磨。",
+    "foot": "本作品由中外学生团队创作 · 知识库参考《说文解字》及学界主流字源研究",
+    "md-title": "模型接入设置", "md-note": "作品使用阿里云百炼（通义千问）兼容接口。密钥仅保存在你自己的浏览器 localStorage，解码请求经服务端代理转发、不落盘不缓存。",
+    "md-model": "模型", "md-save": "保存", "md-clear": "清除", "md-get": "还没有 Key？去阿里云百炼免费获取 →",
+    "tab-evo": "字形演变", "tab-comp": "构字理据", "tab-story": "文化解码", "tab-cc": "中外对照", "tab-chat": "AI 追问", "tab-quiz": "一字一测",
+    "src-kb": "知识库校订", "src-llm": "大模型解码", "src-cache": "缓存命中", "src-hybrid": "知识库＋AI增强",
+    "btn-export": "生成传播卡片(PNG)", "btn-enhance": "AI 增强此字", "btn-replay": "重播演变动画",
+    "nokey": "该字符不在知识库中，需要先在右上角「模型密钥」中填入 API Key 才能实时解码。",
+    "cc-cn": "中国的意象", "cc-west": "海外的联想", "play": "播放",
+    "qz-next": "下一题 →", "qz-retry": "重新开始", "qz-score": "得分"
+  },
+  en: {
+    "nav-work": "Decoder", "nav-lib": "Library", "nav-quiz": "Quiz", "nav-about": "About", "nav-key": "API Key",
+    "hero-kicker": "ONE CHARACTER · ONE CIVILIZATION", "hero-h2": "Tell Hanzi to the World",
+    "hero-sub": "Enter any Chinese character: AI decodes its evolution, structure, cultural story and cross-cultural contrast — then generates bilingual outreach material.",
+    "hero-go": "Decode", "stat1": "Curated entries", "stat2": "Evolution stages", "stat3": "Languages at once", "stat4": "Any Hanzi",
+    "wk-kicker": "DECODER", "wk-title": "Decoding Studio", "wk-sub": "Curated characters instantly · all others decoded live by LLM",
+    "wk-empty": "Type a character above to begin a cross-cultural journey",
+    "lib-kicker": "LIBRARY", "lib-title": "Themed Character Library", "lib-sub": "Curated knowledge in four volumes: Nature · Artifacts · Virtues · Legacy",
+    "qz-kicker": "QUIZ", "qz-title": "Hanzi Culture Quiz", "qz-sub": "Every question comes from real character etymology",
+    "ab-kicker": "ABOUT", "ab-title": "About This Project",
+    "ab-h1": "The Problem", "ab-p1": "Dictionaries stop at pronunciation and meaning. An international student can read 家 yet not know why a pig lives under its roof; they know 龙 but carry a dragon bias. The gap between 'reading' and 'understanding culture' is exactly the pain point of global Hanzi outreach.",
+    "ab-h2": "Three-layer Agent Architecture", "ab-p2": "1) Curated KB: 30 scholarly-reviewed entries with evolution, component logic and bilingual stories — zero-latency demo. 2) Decoding pipeline: layered prompt engineering drives an LLM into a 9-section structured JSON with etymology grounding and a self-repair pass. 3) Outreach layer: follow-up chat, cultural contrast cards and one-click shareable material.",
+    "ab-h3": "Born for International Outreach", "ab-p3": "Bilingual output is the core information architecture, not a translation add-on: every character yields a China-vs-World imagery card bridged by the learner's own culture (龙/dragon, 家/hearth, 和/harmony).",
+    "ab-h4": "Competition Positioning", "ab-p4": "One project, two contests: the 4C International Students 'Sinology' track and the ChuangZhi Cup AI Productivity Challenge. Built by a mixed Chinese-international student team.",
+    "foot": "Created by a Chinese-international student team · KB references Shuowen Jiezi and mainstream paleography",
+    "md-title": "Model Access", "md-note": "Uses the Alibaba Cloud Bailian (Qwen) compatible API. Your key stays in this browser's localStorage; decode requests are proxied server-side, never stored or cached.",
+    "md-model": "Model", "md-save": "Save", "md-clear": "Clear", "md-get": "No key yet? Get one free on Alibaba Cloud Bailian →",
+    "tab-evo": "Evolution", "tab-comp": "Structure", "tab-story": "Story", "tab-cc": "Contrast", "tab-chat": "Ask AI", "tab-quiz": "Quiz",
+    "src-kb": "Curated KB", "src-llm": "LLM decoded", "src-cache": "Cached", "src-hybrid": "KB + AI enhanced",
+    "btn-export": "Export Card (PNG)", "btn-enhance": "AI-enhance this char", "btn-replay": "Replay animation",
+    "nokey": "This character is not in the curated KB. Add an API Key (top-right) for live decoding.",
+    "cc-cn": "Chinese imagery", "cc-west": "Overseas association", "play": "Play",
+    "qz-next": "Next →", "qz-retry": "Restart", "qz-score": "Score"
+  }
+};
+function t(k) { return (I18N[lang] && I18N[lang][k]) || I18N.zh[k] || k; }
+function applyLang() {
+  document.querySelectorAll("[data-i]").forEach(function (el) {
+    var k = el.getAttribute("data-i");
+    if (I18N[lang][k]) el.innerHTML = I18N[lang][k];
+  });
+  renderVols(); renderGrid();
+  if (cur) renderTabs();
+}
+
+/* ================= 视图模型 ================= */
+function kbToVM(d) {
+  return {
+    char: d.c, pinyin: d.py, en: d.en, type: d.type, typeEn: d.typeEn, hsk: d.hsk, vol: d.vol,
+    levels: (d.evo || []).map(function (e) { return { stage: e.s, meaning: e.d, note: "", svg: e.svg || null, big: e.big }; }),
+    comps: (d.comp || []).map(function (c) { return { c: c.c, desc: c.d, color: c.col }; }),
+    story: d.story, storyEn: d.storyEn,
+    quotes: [], example: { zh: d.ex, en: d.exEn },
+    contrast: null, teach: "", quiz: d.q, src: "kb"
+  };
+}
+function llmToVM(j, kbHit) {
+  var vm = {
+    char: j.char, pinyin: j.pinyin, en: j.en, type: j.type, typeEn: j.typeEn, hsk: j.hsk,
+    radical: j.radical, strokes: j.strokes, vol: (kbHit && kbHit.vol) || "spread",
+    levels: Array.isArray(j.levels) ? j.levels : [],
+    comps: Array.isArray(j.comps) ? j.comps : [],
+    story: j.story, storyEn: j.storyEn,
+    quotes: Array.isArray(j.quotes) ? j.quotes : [],
+    example: j.example || {},
+    contrast: j.contrast || null, teach: j.teach || "",
+    quiz: (kbHit && kbHit.q) || null, src: "llm"
+  };
+  if (kbHit && j._kb) { vm.story = j._kb.story || vm.story; vm.storyEn = j._kb.storyEn || vm.storyEn; vm.levels = kbToVM(kbHit).levels; vm.src = "hybrid"; }
+  return vm;
+}
+function kbEntry(c) { return KB.chars.find(function (d) { return d.c === c; }); }
+
+/* ================= 解码主流程 ================= */
+function getKey() { return (localStorage.getItem("zlqk_key") || "").trim(); }
+function getModel() { return localStorage.getItem("zlqk_model") || "qwen-plus"; }
+function refreshKeyBtn() {
+  var b = $("#keyBtn");
+  if (getKey()) { b.classList.add("on"); b.innerHTML = "✓ " + t("nav-key"); }
+  else { b.classList.remove("on"); b.innerHTML = "⚙ " + t("nav-key"); }
+}
+
+function decode(char) {
+  char = String(char || "").trim().charAt(0);
+  if (!char) return;
+  if (!/[\u3400-\u9FFF\uF900-\uFAFF]/.test(char)) { toast(lang === "zh" ? "请输入一个汉字" : "Please enter a Chinese character"); return; }
+  var hit = kbEntry(char);
+  if (hit) {
+    cur = kbToVM(hit);
+    renderWork();
+    document.getElementById("work").scrollIntoView({ behavior: "smooth" });
+    return;
+  }
+  var key = getKey();
+  if (!key) {
+    cur = { char: char, pinyin: "?", en: "", levels: [], comps: [], story: t("nokey"), storyEn: "", quotes: [], example: {}, contrast: null, teach: "", src: "none" };
+    renderWork();
+    document.getElementById("work").scrollIntoView({ behavior: "smooth" });
+    return;
+  }
+  cur = { char: char, loading: true };
+  renderWork();
+  document.getElementById("work").scrollIntoView({ behavior: "smooth" });
+  fetch("/api/decode", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ char: char, apiKey: key, model: getModel() })
+  }).then(function (r) { return r.json(); }).then(function (j) {
+    if (!j.ok) {
+      cur = { char: char, story: "解码失败：" + (j.message || j.code || "未知错误"), storyEn: "", levels: [], comps: [], quotes: [], example: {}, contrast: null, teach: "", src: "none" };
+      toast(j.code === "INVALID_KEY" ? (lang === "zh" ? "API Key 无效，请检查设置" : "Invalid API key") : (j.message || "decode failed"));
+    } else {
+      cur = llmToVM(j.data, kbEntry(j.data.char));
+      cur.meta = { ms: j.ms, source: j.source, model: j.model };
+      if (j.data.example && j.data.example.zh && !cur.example.zh) cur.example = j.data.example;
+    }
+    renderWork();
+  }).catch(function (e) {
+    cur = { char: char, story: "网络错误：" + e.message, storyEn: "", levels: [], comps: [], quotes: [], example: {}, contrast: null, teach: "", src: "none" };
+    renderWork();
+  });
+}
+
+/* ================= 工作台渲染 ================= */
+var TABS = ["evo", "comp", "story", "cc", "chat", "quiz"];
+var activeTab = "evo";
+
+function renderWork() {
+  if (!cur) return;
+  var c = cur;
+  var head =
+    '<div class="wb-head"><div class="wb-char">' + esc(c.char) + '</div>' +
+    '<div class="wb-meta"><div class="py">' + esc(c.pinyin || "") + (c.radical ? " · " + esc(c.radical) + "部" : "") + (c.strokes ? " · " + esc(c.strokes) + "画" : "") + '</div>' +
+    '<div class="en">' + esc(c.en || "") + '</div>' +
+    '<div class="wb-tags">' +
+      (c.type ? '<span class="tag">' + esc(lang === "zh" ? c.type : (c.typeEn || c.type)) + "</span>" : "") +
+      (c.hsk ? '<span class="tag">HSK ' + esc(c.hsk) + "</span>" : "") +
+      '<span class="tag src ' + (c.src === "llm" ? "llm" : c.src === "cache" ? "cache" : "") + '">' +
+        (c.src === "kb" ? t("src-kb") : c.src === "llm" ? t("src-llm") + " · " + esc((c.meta && c.meta.model) || "") + " · " + ((c.meta && c.meta.ms) || 0) + "ms" : c.src === "hybrid" ? t("src-hybrid") : "") +
+      "</span>" +
+    "</div></div>" +
+    '<div class="wb-actions">' +
+      '<button class="btn btn-primary btn-sm" onclick="ZLK.enhance()">' + t("btn-enhance") + "</button>" +
+      '<button class="btn btn-ghost btn-sm" onclick="ZLK.exportCard()">' + t("btn-export") + "</button>" +
+    "</div></div>";
+  var tabsHtml = '<div class="tabs">' + TABS.map(function (k) {
+    return '<button class="tab' + (activeTab === k ? " on" : "") + '" onclick="ZLK.tab(\'' + k + '\')">' + t("tab-" + k) + "</button>";
+  }).join("") + "</div>";
+  var body = cur.loading
+    ? '<div class="panel"><span class="thinking">AI 解码中（' + esc(cur.char) + "）——正在梳理字形源流与中外对照…</span></div>"
+    : panelHtml();
+  $("#workbench").innerHTML = head + tabsHtml + body;
+  if (!cur.loading && activeTab === "evo") startEvo();
+  if (!cur.loading && activeTab === "chat") syncChatLog();
+}
+function syncChatLog() {
+  var log = $("#chatLog");
+  if (!log) return;
+  log.innerHTML = chatHist.map(function (m) {
+    return '<div class="msg ' + (m.role === "user" ? "user" : "ai") + '">' + esc(m.content) + "</div>";
+  }).join("");
+  log.scrollTop = log.scrollHeight;
+}
+
+function renderTabs() { if (cur) renderWork(); }
+
+function panelHtml() {
+  var c = cur;
+  if (activeTab === "evo") {
+    if (!c.levels || !c.levels.length) return emptyPanel();
+    var stages = c.levels.slice(0, 5).map(function (lv, i) {
+      var fig;
+      if (i === 0 && KB.svg[lv.svg]) fig = KB.svg[lv.svg];
+      else if (i === 0 && KB.img[c.char]) fig = '<img src="' + KB.img[c.char] + '" alt="oracle bone ' + esc(c.char) + '">';
+      else if (i === c.levels.length - 1 || /楷/.test(lv.stage || "")) fig = '<span class="glyph big">' + esc(c.char) + "</span>";
+      else if (/隶/.test(lv.stage || "")) fig = '<span class="glyph" style="font-family:KaiTi,STKaiti,serif">' + esc(c.char) + "</span>";
+      else fig = '<span class="glyph" style="font-family:KaiTi,STKaiti,serif;opacity:.75">' + esc(c.char) + "</span>";
+      return '<div class="evo-stage" data-i="' + i + '"><div class="evo-fig">' + fig + "</div>" +
+        '<div class="st">' + esc(lv.stage || "") + "</div>" +
+        '<div class="md">' + esc(lv.meaning || "") + "</div>" +
+        (lv.note ? '<div class="evo-note">' + esc(lv.note) + "</div>" : "") + "</div>";
+    }).join("");
+    return '<div class="panel"><div class="evo-line">' + stages + '</div><div class="evo-play"><button class="btn btn-ghost btn-sm" onclick="ZLK.playEvo()">' + t("btn-replay") + "</button></div></div>";
+  }
+  if (activeTab === "comp") {
+    if (!c.comps || !c.comps.length) return emptyPanel();
+    return '<div class="panel"><div class="comps">' + c.comps.map(function (k) {
+      return '<div class="comp"><div class="cc" style="border-color:' + esc(k.color || "#2f5d78") + '">' + esc(k.c) + "</div>" +
+        '<div class="cd">' + esc(k.desc || "") + "</div></div>";
+    }).join("") + "</div></div>";
+  }
+  if (activeTab === "story") {
+    var h = '<div class="panel"><div class="story">' + esc(c.story || "") + "</div>";
+    if (c.storyEn) h += '<div class="story-en">' + esc(c.storyEn) + "</div>";
+    if (c.quotes && c.quotes.length) h += '<div class="quotes">' + c.quotes.map(function (q) {
+      return '<div class="quote">' + esc(q.zh) + "<small>" + esc(q.src) + "</small></div>";
+    }).join("") + "</div>";
+    if (c.example && c.example.zh) h += '<div class="ex"><b>例：</b>' + esc(c.example.zh) + (c.example.en ? ' <span style="color:var(--ink2);font-family:var(--sans);font-size:13px">/ ' + esc(c.example.en) + "</span>" : "") + "</div>";
+    if (c.teach) h += '<div class="teach">🎓 ' + esc(c.teach) + "</div>";
+    return h + "</div>";
+  }
+  if (activeTab === "cc") {
+    if (!c.contrast) {
+      return '<div class="panel" style="text-align:center"><p style="color:var(--ink2);font-family:var(--sans);margin-bottom:14px">' +
+        (lang === "zh" ? "中外文化意象对照卡由大模型实时生成" : "The contrast card is generated live by the LLM") +
+        '</p><button class="btn btn-primary btn-sm" onclick="ZLK.enhance()">' + t("btn-enhance") + "</button></div>";
+    }
+    return '<div class="panel"><div class="cc-wrap">' +
+      '<div class="cc-side cn"><h4>' + esc(c.char) + " · " + t("cc-cn") + "</h4><p>" + esc(c.contrast.cn || "") + "</p></div>" +
+      '<div class="cc-side west"><h4>' + (lang === "zh" ? "世界 · " : "World · ") + t("cc-west") + "</h4><p>" + esc(c.contrast.west || "") + "</p></div>" +
+      '<div class="cc-insight">💡 ' + esc(c.contrast.insight || "") + "</div>" +
+      '</div><div class="cc-actions"><button class="btn btn-primary btn-sm" onclick="ZLK.exportCard()">' + t("btn-export") + "</button></div></div>";
+  }
+  if (activeTab === "chat") {
+    var sugs = lang === "zh"
+      ? [c.char + "字还有哪些引申义？", "用简单的话给留学生讲讲" + c.char, c.char + "在名字里常用吗？", c.char + "和哪些字容易混淆？"]
+      : ["More meanings of " + c.char + "?", "Explain " + c.char + " simply", "Is " + c.char + " used in names?", "Characters confused with " + c.char + "?"];
+    return '<div class="panel"><div class="chat-log" id="chatLog"></div>' +
+      '<div class="chat-sugs">' + sugs.map(function (s) { return "<span onclick=\"ZLK.ask('" + esc(s) + "')\">" + esc(s) + "</span>"; }).join("") + "</div>" +
+      '<div class="chat-row"><input id="chatIn" placeholder="' + (lang === "zh" ? "继续追问这个字…" : "Ask about this character…") + '" onkeydown="ZLK.keyAsk(event)"><button class="btn btn-primary btn-sm" onclick="ZLK.ask()">→</button></div></div>';
+  }
+  if (activeTab === "quiz") {
+    if (!c.quiz) return '<div class="panel" style="text-align:center;color:var(--ink2);font-family:var(--sans)">' + (lang === "zh" ? "这个字暂无配套题目" : "No quiz for this character yet") + "</div>";
+    var q = c.quiz;
+    return '<div class="panel"><div class="qz-title">' + esc(q.a) + '</div><div id="qzOpts">' + q.o.map(function (o, i) {
+      return '<button class="qz-opt" onclick="ZLK.ansQ(' + i + ',this)">' + esc(o) + "</button>";
+    }).join("") + '</div><div class="qz-exp" id="qzExp"></div></div>';
+  }
+  return emptyPanel();
+}
+function emptyPanel() {
+  return '<div class="panel" style="text-align:center;color:var(--ink2);font-family:var(--sans)">' + (lang === "zh" ? "暂无数据，试试「AI 增强此字」" : "No data — try AI-enhance") + "</div>";
+}
+
+/* ================= 演变动画 ================= */
+function startEvo() {
+  var stages = document.querySelectorAll(".evo-stage");
+  if (!stages.length) return;
+  var i = 0;
+  clearInterval(evoTimer);
+  stages.forEach(function (s) { s.classList.remove("hot"); });
+  evoTimer = setInterval(function () {
+    if (i > 0) stages[i - 1].classList.remove("hot");
+    if (i >= stages.length) { clearInterval(evoTimer); return; }
+    stages[i].classList.add("hot");
+    i++;
+  }, 900);
+}
+
+/* ================= AI 增强 / 追问 ================= */
+function enhance() {
+  if (!cur) return;
+  var char = cur.char;
+  var hit = kbEntry(char);
+  var key = getKey();
+  if (!key) { openModal(); toast(lang === "zh" ? "请先保存 API Key" : "Save an API key first"); return; }
+  cur = { char: char, loading: true }; renderWork();
+  fetch("/api/decode", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ char: char, apiKey: key, model: getModel() })
+  }).then(function (r) { return r.json(); }).then(function (j) {
+    if (j.ok) {
+      cur = llmToVM(j.data, hit);
+      cur.meta = { ms: j.ms, source: j.source, model: j.model };
+      if (hit && cur.src === "kb") cur.src = "hybrid";
+      activeTab = "cc";
+    } else toast(j.message || "failed");
+    renderWork();
+  }).catch(function (e) { toast("network error: " + e.message); renderWork(); });
+}
+
+function ask(preset) {
+  var input = $("#chatIn");
+  var text = preset || (input && input.value.trim());
+  if (!text) return;
+  if (input) input.value = "";
+  if (!getKey()) { openModal(); toast(lang === "zh" ? "AI 追问需要 API Key" : "Chat needs an API key"); return; }
+  var log = $("#chatLog");
+  log.insertAdjacentHTML("beforeend", '<div class="msg user">' + esc(text) + "</div>");
+  var th = document.createElement("div"); th.className = "msg ai thinking"; th.textContent = "…";
+  log.appendChild(th); log.scrollTop = log.scrollHeight;
+  chatHist.push({ role: "user", content: text });
+  var ctx = cur ? JSON.stringify({ 字: cur.char, 拼音: cur.pinyin, 造字法: cur.type, 演变: cur.levels, 理据: cur.comps, 故事: cur.story, 对照: cur.contrast }) : "";
+  fetch("/api/chat", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ apiKey: getKey(), model: getModel(), messages: chatHist, context: ctx })
+  }).then(function (r) { return r.json(); }).then(function (j) {
+    th.classList.remove("thinking");
+    var reply = j.ok ? j.reply : ("⚠ " + (j.message || j.code || "error"));
+    th.textContent = reply;
+    if (j.ok) chatHist.push({ role: "assistant", content: j.reply });
+    log.scrollTop = log.scrollHeight;
+  }).catch(function (e) { th.classList.remove("thinking"); th.textContent = "⚠ " + e.message; });
+}
+
+/* ================= 传播卡片导出 ================= */
+function exportCard() {
+  if (!cur || !cur.char) return;
+  var cv = document.createElement("canvas");
+  cv.width = 900; cv.height = 600;
+  var g = cv.getContext("2d");
+  g.fillStyle = "#f6f1e3"; g.fillRect(0, 0, 900, 600);
+  g.strokeStyle = "rgba(42,38,34,.25)"; g.lineWidth = 2; g.strokeRect(20, 20, 860, 560);
+  g.fillStyle = "#a63a2a"; g.font = "200px 'Songti SC','SimSun',serif"; g.textAlign = "center";
+  g.fillText(cur.char, 160, 320);
+  g.fillStyle = "#2a2622"; g.font = "30px sans-serif";
+  g.fillText((cur.pinyin || "") + "  " + (cur.en || ""), 520, 130);
+  g.font = "18px sans-serif"; g.fillStyle = "#5a5248";
+  wrap(g, cur.contrast ? "中国意象：" + cur.contrast.cn : (cur.story || "").slice(0, 60), 300, 720, 190, 30);
+  if (cur.contrast) {
+    g.fillStyle = "#2f5d78";
+    wrap(g, "海外联想：" + cur.contrast.west, 300, 720, 260, 30);
+    g.fillStyle = "#b08a3e";
+    wrap(g, "文明逻辑：" + cur.contrast.insight, 300, 720, 340, 30);
+  }
+  g.fillStyle = "#a63a2a"; g.font = "bold 22px serif"; g.textAlign = "left";
+  g.fillText("字里乾坤 · AI汉字文化解码智能体", 40, 560);
+  g.textAlign = "right"; g.fillStyle = "#5a5248"; g.font = "16px sans-serif";
+  g.fillText("ZiLi QianKun", 860, 560);
+  function wrap(ctx2, text, x0, x1, y, lh) {
+    var line = "", yy = y;
+    for (var i2 = 0; i2 < text.length; i2++) {
+      line += text[i2];
+      if (ctx2.measureText(line).width > x1 - x0) { ctx2.fillText(line.slice(0, -1), x0, yy); line = text[i2]; yy += lh; }
+    }
+    if (line) ctx2.fillText(line, x0, yy);
+  }
+  var a = document.createElement("a");
+  a.download = "字里乾坤-" + cur.char + ".png";
+  a.href = cv.toDataURL("image/png");
+  a.click();
+  toast(lang === "zh" ? "传播卡片已生成" : "Card exported");
+}
+
+/* ================= 汉字库 ================= */
+var curVol = "all";
+function renderVols() {
+  var vols = [["all", lang === "zh" ? "全部" : "All"], ["nature", volZh("nature")], ["artifact", volZh("artifact")], ["ethics", volZh("ethics")], ["spread", volZh("spread")]];
+  $("#vols").innerHTML = vols.map(function (v) {
+    return '<button class="volbtn' + (curVol === v[0] ? " on" : "") + '" onclick="ZLK.setVol(\'' + v[0] + '\')">' + esc(v[1]) + "</button>";
+  }).join("");
+}
+function volZh(k) { return lang === "zh" ? KB.volName[k] : KB.volNameEn[k]; }
+function renderGrid() {
+  var list = KB.chars.filter(function (d) { return curVol === "all" || d.vol === curVol; });
+  $("#libGrid").innerHTML = list.map(function (d) {
+    return '<div class="card" onclick="ZLK.go(\'' + d.c + '\')">' +
+      '<span class="vol">' + esc(volZh(d.vol) || "") + "</span>" +
+      '<div class="ch">' + esc(d.c) + '</div><div class="py">' + esc(d.py) + '</div><div class="tp">' + esc(lang === "zh" ? d.type : d.typeEn) + "</div></div>";
+  }).join("");
+}
+
+/* ================= 测验 ================= */
+var QUIZ = [], qi = 0, qScore = 0;
+function pickQuiz() {
+  var arr = KB.chars.map(function (d) { return d.q; }).filter(Boolean);
+  for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t2 = arr[i]; arr[i] = arr[j]; arr[j] = t2; }
+  QUIZ = arr.slice(0, 10); qi = 0; qScore = 0;
+  renderQuiz();
+}
+function renderQuiz() {
+  if (!QUIZ.length) return;
+  if (qi >= QUIZ.length) {
+    $("#quizBox").innerHTML = '<div style="text-align:center"><div style="font-size:40px;color:var(--cinnabar)">' + qScore + " / " + QUIZ.length + '</div><p style="font-family:var(--sans);color:var(--ink2);margin:10px 0 18px">' + (lang === "zh" ? "答对了" : "Correct:") + " " + qScore + '</p><button class="btn btn-primary btn-sm" onclick="ZLK.retryQuiz()">' + t("qz-retry") + "</button></div>";
+    return;
+  }
+  var q = QUIZ[qi];
+  $("#quizBox").innerHTML = '<div class="qz-head"><span>' + (qi + 1) + " / " + QUIZ.length + '</span><span>' + t("qz-score") + ": " + qScore + "</span></div>" +
+    '<div class="qz-title">' + esc(q.a) + '</div><div>' + q.o.map(function (o, i) {
+      return '<button class="qz-opt" onclick="ZLK.ans(' + i + ',this)">' + esc(o) + "</button>";
+    }).join("") + '</div><div class="qz-exp" id="qzExp2"></div>';
+}
+function ans(i, el) {
+  var q = QUIZ[qi];
+  var opts = el.parentNode.querySelectorAll(".qz-opt");
+  opts.forEach(function (o) { o.disabled = true; });
+  opts[q.r].classList.add("right");
+  if (i === q.r) { qScore++; }
+  else { el.classList.add("wrong"); }
+  $("#qzExp2").innerHTML = esc(q.exp) + ' <button class="btn btn-ghost btn-sm" style="margin-left:10px" onclick="ZLK.nextQ()">' + t("qz-next") + "</button>";
+}
+
+/* ================= 密钥弹窗 ================= */
+function openModal() {
+  $("#keyInput").value = getKey();
+  $("#modelSel").value = getModel();
+  $("#mask").classList.remove("hidden");
+  $("#modal").classList.remove("hidden");
+}
+function closeModal() { $("#mask").classList.add("hidden"); $("#modal").classList.add("hidden"); }
+
+/* ================= 轮播 ================= */
+function heroRotate() {
+  if (!KB.chars.length) return;
+  var i = 0;
+  var order = ["家", "龙", "和", "信", "明", "茶", "友", "安"];
+  setInterval(function () {
+    if (document.hidden) return;
+    var pick = KB.chars.find(function (d) { return d.c === order[i % order.length]; }) || KB.chars[i % KB.chars.length];
+    i++;
+    var el = $("#heroChar");
+    el.style.opacity = 0;
+    setTimeout(function () {
+      el.textContent = pick.c;
+      $("#heroPi").textContent = pick.py;
+      $("#heroEn").textContent = pick.en;
+      el.style.opacity = 1;
+    }, 350);
+  }, 2800);
+}
+
+/* ================= 启动 ================= */
+function init() {
+  fetch("/api/kb").then(function (r) { return r.json(); }).then(function (j) {
+    if (j.ok) {
+      KB = j.kb;
+      $("#statKb").textContent = KB.chars.length;
+      renderVols(); renderGrid(); pickQuiz(); heroRotate();
+    }
+  }).catch(function () { toast("知识库加载失败"); });
+
+  $("#heroGo").addEventListener("click", function () { decode($("#heroInput").value); });
+  $("#heroInput").addEventListener("keydown", function (e) { if (e.key === "Enter") decode(e.target.value); });
+  var quick = ["家", "龙", "和", "茶", "信"];
+  $("#heroQuick").innerHTML = (lang === "zh" ? "试试：" : "Try: ") + quick.map(function (c) {
+    return "<span onclick=\"ZLK.go('" + c + "')\">" + c + "</span>";
+  }).join("");
+  $("#langBtn").addEventListener("click", function () { lang = lang === "zh" ? "en" : "zh"; applyLang(); refreshKeyBtn(); });
+  $("#keyBtn").addEventListener("click", openModal);
+  $("#mdClose").addEventListener("click", closeModal);
+  $("#mask").addEventListener("click", closeModal);
+  $("#keySave").addEventListener("click", function () {
+    var v = $("#keyInput").value.trim();
+    if (v) localStorage.setItem("zlqk_key", v); else localStorage.removeItem("zlqk_key");
+    localStorage.setItem("zlqk_model", $("#modelSel").value);
+    refreshKeyBtn(); closeModal();
+    toast(lang === "zh" ? "已保存到本地浏览器" : "Saved in this browser");
+  });
+  $("#keyClear").addEventListener("click", function () {
+    localStorage.removeItem("zlqk_key"); $("#keyInput").value = ""; refreshKeyBtn();
+    toast(lang === "zh" ? "已清除" : "Cleared");
+  });
+  refreshKeyBtn();
+}
+
+window.ZLK = {
+  go: function (c) { decode(c); },
+  tab: function (k) { activeTab = k; if (k !== "chat") chatHist = []; renderTabs(); },
+  setVol: function (v) { curVol = v; renderVols(); renderGrid(); },
+  enhance: enhance, ask: ask, exportCard: exportCard,
+  keyAsk: function (e) { if (e.key === "Enter") ask(); },
+  ans: ans, nextQ: function () { qi++; renderQuiz(); }, retryQuiz: pickQuiz,
+  ansQ: function (i, el) {
+    var q = cur && cur.quiz; if (!q) return;
+    var opts = el.parentNode.querySelectorAll(".qz-opt");
+    opts.forEach(function (o) { o.disabled = true; });
+    opts[q.r].classList.add("right");
+    if (i !== q.r) el.classList.add("wrong");
+    $("#qzExp").textContent = q.exp || "";
+  }
+};
+
+document.addEventListener("DOMContentLoaded", init);
+})();

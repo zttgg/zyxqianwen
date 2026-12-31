@@ -1,0 +1,9 @@
+{
+  "name": "zili-qiankun",
+  "version": "2.0.0",
+  "description": "字里乾坤——AI汉字文化解码与中外传播智能体",
+  "main": "server.js",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node server.js" },
+  "license": "MIT"
+}

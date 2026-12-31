@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>字里乾坤 · AI汉字文化解码与中外传播智能体</title>
+<meta name="description" content="输入一个汉字，得到字形演变、构字理据、文化解码、中外对照与双语传播素材。AI 汉字文化解码与中外传播智能体。">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap-bg"></div>
+
+<header>
+  <div class="nav">
+    <div class="seal">字</div>
+    <div class="brand">字里乾坤<small>ZiLi QianKun · AI Hanzi Decoder</small></div>
+    <nav class="nav-links">
+      <a href="#work" data-i="nav-work">解码工作台</a>
+      <a href="#zi" data-i="nav-lib">汉字库</a>
+      <a href="#quiz" data-i="nav-quiz">文化测验</a>
+      <a href="#about" data-i="nav-about">关于作品</a>
+      <button id="keyBtn" title="API Key">⚙ <span data-i="nav-key">模型密钥</span></button>
+      <button id="langBtn">中/EN</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="kicker" data-i="hero-kicker">一个汉字 · 一部文明史</div>
+      <h1>字里<em>乾坤</em><br><span data-i="hero-h2">把汉字讲给世界听</span></h1>
+      <p class="sub" data-i="hero-sub">输入任意汉字，AI 完成字形演变、构字理据、文化解码与中外对照，同步生成双语传播素材——为来华留学生与海外中文学习者而建。</p>
+      <div class="search-box">
+        <input id="heroInput" maxlength="4" placeholder="输入一个汉字，如：家" autocomplete="off">
+        <button id="heroGo" class="btn btn-primary" data-i="hero-go">解码</button>
+      </div>
+      <div class="quick" id="heroQuick"></div>
+      <div class="hero-stat">
+        <div><b id="statKb">30</b><span data-i="stat1">校订知识库</span></div>
+        <div><b>5</b><span data-i="stat2">字形演变阶段</span></div>
+        <div><b>2</b><span data-i="stat3">语言同步输出</span></div>
+        <div><b>∞</b><span data-i="stat4">任意汉字扩展</span></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div id="heroChar">家</div>
+      <div class="pi" id="heroPi">jiā</div>
+      <div class="en" id="heroEn">home · family</div>
+      <div class="hsk" id="heroTip">AI 解码演示轮播中…</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 解码工作台 ============ -->
+<section id="work" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker" data-i="wk-kicker">DECODER</div>
+      <h2 data-i="wk-title">解码工作台</h2>
+      <p data-i="wk-sub">知识库字符即时呈现 · 其余字符由大模型实时解码</p>
+    </div>
+    <div id="workbench" class="workbench">
+      <div class="wb-empty">
+        <div class="wb-empty-char">字</div>
+        <p data-i="wk-empty">在上方输入任意汉字，开始一次跨文化传播的解码之旅</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 汉字库 ============ -->
+<section id="zi" class="sec alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker" data-i="lib-kicker">LIBRARY</div>
+      <h2 data-i="lib-title">主题字簇 · 汉字库</h2>
+      <p data-i="lib-sub">按「自然 · 器物 · 伦理 · 传播」四卷组织的校订知识库</p>
+    </div>
+    <div class="vols" id="vols"></div>
+    <div class="grid" id="libGrid"></div>
+  </div>
+</section>
+
+<!-- ============ 测验 ============ -->
+<section id="quiz" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker" data-i="qz-kicker">QUIZ</div>
+      <h2 data-i="qz-title">汉字文化小测</h2>
+      <p data-i="qz-sub">题目全部来自字源典故——适合课堂与文化交流活动</p>
+    </div>
+    <div id="quizBox" class="quiz-box"></div>
+  </div>
+</section>
+
+<!-- ============ 关于作品 ============ -->
+<section id="about" class="sec alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker" data-i="ab-kicker">ABOUT</div>
+      <h2 data-i="ab-title">关于作品</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-card">
+        <h3 data-i="ab-h1">它解决什么问题</h3>
+        <p data-i="ab-p1">传统字典止步于「读音+释义」。留学生认得「家」字，却不明白屋顶下为何有一头猪；知道「龙」字，却带着西方 dragon 的偏见。「认字」与「懂文化」之间的鸿沟，正是汉字国际传播的痛点。</p>
+      </div>
+      <div class="about-card">
+        <h3 data-i="ab-h2">三层智能体架构</h3>
+        <p data-i="ab-p2">① 校订知识库层：30 字精校数据，含字形演变、部件理据与双语典故，演示零延迟；② 解码流水线层：分层提示工程驱动大模型输出九段式结构化 JSON，含字源校验与二次纠错；③ 传播伴学层：对话式追问 + 中外意象对照 + 传播素材一键生成。</p>
+      </div>
+      <div class="about-card">
+        <h3 data-i="ab-h3">为国际传播原生设计</h3>
+        <p data-i="ab-p3">双语输出不是附加翻译，而是核心信息架构：每个字都产出「中外文化意象对照卡」，以学习者母文化为桥梁（龙/dragon、家/hearth、和/harmony）。可直接服务课堂、短视频与文化活动，让汉字故事走出去。</p>
+      </div>
+      <div class="about-card">
+        <h3 data-i="ab-h4">参赛定位</h3>
+        <p data-i="ab-p4">一份作品、两赛通用：中国大学生计算机设计大赛国际生「汉学」赛道 + 传智杯全国大学生 AI 生产力挑战赛。团队由中外学生共同组成——产品为谁而建，就由谁来打磨。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  字里乾坤 ZiLi QianKun · AI 汉字文化解码与中外传播智能体 v2.0<br>
+  <span data-i="foot">本作品由中外学生团队创作 · 知识库参考《说文解字》及学界主流字源研究</span>
+</footer>
+
+<!-- ============ 密钥设置 ============ -->
+<div id="mask" class="mask hidden"></div>
+<div id="modal" class="modal hidden">
+  <h3 data-i="md-title">模型接入设置</h3>
+  <p class="md-note" data-i="md-note">作品使用阿里云百炼（通义千问）兼容接口。密钥仅保存在你自己的浏览器 localStorage，解码请求经服务端代理转发、不落盘不缓存。</p>
+  <label>API Key（sk-…）</label>
+  <input id="keyInput" type="password" placeholder="sk-xxxxxxxxxxxxxxxx" autocomplete="off">
+  <label data-i="md-model">模型</label>
+  <select id="modelSel">
+    <option value="qwen-plus">qwen-plus（推荐）</option>
+    <option value="qwen-max">qwen-max（更强）</option>
+    <option value="qwen-turbo">qwen-turbo（更快）</option>
+  </select>
+  <div class="md-row">
+    <button id="keySave" class="btn btn-primary" data-i="md-save">保存</button>
+    <button id="keyClear" class="btn btn-ghost" data-i="md-clear">清除</button>
+    <a class="md-link" href="https://bailian.console.aliyun.com/" target="_blank" rel="noopener" data-i="md-get">还没有 Key？去阿里云百炼免费获取 →</a>
+  </div>
+  <button id="mdClose" class="md-x">×</button>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
