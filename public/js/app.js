@@ -38,7 +38,8 @@ var I18N = {
     "foot": "本作品由中外学生团队创作 · 知识库参考《说文解字》及学界主流字源研究",
     "md-title": "模型接入设置", "md-note": "作品使用阿里云百炼（通义千问）兼容接口。密钥仅保存在你自己的浏览器 localStorage，解码请求经服务端代理转发、不落盘不缓存。",
     "md-model": "模型", "md-save": "保存", "md-clear": "清除", "md-get": "还没有 Key？去阿里云百炼免费获取 →",
-    "tab-evo": "字形演变", "tab-comp": "构字理据", "tab-story": "文化解码", "tab-cc": "中外对照", "tab-chat": "AI 追问", "tab-quiz": "一字一测",
+    "tab-evo": "字形演变", "tab-comp": "构字理据", "tab-story": "文化解码", "tab-cc": "中外对照", "tab-chat": "AI 追问", "tab-quiz": "一字一测", "tab-graph": "关系图谱",
+    "nav-net": "🕸 文明网络", "net-stat": "节点", "vl-ing": "AI 识字中…", "vl-fail": "未识别出汉字",
     "src-kb": "知识库校订", "src-llm": "大模型解码", "src-cache": "缓存命中", "src-hybrid": "知识库＋AI增强",
     "btn-export": "生成传播卡片(PNG)", "btn-enhance": "AI 增强此字", "btn-replay": "重播演变动画",
     "nokey": "该字符不在知识库中，需要先在右上角「模型密钥」中填入 API Key 才能实时解码。",
@@ -62,7 +63,8 @@ var I18N = {
     "foot": "Created by a Chinese-international student team · KB references Shuowen Jiezi and mainstream paleography",
     "md-title": "Model Access", "md-note": "Uses the Alibaba Cloud Bailian (Qwen) compatible API. Your key stays in this browser's localStorage; decode requests are proxied server-side, never stored or cached.",
     "md-model": "Model", "md-save": "Save", "md-clear": "Clear", "md-get": "No key yet? Get one free on Alibaba Cloud Bailian →",
-    "tab-evo": "Evolution", "tab-comp": "Structure", "tab-story": "Story", "tab-cc": "Contrast", "tab-chat": "Ask AI", "tab-quiz": "Quiz",
+    "tab-evo": "Evolution", "tab-comp": "Structure", "tab-story": "Story", "tab-cc": "Contrast", "tab-chat": "Ask AI", "tab-quiz": "Quiz", "tab-graph": "Graph",
+    "nav-net": "🕸 Web", "net-stat": "nodes", "vl-ing": "Recognizing…", "vl-fail": "Not recognized",
     "src-kb": "Curated KB", "src-llm": "LLM decoded", "src-cache": "Cached", "src-hybrid": "KB + AI enhanced",
     "btn-export": "Export Card (PNG)", "btn-enhance": "AI-enhance this char", "btn-replay": "Replay animation",
     "nokey": "This character is not in the curated KB. Add an API Key (top-right) for live decoding.",
@@ -151,7 +153,9 @@ function decode(char) {
 }
 
 /* ================= 工作台渲染 ================= */
-var TABS = ["evo", "comp", "story", "cc", "chat", "quiz"];
+var TABS = ["evo", "comp", "graph", "story", "cc", "chat", "quiz"];
+var GRAPH = null;
+var simRAF = 0;
 var activeTab = "evo";
 
 function renderWork() {
@@ -218,6 +222,7 @@ function panelHtml() {
         '<div class="cd">' + esc(k.desc || "") + "</div></div>";
     }).join("") + "</div></div>";
   }
+  if (activeTab === "graph") return graphPanel();
   if (activeTab === "story") {
     var h = '<div class="panel"><div class="story">' + esc(c.story || "") + "</div>";
     if (c.storyEn) h += '<div class="story-en">' + esc(c.storyEn) + "</div>";
@@ -411,6 +416,206 @@ function exportCard() {
   toast(lang === "zh" ? "传播卡片已生成" : "Card exported");
 }
 
+/* ================= 知识图谱 ================= */
+var NTYPE = {
+  char: { c: "#a63a2a", r: 17 }, rad: { c: "#2f5d78", r: 12 },
+  idiom: { c: "#b08a3e", r: 10 }, book: { c: "#3a6b35", r: 10 }, cult: { c: "#7a5aa0", r: 10 }
+};
+function egoGraph(char, depth) {
+  if (!GRAPH) return null;
+  var byId = {}; GRAPH.nodes.forEach(function (n) { byId[n.id] = n; });
+  var adj = {};
+  GRAPH.links.forEach(function (l) { (adj[l.s] = adj[l.s] || []).push(l.t); (adj[l.t] = adj[l.t] || []).push(l.s); });
+  var root = byId[char] || byId["rad:" + char];
+  if (!root) return null;
+  var keep = {}, q = [[root.id, 0]];
+  keep[root.id] = 0;
+  while (q.length) {
+    var cur2 = q.shift(), id = cur2[0], d = cur2[1];
+    if (d >= depth) continue;
+    (adj[id] || []).forEach(function (nb) {
+      if (!(nb in keep)) { keep[nb] = d + 1; q.push([nb, d + 1]); }
+    });
+  }
+  var ids = Object.keys(keep);
+  var nodes = ids.map(function (i2) { return byId[i2]; });
+  var links = GRAPH.links.filter(function (l) { return keep[l.s] !== undefined && keep[l.t] !== undefined; });
+  return { nodes: nodes, links: links };
+}
+function runForce(cv, g, onPick) {
+  var ctx = cv.getContext("2d");
+  var W = cv.width = cv.clientWidth * 2, H = cv.height = cv.clientHeight * 2;
+  var byId = {};
+  g.nodes.forEach(function (n, i2) {
+    byId[n.id] = n;
+    var a = (i2 / g.nodes.length) * Math.PI * 2;
+    n.x = n.x || W / 2 + Math.cos(a) * (n.type === "char" ? 120 : 260) + (Math.random() - .5) * 40;
+    n.y = n.y || H / 2 + Math.sin(a) * (n.type === "char" ? 120 : 260) + (Math.random() - .5) * 40;
+    n.vx = 0; n.vy = 0;
+  });
+  var deg = {};
+  g.links.forEach(function (l) { deg[l.s] = (deg[l.s] || 0) + 1; deg[l.t] = (deg[l.t] || 0) + 1; });
+  var frame = 0;
+  cancelAnimationFrame(simRAF);
+  function tick() {
+    frame++;
+    var alpha = Math.max(.02, 1 - frame / 180);
+    for (var i2 = 0; i2 < g.nodes.length; i2++) {
+      var a2 = g.nodes[i2];
+      for (var j = i2 + 1; j < g.nodes.length; j++) {
+        var b = g.nodes[j], dx = b.x - a2.x, dy = b.y - a2.y;
+        var d2 = dx * dx + dy * dy || 1;
+        var f = 2600 / d2 * alpha;
+        var d3 = Math.sqrt(d2);
+        a2.vx -= dx / d3 * f; a2.vy -= dy / d3 * f;
+        b.vx += dx / d3 * f; b.vy += dy / d3 * f;
+      }
+    }
+    g.links.forEach(function (l) {
+      var a3 = byId[l.s], b3 = byId[l.t];
+      if (!a3 || !b3) return;
+      var dx = b3.x - a3.x, dy = b3.y - a3.y;
+      var d4 = Math.sqrt(dx * dx + dy * dy) || 1;
+      var rest = (a3.type === "char" && b3.type === "char") ? 210 : 130;
+      var f2 = (d4 - rest) * 0.012 * alpha;
+      a3.vx += dx / d4 * f2; a3.vy += dy / d4 * f2;
+      b3.vx -= dx / d4 * f2; b3.vy -= dy / d4 * f2;
+    });
+    g.nodes.forEach(function (n) {
+      n.vx += (W / 2 - n.x) * 0.002 * alpha; n.vy += (H / 2 - n.y) * 0.002 * alpha;
+      if (n.fx != null) { n.x = n.fx; n.y = n.fy; n.vx = n.vy = 0; return; }
+      n.x += n.vx *= 0.86; n.y += n.vy *= 0.86;
+      n.x = Math.max(30, Math.min(W - 30, n.x)); n.y = Math.max(30, Math.min(H - 30, n.y));
+    });
+    ctx.clearRect(0, 0, W, H);
+    ctx.strokeStyle = "rgba(42,38,34,.22)"; ctx.lineWidth = 2;
+    g.links.forEach(function (l) {
+      var a4 = byId[l.s], b4 = byId[l.t];
+      if (!a4 || !b4) return;
+      ctx.beginPath(); ctx.moveTo(a4.x, a4.y); ctx.lineTo(b4.x, b4.y); ctx.stroke();
+    });
+    g.nodes.forEach(function (n) {
+      var st = NTYPE[n.type] || NTYPE.cult;
+      var r = st.r + (deg[n.id] || 0) * 1.4;
+      n._r = r;
+      ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, 7);
+      ctx.fillStyle = n.type === "char" ? st.c : "#fffdf7";
+      ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = st.c; ctx.stroke();
+      ctx.fillStyle = n.type === "char" ? "#fff" : st.c;
+      var label = n.label.length > 5 ? n.label.slice(0, 5) : n.label;
+      ctx.font = (n.type === "char" ? "700 " + (r * 1.05) : "20px") + "px sans-serif";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(label, n.x, n.y);
+      if (n.type !== "char" && n.label.length > 5) {
+        ctx.fillStyle = "rgba(42,38,34,.65)"; ctx.font = "19px sans-serif";
+        ctx.fillText(n.label, n.x, n.y + r + 16);
+      }
+    });
+    if (frame < 320) simRAF = requestAnimationFrame(tick);
+  }
+  tick();
+  function pick(ev) {
+    var rect = cv.getBoundingClientRect();
+    var x = (ev.clientX - rect.left) * (W / rect.width), y = (ev.clientY - rect.top) * (H / rect.height);
+    for (var i2 = g.nodes.length - 1; i2 >= 0; i2--) {
+      var n = g.nodes[i2];
+      if ((n.x - x) * (n.x - x) + (n.y - y) * (n.y - y) < (n._r + 8) * (n._r + 8)) return n;
+    }
+    return null;
+  }
+  var drag = null;
+  cv.onmousedown = function (e) { var n = pick(e); if (n) { drag = n; n.fx = n.x; n.fy = n.y; } };
+  cv.onmousemove = function (e) { if (drag) { var rect = cv.getBoundingClientRect(); drag.fx = (e.clientX - rect.left) * (W / rect.width); drag.fy = (e.clientY - rect.top) * (H / rect.height); frame = 0; } };
+  cv.onmouseup = function (e) {
+    if (drag) {
+      var rect2 = cv.getBoundingClientRect();
+      var x2 = (e.clientX - rect2.left) * (W / rect2.width), y2 = (e.clientY - rect2.top) * (H / rect2.height);
+      var moved = Math.abs(x2 - drag.fx) + Math.abs(y2 - drag.fy) > 6;
+      var n2 = drag; drag = null; n2.fx = null; n2.fy = null;
+      if (!moved && onPick) onPick(n2);
+    }
+  };
+  cv.onclick = function (e) { if (!drag && onPick) { var n3 = pick(e); if (n3) onPick(n3); } };
+}
+function graphPanel() {
+  if (!cur || !GRAPH) return emptyPanel();
+  var g = egoGraph(cur.char, 2);
+  if (!g || g.nodes.length < 3) return emptyPanel();
+  setTimeout(function () {
+    var cv = document.getElementById("egoCanvas");
+    if (!cv) return;
+    runForce(cv, g, function (n) {
+      if (n.type === "char") decode(n.id);
+      else toast(n.label + "：" + (n.desc || "").slice(0, 60), 4200);
+    });
+  }, 30);
+  return '<div class="panel" style="padding:10px"><canvas id="egoCanvas" style="width:100%;height:420px;display:block;border-radius:8px;background:#fbf7ec"></canvas>' +
+    '<div style="font-size:12px;color:var(--ink2);font-family:var(--sans);padding:8px 6px 2px">红=汉字 · 蓝=部件 · 金=成语 · 绿=典籍 · 紫=文化载体 —— 点击红色节点跳转解码，点击其他节点查看说明</div></div>';
+}
+function openNet() {
+  if (!GRAPH) return toast("图谱加载中…");
+  $("#netMask").classList.remove("hidden");
+  $("#netWin").classList.remove("hidden");
+  $("#netStat").textContent = GRAPH.nodes.length + " " + t("net-stat") + " · " + GRAPH.links.length + " links";
+  setTimeout(function () {
+    var cv = document.getElementById("netCanvas");
+    cv.style.height = ($("#netWin").clientHeight - 110) + "px";
+    runForce(cv, { nodes: GRAPH.nodes, links: GRAPH.links }, function (n) {
+      closeNet();
+      if (n.type === "char") decode(n.id);
+      else toast(n.label + "：" + (n.desc || "").slice(0, 70), 4200);
+    });
+  }, 40);
+}
+function closeNet() { $("#netMask").classList.add("hidden"); $("#netWin").classList.add("hidden"); }
+
+/* ================= 拍照识字 ================= */
+function visionPick() { $("#camFile").click(); }
+function compressImage(file, cb) {
+  var rd = new FileReader();
+  rd.onload = function () {
+    var im = new Image();
+    im.onload = function () {
+      var scale = Math.min(1, 1024 / Math.max(im.width, im.height));
+      var cv = document.createElement("canvas");
+      cv.width = Math.round(im.width * scale); cv.height = Math.round(im.height * scale);
+      var g = cv.getContext("2d");
+      g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height);
+      g.drawImage(im, 0, 0, cv.width, cv.height);
+      cb(cv.toDataURL("image/jpeg", 0.88));
+    };
+    im.onerror = function () { cb(rd.result); };
+    im.src = rd.result;
+  };
+  rd.readAsDataURL(file);
+}
+function visionRun(file) {
+  if (!file) return;
+  compressImage(file, function (dataUrl) {
+    var flash = document.createElement("div");
+    flash.className = "vl-flash";
+    flash.innerHTML = '<div class="vl-card"><div class="big">📷</div><p>' + t("vl-ing") + '</p><p style="font-size:12px">' + esc(file.name) + "</p></div>";
+    document.body.appendChild(flash);
+    fetch("/api/vision", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ image: dataUrl })
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      flash.remove();
+      if (j.ok) {
+        var card = document.createElement("div");
+        card.className = "vl-flash";
+        card.innerHTML = '<div class="vl-card"><div class="big">' + esc(j.char) + '</div>' +
+          "<p>" + esc(j.era || "今字") + " · 置信度 " + Math.round((j.confidence || 0) * 100) + "%</p>" +
+          "<p style=\"font-size:12.5px\">" + esc(j.reason || "") + "</p>" +
+          '<div style="margin-top:14px"><button class="btn btn-primary btn-sm" id="vlGo">解码这个字 →</button> <button class="btn btn-ghost btn-sm" id="vlNo">取消</button></div></div>';
+        document.body.appendChild(card);
+        card.querySelector("#vlGo").onclick = function () { card.remove(); decode(j.char); };
+        card.querySelector("#vlNo").onclick = function () { card.remove(); };
+      } else toast("⚠ " + (j.message || t("vl-fail")), 4200);
+    }).catch(function (e) { flash.remove(); toast("⚠ " + e.message); });
+  });
+}
+
 /* ================= 汉字库 ================= */
 var curVol = "all";
 function renderVols() {
@@ -521,6 +726,12 @@ function init() {
   });
   refreshKeyBtn();
   csInit();
+  fetch("/api/graph").then(function (r) { return r.json(); }).then(function (j) { if (j.ok) GRAPH = j; }).catch(function () {});
+  $("#netBtn").addEventListener("click", openNet);
+  $("#netClose").addEventListener("click", closeNet);
+  $("#netMask").addEventListener("click", closeNet);
+  $("#camBtn").addEventListener("click", visionPick);
+  $("#camFile").addEventListener("change", function (e) { visionRun(e.target.files[0]); e.target.value = ""; });
 }
 
 window.ZLK = {

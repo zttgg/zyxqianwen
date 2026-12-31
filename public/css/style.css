@@ -189,6 +189,16 @@ footer{text-align:center;padding:36px 20px;color:var(--ink2);font-size:13px;font
 .md-x{position:absolute;top:10px;right:14px;border:none;background:none;font-size:22px;cursor:pointer;color:var(--ink2)}
 .toast{position:fixed;bottom:34px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 24px;border-radius:24px;font-size:14px;font-family:var(--sans);z-index:99;box-shadow:var(--shadow);max-width:80vw}
 
+/* 评测面板 */
+.eval-card{grid-column:1/-1}
+.eval-lead{font-size:13.5px!important;margin-bottom:10px}
+.eval-table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:13.5px;background:#fff}
+.eval-table th,.eval-table td{border:1px solid rgba(42,38,34,.15);padding:8px 12px;text-align:center}
+.eval-table th{background:var(--paper2)}
+.eval-table .win{color:var(--green);font-weight:700}
+.eval-table .dim{color:#999}
+.eval-note{margin-top:10px;font-size:12px!important;color:var(--ink2)}
+
 /* 在线客服 */
 #csFab{position:fixed;right:26px;bottom:26px;z-index:80;width:58px;height:58px;border-radius:50%;border:none;cursor:pointer;
   background:var(--cinnabar);color:#fff;font-size:24px;box-shadow:0 8px 24px rgba(166,58,42,.45);transition:.25s}
@@ -211,6 +221,19 @@ footer{text-align:center;padding:36px 20px;color:var(--ink2);font-size:13px;font
 .cs-row{display:flex;gap:8px;padding:10px 14px 14px;border-top:1px solid rgba(42,38,34,.1)}
 .cs-row input{flex:1;padding:9px 14px;border:1.5px solid rgba(42,38,34,.25);border-radius:8px;font-family:var(--sans);font-size:13.5px;outline:none;background:#fff}
 .cs-row input:focus{border-color:var(--cinnabar)}
+
+/* 知识图谱弹窗 */
+.net-win{position:fixed;top:4vh;left:50%;transform:translateX(-50%);z-index:92;width:min(960px,94vw);height:92vh;background:var(--card);
+  border-radius:14px;box-shadow:0 24px 70px rgba(42,38,34,.45);display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(42,38,34,.2)}
+.net-win canvas{flex:1;width:100%;cursor:grab;background:#fbf7ec}
+.net-tip{padding:8px 16px;font-size:12px;color:var(--ink2);font-family:var(--sans);border-top:1px solid rgba(42,38,34,.1)}
+#netBtn{cursor:pointer;border:1.5px solid var(--gold);background:none;color:var(--gold);font-size:13px;padding:5px 14px;border-radius:20px;font-family:var(--sans);font-weight:600;transition:.25s}
+#netBtn:hover{background:var(--gold);color:#fff}
+#camBtn{font-size:19px;padding:12px 16px}
+.vl-flash{position:fixed;inset:0;z-index:93;background:rgba(42,38,34,.55);display:flex;align-items:center;justify-content:center}
+.vl-card{background:var(--card);border-radius:14px;padding:30px 40px;text-align:center;box-shadow:var(--shadow);max-width:420px}
+.vl-card .big{font-size:56px;color:var(--cinnabar);margin:8px 0}
+.vl-card p{font-family:var(--sans);font-size:14px;color:var(--ink2);line-height:1.8}
 
 @media (max-width:860px){
   .hero-grid{grid-template-columns:1fr}

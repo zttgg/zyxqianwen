@@ -1,0 +1,279 @@
+{
+ "model": "deepseek/deepseek-v4-flash",
+ "date": "2026-12-31",
+ "summary": {
+  "bare": {
+   "n": 15,
+   "type_acc": 0.8666666666666667,
+   "comp_hit": 0.8666666666666667,
+   "json_ok": null,
+   "bilingual": 0,
+   "ms_avg": 9225
+  },
+  "pipe": {
+   "n": 15,
+   "type_acc": 0.9333333333333333,
+   "comp_hit": 1,
+   "json_ok": 1,
+   "bilingual": 1,
+   "ms_avg": 23641
+  }
+ },
+ "rows": [
+  {
+   "char": "家",
+   "type": "会意",
+   "bare": {
+    "ms": 8686,
+    "type_ok": true,
+    "comp_rate": 1,
+    "has_en": false
+   },
+   "pipe": {
+    "ms": 23999,
+    "json_ok": true,
+    "type_ok": true,
+    "comp_rate": 1,
+    "has_en": true
+   }
+  },
+  {
+   "char": "休",
+   "type": "会意",
+   "bare": {
+    "ms": 6131,
+    "type_ok": true,
+    "comp_rate": 1,
+    "has_en": false
+   },
+   "pipe": {
+    "ms": 21632,
+    "json_ok": true,
+    "type_ok": true,
+    "comp_rate": 1,
+    "has_en": true
+   }
+  },
+  {
+   "char": "明",
+   "type": "会意",
+   "bare": {
+    "ms": 11236,
+    "type_ok": false,
+    "comp_rate": 1,
+    "has_en": false
+   },
+   "pipe": {
+    "ms": 22580,
+    "json_ok": true,
+    "type_ok": true,
+    "comp_rate": 1,
+    "has_en": true
+   }
+  },
+  {
+   "char": "信",
+   "type": "会意",
+   "bare": {
+    "ms": 7635,
+    "type_ok": true,
+    "comp_rate": 1,
+    "has_en": false
+   },
+   "pipe": {
+    "ms": 22466,
+    "json_ok": true,
+    "type_ok": true,
+    "comp_rate": 1,
+    "has_en": true
+   }
+  },
+  {
+   "char": "好",
+   "type": "会意",
+   "bare": {
+    "ms": 6156,
+    "type_ok": true,
+    "comp_rate": 1,
+    "has_en": false
+   },
+   "pipe": {
+    "ms": 20334,
+    "json_ok": true,
+    "type_ok": true,
+    "comp_rate": 1,
+    "has_en": true
+   }
+  },
+  {
+   "char": "安",
+   "type": "会意",
+   "bare": {
+    "ms": 10055,
+    "type_ok": true,
+    "comp_rate": 1,
+    "has_en": false
+   },
+   "pipe": {
+    "ms": 22522,
+    "json_ok": true,
+    "type_ok": true,
+    "comp_rate": 1,
+    "has_en": true
+   }
+  },
+  {
+   "char": "和",
+   "type": "会意",
+   "bare": {
+    "ms": 8315,
+    "type_ok": false,
+    "comp_rate": 1,
+    "has_en": false
+   },
+   "pipe": {
+    "ms": 27555,
+    "json_ok": true,
+    "type_ok": false,
+    "comp_rate": 1,
+    "has_en": true
+   }
+  },
+  {
+   "char": "龙",
+   "type": "象形",
+   "bare": {
+    "ms": 10016,
+    "type_ok": true,
+    "comp_rate": null,
+    "has_en": false
+   },
+   "pipe": {
+    "ms": 23862,
+    "json_ok": true,
+    "type_ok": true,
+    "comp_rate": null,
+    "has_en": true
+   }
+  },
+  {
+   "char": "门",
+   "type": "象形",
+   "bare": {
+    "ms": 11385,
+    "type_ok": true,
+    "comp_rate": null,
+    "has_en": false
+   },
+   "pipe": {
+    "ms": 24090,
+    "json_ok": true,
+    "type_ok": true,
+    "comp_rate": null,
+    "has_en": true
+   }
+  },
+  {
+   "char": "衫",
+   "type": "形声",
+   "bare": {
+    "ms": 12352,
+    "type_ok": true,
+    "comp_rate": 1,
+    "has_en": false
+   },
+   "pipe": {
+    "ms": 26647,
+    "json_ok": true,
+    "type_ok": true,
+    "comp_rate": 1,
+    "has_en": true
+   }
+  },
+  {
+   "char": "桥",
+   "type": "形声",
+   "bare": {
+    "ms": 9998,
+    "type_ok": true,
+    "comp_rate": 1,
+    "has_en": false
+   },
+   "pipe": {
+    "ms": 29468,
+    "json_ok": true,
+    "type_ok": true,
+    "comp_rate": 1,
+    "has_en": true
+   }
+  },
+  {
+   "char": "纸",
+   "type": "形声",
+   "bare": {
+    "ms": 10087,
+    "type_ok": true,
+    "comp_rate": 1,
+    "has_en": false
+   },
+   "pipe": {
+    "ms": 24300,
+    "json_ok": true,
+    "type_ok": true,
+    "comp_rate": 1,
+    "has_en": true
+   }
+  },
+  {
+   "char": "赏",
+   "type": "形声",
+   "bare": {
+    "ms": 10353,
+    "type_ok": true,
+    "comp_rate": 1,
+    "has_en": false
+   },
+   "pipe": {
+    "ms": 24651,
+    "json_ok": true,
+    "type_ok": true,
+    "comp_rate": 1,
+    "has_en": true
+   }
+  },
+  {
+   "char": "慕",
+   "type": "形声",
+   "bare": {
+    "ms": 7454,
+    "type_ok": true,
+    "comp_rate": 1,
+    "has_en": false
+   },
+   "pipe": {
+    "ms": 13537,
+    "json_ok": true,
+    "type_ok": true,
+    "comp_rate": 1,
+    "has_en": true
+   }
+  },
+  {
+   "char": "采",
+   "type": "会意",
+   "bare": {
+    "ms": 8515,
+    "type_ok": true,
+    "comp_rate": 1,
+    "has_en": false
+   },
+   "pipe": {
+    "ms": 26975,
+    "json_ok": true,
+    "type_ok": true,
+    "comp_rate": 1,
+    "has_en": true
+   }
+  }
+ ]
+}

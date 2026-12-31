@@ -19,6 +19,7 @@
       <a href="#zi" data-i="nav-lib">汉字库</a>
       <a href="#quiz" data-i="nav-quiz">文化测验</a>
       <a href="#about" data-i="nav-about">关于作品</a>
+      <button id="netBtn" data-i="nav-net">🕸 文明网络</button>
       <button id="keyBtn" title="API Key">⚙ <span data-i="nav-key">模型密钥</span></button>
       <button id="langBtn">中/EN</button>
     </nav>
@@ -35,6 +36,8 @@
       <div class="search-box">
         <input id="heroInput" maxlength="4" placeholder="输入一个汉字，如：家" autocomplete="off">
         <button id="heroGo" class="btn btn-primary" data-i="hero-go">解码</button>
+        <button id="camBtn" class="btn btn-ghost" title="上传甲骨/碑刻/手写图片，AI 识字并解码">📷</button>
+        <input type="file" id="camFile" accept="image/*" class="hidden">
       </div>
       <div class="quick" id="heroQuick"></div>
       <div class="hero-stat">
@@ -115,6 +118,19 @@
         <h3 data-i="ab-h3">为国际传播原生设计</h3>
         <p data-i="ab-p3">双语输出不是附加翻译，而是核心信息架构：每个字都产出「中外文化意象对照卡」，以学习者母文化为桥梁（龙/dragon、家/hearth、和/harmony）。可直接服务课堂、短视频与文化活动，让汉字故事走出去。</p>
       </div>
+      <div class="about-card eval-card">
+        <h3>📊 技术实证 · 评测基准 v0.1</h3>
+        <p class="eval-lead">15 字试点集（金标准：《说文解字》及学界主流），同一底座模型、同温度下「裸提示 vs 分层流水线」公平对照：</p>
+        <table class="eval-table">
+          <tr><th>指标</th><th>裸提示</th><th>本项目流水线</th></tr>
+          <tr><td>造字法准确率</td><td>86.7%</td><td class="win">93.3%</td></tr>
+          <tr><td>构字部件命中率</td><td>86.7%</td><td class="win">100%</td></tr>
+          <tr><td>结构化输出合法率</td><td class="dim">不支持</td><td class="win">100%</td></tr>
+          <tr><td>双语内容产出率</td><td class="dim">0%</td><td class="win">100%</td></tr>
+          <tr><td>平均时延</td><td class="dim">9.2s</td><td>23.6s（换取全结构）</td></tr>
+        </table>
+        <p class="eval-note">复现脚本开源：github.com/zttgg/zyxqianwen → eval/ ｜ 试点含错例（「和」形声误判），评测集持续扩充至 200 字</p>
+      </div>
       <div class="about-card">
         <h3 data-i="ab-h4">参赛定位</h3>
         <p data-i="ab-p4">一份作品、两赛通用：中国大学生计算机设计大赛国际生「汉学」赛道 + 传智杯全国大学生 AI 生产力挑战赛。团队由中外学生共同组成——产品为谁而建，就由谁来打磨。</p>
@@ -156,6 +172,14 @@
   <div class="cs-log" id="csLog"></div>
   <div class="cs-sugs" id="csSugs"></div>
   <div class="cs-row"><input id="csIn" placeholder="输入您的问题…（Enter 发送）"><button id="csSend" class="btn btn-primary btn-sm">发送</button></div>
+</div>
+
+<!-- ============ 文明网络（知识图谱） ============ -->
+<div id="netMask" class="mask hidden"></div>
+<div id="netWin" class="net-win hidden">
+  <div class="cs-head"><span class="cs-dot"></span>汉字文明网络 · 知识图谱<small id="netStat"></small><button id="netClose" class="cs-x">×</button></div>
+  <canvas id="netCanvas"></canvas>
+  <div class="net-tip" id="netTip">拖拽平移 · 滚轮缩放 · 点选汉字即入解码 · 四色：字(朱) 部件(靛) 成语(金) 典籍/文化(绿)</div>
 </div>
 
 <div id="toast" class="toast hidden"></div>

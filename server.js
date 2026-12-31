@@ -19,7 +19,7 @@ const QINIU_CHAIN = [
   { model: "qiniu/conatus-free" },
   { model: "deepseek/deepseek-v4-flash", opts: { thinking: { type: "disabled" } } }
 ];
-const MAX_BODY = 64 * 1024;
+const MAX_BODY = 8 * 1024 * 1024; /* 拍照识字需上传压缩后的图片 */
 const cache = new Map(); // char+model -> decoded result（只缓存解码结果，绝不缓存密钥）
 
 /* 密钥仅驻留服务端：优先环境变量，其次 data/provider.json（该文件不入 Git） */
@@ -254,10 +254,63 @@ async function apiChat(req, res) {
   json(res, 200, { ok: true, reply: out.content, ms: out.ms, model: out.model || null, usage: out.usage });
 }
 
+/* ---------- 知识图谱：字-部件-成语-典籍-意象 ---------- */
+let graphCache = null;
+function buildGraph() {
+  if (graphCache) return graphCache;
+  const kb = loadKB();
+  let extra = { idioms: [], books: [], cult: [] };
+  try { extra = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "graph-extra.json"), "utf8").replace(/^\uFEFF/, "")); } catch (e) { console.error("[graph] extra load fail", e.message); }
+  const nodes = [], ids = new Set();
+  const add = (id, type, label, desc) => { if (!ids.has(id)) { ids.add(id); nodes.push({ id, type, label, desc: desc || "" }); } };
+  kb.chars.forEach(d => add(d.c, "char", d.c, d.py + " · " + d.en));
+  kb.chars.forEach(d => (d.comp || []).forEach(c => add("rad:" + c.c, "rad", c.c, c.d)));
+  ["idioms", "books", "cult"].forEach(k => extra[k].forEach(n => add(n.id, k === "cult" ? "cult" : k, n.id, n.d)));
+  const links = [];
+  kb.chars.forEach(d => (d.comp || []).forEach(c => links.push({ s: d.c, t: "rad:" + c.c, rel: "构字部件" })));
+  ["idioms", "books", "cult"].forEach(k => extra[k].forEach(n => (n.ch || []).forEach(c => {
+    if (ids.has(c)) links.push({ s: n.id, t: c, rel: k === "idioms" ? "成语含此字" : k === "books" ? "典籍论及" : "文化载体" });
+  })));
+  return graphCache = { nodes, links, stats: { chars: kb.chars.length, rad: nodes.filter(n => n.type === "rad").length, idiom: extra.idioms.length, book: extra.books.length, cult: extra.cult.length } };
+}
+
+/* ---------- 拍照识字（视觉模型链） ---------- */
+const VL_CHAIN = [
+  { model: "deepseek/deepseek-v4-flash-vision-exp", opts: {} },
+  { model: "qwen/qwen3.8-omni-flash", opts: {} }
+];
+const VL_PROMPT = "你是古文字辨识专家。图中可能是甲骨、金文、篆书、碑刻拓片或现代印刷/手写汉字。请识别它对应的现代规范汉字。只输出 JSON：{\"char\":\"单个现代汉字或空串\",\"era\":\"判断的书体或时代\",\"confidence\":0到1,\"reason\":\"40字内依据\"}";
+
+async function apiVision(req, res) {
+  const body = await readBody(req);
+  let img = String(body.image || "");
+  if (!img || !/^data:image\/(png|jpeg|webp);base64,/.test(img)) {
+    return json(res, 400, { ok: false, code: "BAD_IMAGE", message: "请上传 png/jpeg/webp 图片" });
+  }
+  if (img.length > 4.5 * 1024 * 1024) return json(res, 400, { ok: false, code: "IMAGE_TOO_BIG", message: "图片过大（限 4.5MB）" });
+  const cfg = loadProvider();
+  if (!cfg.key) return json(res, 503, { ok: false, code: "NO_SERVER_KEY", message: "服务端未配置模型密钥" });
+  let last;
+  for (const entry of VL_CHAIN) {
+    try {
+      const out = await callLLM(UPSTREAM_QINIU, cfg.key, entry.model, [
+        { role: "user", content: [{ type: "image_url", image_url: { url: img } }, { type: "text", text: VL_PROMPT }] }
+      ], 0.1, entry.opts, 500, 55000);
+      let parsed;
+      try { parsed = JSON.parse(stripFences(out.content)); } catch (e) { parsed = { char: "", reason: out.content.slice(0, 100), confidence: 0 }; }
+      if (parsed.char && /[\u3400-\u9FFF\uF900-\uFAFF]/.test(parsed.char)) {
+        return json(res, 200, { ok: true, model: entry.model, ms: out.ms, char: parsed.char.slice(0, 1), era: parsed.era || "", confidence: parsed.confidence, reason: parsed.reason || "" });
+      }
+      last = new Error("未识别出汉字");
+    } catch (e) { last = e; if (e.code !== "RATE_LIMIT" && e.code !== "UPSTREAM_ERROR") break; }
+  }
+  json(res, 502, { ok: false, code: "VISION_FAILED", message: (last && last.message) || "未能识别，换一张更清晰的图试试" });
+}
+
 /* ---------- 静态服务 ---------- */
 let kbCache = null;
 function loadKB() {
-  if (!kbCache) kbCache = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "kb.json"), "utf8"));
+  if (!kbCache) kbCache = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "kb.json"), "utf8").replace(/^\uFEFF/, ""));
   return kbCache;
 }
 
@@ -288,6 +341,15 @@ const server = http.createServer((req, res) => {
     if (req.method === "GET" && u.pathname === "/api/kb") {
       const kb = loadKB();
       return json(res, 200, { ok: true, count: kb.chars.length, kb });
+    }
+    if (req.method === "GET" && u.pathname === "/api/graph") {
+      return json(res, 200, Object.assign({ ok: true }, buildGraph()));
+    }
+    if (req.method === "POST" && u.pathname === "/api/vision") {
+      return apiVision(req, res).catch((e) => {
+        console.error("[vision]", e.code || e.message);
+        json(res, e.status || 500, { ok: false, code: e.code || "SERVER_ERROR", message: e.message === "BODY_TOO_LARGE" ? "图片过大" : e.message });
+      });
     }
     if (req.method === "POST" && u.pathname === "/api/decode") {
       return apiDecode(req, res).catch((e) => {
