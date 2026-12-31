@@ -20,6 +20,7 @@
       <a href="#zi" data-i="nav-lib">汉字库</a>
       <a href="#photo" data-i="nav-photo">营造实拍</a>
       <a href="#game" data-i="nav-game">营造工匠</a>
+      <a href="#mem" data-i="nav-mem">消消乐</a>
       <a href="#quiz" data-i="nav-quiz">文化测验</a>
       <a href="#about" data-i="nav-about">关于作品</a>
       <button id="netBtn" data-i="nav-net">🕸 文明网络</button>
@@ -40,6 +41,7 @@
         <input id="heroInput" maxlength="4" placeholder="输入一个汉字，如：栋 / 桥 / 家" autocomplete="off">
         <button id="heroGo" class="btn btn-primary" data-i="hero-go">解码</button>
         <button id="camBtn" class="btn btn-ghost" title="上传甲骨/碑刻/手写图片，AI 识字并解码">📷</button>
+        <button id="handBtn" class="btn btn-ghost" title="手写一个汉字或甲骨符号，让 AI 猜">✍</button>
         <input type="file" id="camFile" accept="image/*" class="hidden">
       </div>
       <div class="quick" id="heroQuick"></div>
@@ -192,6 +194,19 @@
   <span data-i="foot">本作品由中外学生团队创作 · 知识库参考《说文解字》及学界主流字源研究</span>
 </footer>
 
+<!-- ============ 甲骨消消乐 ============ -->
+<section id="mem" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker" data-i="mem-kicker">MEMORY</div>
+      <h2 data-i="mem-title">甲骨消消乐</h2>
+      <p data-i="mem-sub">翻开卡片，把甲骨真图和它的现代字配成对 · 6 对 12 张，步数越少越懂汉字</p>
+    </div>
+    <div class="mem-head"><span id="memInfo"></span><button class="btn btn-ghost btn-sm" id="memNew" data-i="mem-new">重新开局</button></div>
+    <div class="mem-grid" id="memGrid"></div>
+  </div>
+</section>
+
 <!-- ============ 密钥设置 ============ -->
 <div id="mask" class="mask hidden"></div>
 <div id="modal" class="modal hidden">
@@ -228,6 +243,17 @@
   <div class="cs-head"><span class="cs-dot"></span>汉字文明网络 · 知识图谱<small id="netStat"></small><button id="netClose" class="cs-x">×</button></div>
   <canvas id="netCanvas"></canvas>
   <div class="net-tip" id="netTip">拖拽平移 · 滚轮缩放 · 点选汉字即入解码 · 四色：字(朱) 部件(靛) 成语(金) 典籍/文化(绿)</div>
+</div>
+
+<!-- ============ 手写识字画板 ============ -->
+<div id="handMask" class="mask hidden"></div>
+<div id="handWin" class="hand-win hidden">
+  <div class="cs-head"><span class="cs-dot"></span>手写识字 · 画一个汉字<small>AI 识别后自动进入解码</small><button id="handX" class="cs-x">×</button></div>
+  <canvas id="handCanvas" width="560" height="380"></canvas>
+  <div class="hand-row">
+    <button id="handClear" class="btn btn-ghost btn-sm">清空</button>
+    <button id="handGo" class="btn btn-primary btn-sm">让 AI 猜 ✦</button>
+  </div>
 </div>
 
 <div id="toast" class="toast hidden"></div>

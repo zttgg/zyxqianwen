@@ -120,6 +120,8 @@ header{position:sticky;top:0;z-index:60;background:rgba(246,241,227,.94);backdro
 .teach{margin-top:14px;font-size:13.5px;color:var(--ink2);font-family:var(--sans);background:#f4f7f4;border:1px dashed var(--green);padding:10px 14px;border-radius:8px}
 
 /* contrast card */
+.cc-langrow{display:flex;align-items:center;gap:10px;font-family:var(--sans);font-size:13px;color:var(--ink2);margin-bottom:14px;background:var(--paper2);border-radius:8px;padding:8px 14px}
+.cc-langrow select{padding:5px 10px;border:1.5px solid rgba(42,38,34,.25);border-radius:6px;background:#fff;font-size:13px;font-family:var(--sans)}
 .cc-wrap{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .cc-side{border-radius:var(--r);padding:24px;min-height:150px}
 .cc-side.cn{background:linear-gradient(160deg,#fdf3ec,#f7e8dd);border:1.5px solid rgba(166,58,42,.4)}
@@ -256,6 +258,27 @@ footer{text-align:center;padding:36px 20px;color:var(--ink2);font-size:13px;font
 .ph-actions{display:flex;align-items:center;gap:10px;margin-top:10px}
 .ph-src{font-size:12px;font-family:var(--sans);color:var(--blue)}
 .ph-credit{padding:6px 14px 12px;font-size:10.5px;color:var(--ink2);font-family:var(--sans);border-top:1px dashed rgba(42,38,34,.15);margin-top:8px}
+
+/* 手写识字 */
+.hand-win{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:95;width:min(600px,94vw);background:var(--card);
+  border-radius:14px;box-shadow:0 24px 70px rgba(42,38,34,.45);overflow:hidden}
+.hand-win canvas{display:block;width:100%;height:380px;background:#fff;cursor:crosshair;touch-action:none}
+.hand-row{display:flex;gap:10px;justify-content:flex-end;padding:12px 16px}
+
+/* 甲骨消消乐 */
+.mem-head{display:flex;align-items:center;justify-content:space-between;max-width:640px;margin:0 auto 14px;font-family:var(--sans);font-size:14px;color:var(--ink2)}
+.mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:640px;margin:0 auto}
+.mcard{aspect-ratio:3/4;perspective:700px;cursor:pointer}
+.mcard .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.mcard.flip .in{transform:rotateY(180deg)}
+.mface{position:absolute;inset:0;backface-visibility:hidden;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:1.5px solid rgba(42,38,34,.18);background:var(--card);box-shadow:var(--shadow)}
+.mface.back{background:linear-gradient(150deg,var(--cinnabar),#c8563f);color:#fff;font-size:30px}
+.mface.front{transform:rotateY(180deg)}
+.mface img{width:78%;height:70%;object-fit:contain}
+.mface .mg{font-size:52px;font-family:var(--serif)}
+.mcard.done .mface.front{border-color:var(--green);background:#eef5ec}
+.mcard.done{pointer-events:none;opacity:.85}
 
 /* 拼字游戏 */
 .game-box{max-width:720px;margin:0 auto}

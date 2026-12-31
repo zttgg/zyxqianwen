@@ -97,14 +97,20 @@ const L3_CS = [
 ].join("\n");
 const csBucket = new Map(); // ip -> 最近发送时间（防滥用，不存内容）
 
-function decodeMessages(char, kbHit) {
+const L1_NAMES = { en: "英语/西方", th: "泰语/泰国", vi: "越南语/越南", kh: "高棉语/柬埔寨", hi: "印地语/印度", sw: "斯瓦希里语/东非", es: "西班牙语/拉美与西班牙", fr: "法语/法国", ar: "阿拉伯语/中东", ja: "日语/日本", ko: "韩语/朝鲜半岛", ru: "俄语/俄罗斯", de: "德语/德奥" };
+
+function decodeMessages(char, kbHit, l1) {
+  let extra = "";
+  if (l1 && l1 !== "en") {
+    extra = " 学习者母语为" + L1_NAMES[l1] + "文化：contrast.west 请用该文化中最贴切的意象撰写，先用" + L1_NAMES[l1].split("/")[0] + "书写核心词（括注中文），insight 用中文点出该文化与汉字意象的异同。";
+  }
   return [
     { role: "system", content: L1_SYSTEM },
     {
       role: "user",
-      content: kbHit
+      content: (kbHit
         ? "请解码汉字：「" + char + "」。注意：该字在内置知识库中已有校订条目，请结合学术共识生成结构化 JSON，若与常识冲突以可靠字源为准。"
-        : "请解码汉字：「" + char + "」。"
+        : "请解码汉字：「" + char + "」。") + extra
     }
   ];
 }
@@ -189,19 +195,20 @@ async function apiDecode(req, res) {
   const byok = !!apiKey;
   const model = byok ? (["qwen-plus", "qwen-max", "qwen-turbo"].includes(body.model) ? body.model : "qwen-plus") : QINIU_CHAIN[0].model;
 
+  const l1 = L1_NAMES[body.l1] ? body.l1 : "";
   const kb = loadKB();
   const kbHit = kb.chars.find((d) => d.c === char);
-  const cacheKey = (byok ? "ds:" + model : "qn:") + char;
+  const cacheKey = (byok ? "ds:" + model : "qn:") + char + (l1 ? ":" + l1 : "");
   const cached = cache.get(cacheKey);
   if (cached) return json(res, 200, { ok: true, source: "cache", model, ms: 0, usage: null, data: cached, kbHit: !!kbHit });
 
   const first = byok
-    ? await callLLM(UPSTREAM_DS, apiKey, model, decodeMessages(char, kbHit), 0.4)
-    : await callChain(decodeMessages(char, kbHit), 0.4, 1600);
+    ? await callLLM(UPSTREAM_DS, apiKey, model, decodeMessages(char, kbHit, l1), 0.4)
+    : await callChain(decodeMessages(char, kbHit, l1), 0.4, 1600);
   let data;
   const repair = (bad) => (byok
-    ? callLLM(UPSTREAM_DS, apiKey, model, [...decodeMessages(char, kbHit), { role: "assistant", content: bad }, { role: "user", content: "输出不是合法 JSON。请只重新输出严格 JSON，无代码块、无解释。" }], 0.1)
-    : callChain([...decodeMessages(char, kbHit), { role: "assistant", content: bad }, { role: "user", content: "输出不是合法 JSON。请只重新输出严格 JSON，无代码块、无解释。" }], 0.1));
+    ? callLLM(UPSTREAM_DS, apiKey, model, [...decodeMessages(char, kbHit, l1), { role: "assistant", content: bad }, { role: "user", content: "输出不是合法 JSON。请只重新输出严格 JSON，无代码块、无解释。" }], 0.1)
+    : callChain([...decodeMessages(char, kbHit, l1), { role: "assistant", content: bad }, { role: "user", content: "输出不是合法 JSON。请只重新输出严格 JSON，无代码块、无解释。" }], 0.1));
   try { data = JSON.parse(stripFences(first.content)); }
   catch (e) {
     const second = await repair(first.content);
