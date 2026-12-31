@@ -128,19 +128,12 @@ function decode(char) {
     document.getElementById("work").scrollIntoView({ behavior: "smooth" });
     return;
   }
-  var key = getKey();
-  if (!key) {
-    cur = { char: char, pinyin: "?", en: "", levels: [], comps: [], story: t("nokey"), storyEn: "", quotes: [], example: {}, contrast: null, teach: "", src: "none" };
-    renderWork();
-    document.getElementById("work").scrollIntoView({ behavior: "smooth" });
-    return;
-  }
   cur = { char: char, loading: true };
   renderWork();
   document.getElementById("work").scrollIntoView({ behavior: "smooth" });
   fetch("/api/decode", {
     method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ char: char, apiKey: key, model: getModel() })
+    body: JSON.stringify({ char: char, apiKey: getKey(), model: getModel() })
   }).then(function (r) { return r.json(); }).then(function (j) {
     if (!j.ok) {
       cur = { char: char, story: "解码失败：" + (j.message || j.code || "未知错误"), storyEn: "", levels: [], comps: [], quotes: [], example: {}, contrast: null, teach: "", src: "none" };
@@ -288,12 +281,10 @@ function enhance() {
   if (!cur) return;
   var char = cur.char;
   var hit = kbEntry(char);
-  var key = getKey();
-  if (!key) { openModal(); toast(lang === "zh" ? "请先保存 API Key" : "Save an API key first"); return; }
   cur = { char: char, loading: true }; renderWork();
   fetch("/api/decode", {
     method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ char: char, apiKey: key, model: getModel() })
+    body: JSON.stringify({ char: char, apiKey: getKey(), model: getModel() })
   }).then(function (r) { return r.json(); }).then(function (j) {
     if (j.ok) {
       cur = llmToVM(j.data, hit);
@@ -310,7 +301,6 @@ function ask(preset) {
   var text = preset || (input && input.value.trim());
   if (!text) return;
   if (input) input.value = "";
-  if (!getKey()) { openModal(); toast(lang === "zh" ? "AI 追问需要 API Key" : "Chat needs an API key"); return; }
   var log = $("#chatLog");
   log.insertAdjacentHTML("beforeend", '<div class="msg user">' + esc(text) + "</div>");
   var th = document.createElement("div"); th.className = "msg ai thinking"; th.textContent = "…";
@@ -327,6 +317,59 @@ function ask(preset) {
     if (j.ok) chatHist.push({ role: "assistant", content: j.reply });
     log.scrollTop = log.scrollHeight;
   }).catch(function (e) { th.classList.remove("thinking"); th.textContent = "⚠ " + e.message; });
+}
+
+/* ================= 在线客服 ================= */
+var csHist = [], csOpened = false;
+function csMsg(role, text) {
+  var log = $("#csLog");
+  log.insertAdjacentHTML("beforeend", '<div class="msg ' + (role === "user" ? "user" : "ai") + '">' + esc(text) + "</div>");
+  log.scrollTop = log.scrollHeight;
+}
+function csSend(preset) {
+  var input = $("#csIn");
+  var text = preset || (input && input.value.trim());
+  if (!text) return;
+  if (input) input.value = "";
+  csMsg("user", text);
+  csHist.push({ role: "user", content: text });
+  var log = $("#csLog");
+  var th = document.createElement("div"); th.className = "msg ai thinking"; th.textContent = "字小乾正在输入…";
+  log.appendChild(th); log.scrollTop = log.scrollHeight;
+  fetch("/api/chat", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ cs: true, messages: csHist })
+  }).then(function (r) { return r.json(); }).then(function (j) {
+    th.classList.remove("thinking");
+    var reply = j.ok ? j.reply : ("⚠ " + (j.message || j.code || "服务繁忙，请稍后再试"));
+    th.textContent = reply;
+    if (j.ok) csHist.push({ role: "assistant", content: j.reply });
+    log.scrollTop = log.scrollHeight;
+  }).catch(function (e) { th.classList.remove("thinking"); th.textContent = "⚠ 网络错误：" + e.message; });
+}
+function csInit() {
+  $("#csFab").addEventListener("click", function () {
+    csOpened = !csOpened;
+    $("#csWin").classList.toggle("hidden", !csOpened);
+    if (csOpened) {
+      var badge = document.querySelector("#csFab .cs-badge");
+      if (badge) badge.remove();
+      if (!csHist.length) {
+        csMsg("ai", lang === "zh"
+          ? "您好！我是「字小乾」🏮 本站在线客服。想解码汉字：直接在页面顶部输入即可。也可以问我网站用法、汉字文化或这个作品本身～"
+          : "Hi, I'm ZiXiaoQian 🏮 the site assistant. Type a character above to decode it, or ask me anything about Hanzi culture and this project.");
+        var sugs = lang === "zh"
+          ? ["这个网站怎么用？", "帮我讲讲「龙」字", "这个作品是参加什么比赛的？"]
+          : ["How to use this site?", "Tell me about 龙", "What contest is this project for?"];
+        $("#csSugs").innerHTML = sugs.map(function (s) {
+          return '<span onclick="ZLK.csAsk(\'' + esc(s) + '\')">' + esc(s) + "</span>";
+        }).join("");
+      }
+    }
+  });
+  $("#csMin").addEventListener("click", function () { csOpened = false; $("#csWin").classList.add("hidden"); });
+  $("#csSend").addEventListener("click", function () { csSend(); });
+  $("#csIn").addEventListener("keydown", function (e) { if (e.key === "Enter") csSend(); });
 }
 
 /* ================= 传播卡片导出 ================= */
@@ -477,6 +520,7 @@ function init() {
     toast(lang === "zh" ? "已清除" : "Cleared");
   });
   refreshKeyBtn();
+  csInit();
 }
 
 window.ZLK = {
@@ -485,6 +529,7 @@ window.ZLK = {
   setVol: function (v) { curVol = v; renderVols(); renderGrid(); },
   enhance: enhance, ask: ask, exportCard: exportCard,
   keyAsk: function (e) { if (e.key === "Enter") ask(); },
+  csAsk: function (s) { csSend(s); },
   ans: ans, nextQ: function () { qi++; renderQuiz(); }, retryQuiz: pickQuiz,
   ansQ: function (i, el) {
     var q = cur && cur.quiz; if (!q) return;

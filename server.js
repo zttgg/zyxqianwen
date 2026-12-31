@@ -11,9 +11,31 @@ const PORT = Number(process.env.PORT) || 8081;
 const HOST = process.env.HOST || "0.0.0.0";
 const ROOT = __dirname;
 const PUBLIC = path.join(ROOT, "public");
-const UPSTREAM = "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions";
+const UPSTREAM_DS = "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions";
+const UPSTREAM_QINIU = "https://api.qnaigc.com/v1/chat/completions";
+/* 服务端默认模型链：免费模型全局限流时自动切换备用（均可用同一七牛 Key）
+   thinking:disabled 让 flash 模型跳过深度推理，结构化解码从 100s+ 降到 ~25s */
+const QINIU_CHAIN = [
+  { model: "qiniu/conatus-free" },
+  { model: "deepseek/deepseek-v4-flash", opts: { thinking: { type: "disabled" } } }
+];
 const MAX_BODY = 64 * 1024;
 const cache = new Map(); // char+model -> decoded result（只缓存解码结果，绝不缓存密钥）
+
+/* 密钥仅驻留服务端：优先环境变量，其次 data/provider.json（该文件不入 Git） */
+let providerCfg = null;
+function loadProvider() {
+  if (providerCfg) return providerCfg;
+  let key = process.env.QINIU_API_KEY || "";
+  if (!key) {
+    try {
+      providerCfg = { key: JSON.parse(fs.readFileSync(path.join(ROOT, "data", "provider.json"), "utf8").replace(/^\uFEFF/, "")).qiniuKey || "" };
+      return providerCfg;
+    } catch (e) { providerCfg = { key: "" }; }
+  }
+  providerCfg = { key };
+  return providerCfg;
+}
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -55,7 +77,8 @@ const L1_SYSTEM = [
   "2) levels 必须为五个阶段：甲骨文、金文、小篆、隶书、楷书；早期无字形的（如部分后起字），在对应 stage 的 note 写明「未见早于×的字形」。",
   "3) story 必须包含：构字理据 + 一个具体文化场景/典故 + 该字在现代生活中的延续。",
   "4) contrast 面向来华留学生视角，选其最可能有的文化对应物做对照（如 龙/dragon、家/hearth、竹/bamboo vs oak）。",
-  "5) 所有中文简体；英文地道简洁，不用中式直译。"
+  "5) 所有中文简体；英文地道简洁，不用中式直译。",
+  "6) 控制篇幅以加快响应：story 控制在 120-160 字，storyEn 60-90 词，quotes 最多 2 条，各项说明从简，直接输出 JSON。"
 ].join("\n");
 
 const L2_CHAT = [
@@ -64,6 +87,15 @@ const L2_CHAT = [
   "默认中文回答；若用户用英文提问则英文回答；可适当双语对照。",
   "涉及字源时说明依据，不确定就坦承不确定。回答 200 字以内，可用轻量 markdown。"
 ].join("\n");
+
+const L3_CS = [
+  "你是「字里乾坤」网站的在线客服「字小乾」，服务对象包括来华留学生、中文学习者和参赛评委。",
+  "职责：① 指导用户使用网站（顶部输入汉字即可解码；知识库 30 字即时呈现；其余字由 AI 实时解码）；② 解答汉字文化问题；③ 介绍作品本身（AI 汉字文化解码与中外传播智能体，双赛作品）。",
+  "风格：热情、专业、简洁，120 字以内；用户用英文提问则用英文回复，可用轻量 markdown。",
+  "若用户想查某个汉字，告诉他直接在页面顶部输入框输入该字并点击「解码」即可。",
+  "不回答与网站、汉字文化、作品无关的内容，礼貌地引导回主题。"
+].join("\n");
+const csBucket = new Map(); // ip -> 最近发送时间（防滥用，不存内容）
 
 function decodeMessages(char, kbHit) {
   return [
@@ -110,23 +142,40 @@ function stripFences(s) {
   return s;
 }
 
-async function callLLM(apiKey, model, messages, temperature) {
+async function callLLM(base, apiKey, model, messages, temperature, opts, maxTokens, timeoutMs) {
   const t0 = Date.now();
-  const r = await fetch(UPSTREAM, {
+  const payload = Object.assign({ model: model, messages: messages, temperature: temperature, max_tokens: maxTokens || 1800 }, opts || {});
+  const r = await fetch(base, {
     method: "POST",
     headers: { "Content-Type": "application/json", "Authorization": "Bearer " + apiKey },
-    body: JSON.stringify({ model: model, messages: messages, temperature: temperature, max_tokens: 4000 }),
-    signal: AbortSignal.timeout(90000)
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(timeoutMs || 60000)
   });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) {
     const err = new Error((j.error && j.error.message) || ("UPSTREAM_" + r.status));
-    err.status = r.status === 401 ? 401 : 502;
-    err.code = r.status === 401 ? "INVALID_KEY" : "UPSTREAM_ERROR";
+    err.status = r.status === 401 ? 401 : r.status === 429 ? 429 : 502;
+    err.code = r.status === 401 ? "INVALID_KEY" : r.status === 429 ? "RATE_LIMIT" : "UPSTREAM_ERROR";
     throw err;
   }
   const content = j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
   return { content, usage: j.usage || null, ms: Date.now() - t0 };
+}
+
+/* 服务端默认链路：七牛免费模型限流/不可用时自动落到备用模型 */
+async function callChain(messages, temperature, maxTokens) {
+  const cfg = loadProvider();
+  if (!cfg.key) { const e = new Error("服务端未配置模型密钥"); e.code = "NO_SERVER_KEY"; e.status = 503; throw e; }
+  let last;
+  for (const entry of QINIU_CHAIN) {
+    try {
+      const out = await callLLM(UPSTREAM_QINIU, cfg.key, entry.model, messages, temperature, entry.opts, maxTokens, 55000);
+      out.model = entry.model;
+      return out;
+    }
+    catch (e) { last = e; if (e.code !== "RATE_LIMIT" && e.code !== "UPSTREAM_ERROR") throw e; }
+  }
+  throw last;
 }
 
 /* ---------- API ---------- */
@@ -137,50 +186,72 @@ async function apiDecode(req, res) {
     return json(res, 400, { ok: false, code: "BAD_CHAR", message: "请输入单个汉字（也支持扩展区生僻字）" });
   }
   const apiKey = String(body.apiKey || "").trim();
-  if (!apiKey) return json(res, 400, { ok: false, code: "NO_KEY", message: "请在设置中填入模型 API Key" });
-  const model = ["qwen-plus", "qwen-max", "qwen-turbo"].includes(body.model) ? body.model : "qwen-plus";
+  const byok = !!apiKey;
+  const model = byok ? (["qwen-plus", "qwen-max", "qwen-turbo"].includes(body.model) ? body.model : "qwen-plus") : QINIU_CHAIN[0].model;
 
   const kb = loadKB();
   const kbHit = kb.chars.find((d) => d.c === char);
-  const cacheKey = model + ":" + char;
+  const cacheKey = (byok ? "ds:" + model : "qn:") + char;
   const cached = cache.get(cacheKey);
   if (cached) return json(res, 200, { ok: true, source: "cache", model, ms: 0, usage: null, data: cached, kbHit: !!kbHit });
 
-  const first = await callLLM(apiKey, model, decodeMessages(char, kbHit), 0.4);
+  const first = byok
+    ? await callLLM(UPSTREAM_DS, apiKey, model, decodeMessages(char, kbHit), 0.4)
+    : await callChain(decodeMessages(char, kbHit), 0.4, 1600);
   let data;
+  const repair = (bad) => (byok
+    ? callLLM(UPSTREAM_DS, apiKey, model, [...decodeMessages(char, kbHit), { role: "assistant", content: bad }, { role: "user", content: "输出不是合法 JSON。请只重新输出严格 JSON，无代码块、无解释。" }], 0.1)
+    : callChain([...decodeMessages(char, kbHit), { role: "assistant", content: bad }, { role: "user", content: "输出不是合法 JSON。请只重新输出严格 JSON，无代码块、无解释。" }], 0.1));
   try { data = JSON.parse(stripFences(first.content)); }
   catch (e) {
-    const second = await callLLM(apiKey, model, [
-      ...decodeMessages(char, kbHit),
-      { role: "assistant", content: first.content },
-      { role: "user", content: "输出不是合法 JSON。请只重新输出严格 JSON，无代码块、无解释。" }
-    ], 0.1);
+    const second = await repair(first.content);
     try { data = JSON.parse(stripFences(second.content)); }
     catch (e2) { return json(res, 502, { ok: false, code: "BAD_MODEL_JSON", message: "模型输出解析失败，请重试" }); }
   }
   data.char = char;
   if (kbHit) data._kb = { evo: kbHit.evo, story: kbHit.story, storyEn: kbHit.storyEn, q: kbHit.q };
   cache.set(cacheKey, data);
-  json(res, 200, { ok: true, source: "llm", model, ms: first.ms, usage: first.usage, data, kbHit: !!kbHit });
+  json(res, 200, { ok: true, source: "llm", model: first.model || model, ms: first.ms, usage: first.usage, data, kbHit: !!kbHit });
 }
 
 async function apiChat(req, res) {
   const body = await readBody(req);
   const apiKey = String(body.apiKey || "").trim();
-  if (!apiKey) return json(res, 400, { ok: false, code: "NO_KEY", message: "请在设置中填入模型 API Key" });
-  const model = ["qwen-plus", "qwen-max", "qwen-turbo"].includes(body.model) ? body.model : "qwen-plus";
   const msgs = Array.isArray(body.messages) ? body.messages
     .filter((m) => (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
     .slice(-10) : [];
   if (!msgs.length || msgs[msgs.length - 1].role !== "user") {
     return json(res, 400, { ok: false, code: "BAD_MESSAGES", message: "缺少有效消息" });
   }
+  msgs.forEach((m) => { if (m.content.length > 2000) m.content = m.content.slice(0, 2000); });
   const context = String(body.context || "").slice(0, 3000);
-  const out = await callLLM(apiKey, model, [
-    { role: "system", content: L2_CHAT + (context ? "\n\n【当前汉字解码上下文】\n" + context : "") },
-    ...msgs
-  ], 0.6);
-  json(res, 200, { ok: true, reply: out.content, ms: out.ms, usage: out.usage });
+
+  /* 在线客服：无需任何密钥，走服务端默认七牛链路 */
+  if (body.cs) {
+    const ip = (req.headers["x-forwarded-for"] || req.socket.remoteAddress || "local").split(",")[0].trim();
+    const now = Date.now();
+    const last = csBucket.get(ip) || 0;
+    if (now - last < 2000) return json(res, 429, { ok: false, code: "TOO_FAST", message: "发送太频繁，请稍候片刻" });
+    csBucket.set(ip, now);
+    const out = await callChain([{ role: "system", content: L3_CS }, ...msgs], 0.7);
+    return json(res, 200, { ok: true, reply: out.content, ms: out.ms, model: out.model, usage: out.usage });
+  }
+
+  /* 伴学追问：BYOK 优先，未配置密钥时同样走服务端默认链路 */
+  let out;
+  if (apiKey) {
+    const model = ["qwen-plus", "qwen-max", "qwen-turbo"].includes(body.model) ? body.model : "qwen-plus";
+    out = await callLLM(UPSTREAM_DS, apiKey, model, [
+      { role: "system", content: L2_CHAT + (context ? "\n\n【当前汉字解码上下文】\n" + context : "") },
+      ...msgs
+    ], 0.6);
+  } else {
+    out = await callChain([
+      { role: "system", content: L2_CHAT + (context ? "\n\n【当前汉字解码上下文】\n" + context : "") },
+      ...msgs
+    ], 0.6);
+  }
+  json(res, 200, { ok: true, reply: out.content, ms: out.ms, model: out.model || null, usage: out.usage });
 }
 
 /* ---------- 静态服务 ---------- */
