@@ -245,6 +245,18 @@ footer{text-align:center;padding:36px 20px;color:var(--ink2);font-size:13px;font
 .mtag{font-size:10px;font-family:var(--sans);padding:1px 7px;border-radius:8px;color:#fff}
 .mtag.real{background:var(--green)} .mtag.ai{background:var(--gold)} .mtag.none{background:#999}
 
+/* 营造实拍 */
+.ph-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.ph-card{background:var(--card);border:1px solid rgba(42,38,34,.12);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);transition:.25s}
+.ph-card:hover{transform:translateY(-4px)}
+.ph-card img{width:100%;height:160px;object-fit:cover;display:block;background:var(--paper2)}
+.ph-body{padding:12px 14px 8px}
+.ph-label{font-size:15.5px;letter-spacing:1px;display:flex;align-items:center;gap:8px}
+.ph-ch{display:inline-flex;width:30px;height:30px;border-radius:6px;background:var(--cinnabar);color:#fff;align-items:center;justify-content:center;font-size:17px;flex:none}
+.ph-actions{display:flex;align-items:center;gap:10px;margin-top:10px}
+.ph-src{font-size:12px;font-family:var(--sans);color:var(--blue)}
+.ph-credit{padding:6px 14px 12px;font-size:10.5px;color:var(--ink2);font-family:var(--sans);border-top:1px dashed rgba(42,38,34,.15);margin-top:8px}
+
 /* 拼字游戏 */
 .game-box{max-width:720px;margin:0 auto}
 .gm-card{background:var(--card);border:1px solid rgba(42,38,34,.12);border-radius:var(--r);padding:26px 28px;box-shadow:var(--shadow)}

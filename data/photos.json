@@ -1,0 +1,65 @@
+{
+ "zhaozhou": {
+  "file": "assets/photos/zhaozhou.jpg",
+  "title": "Zhaozhou Bridge.jpg",
+  "ch": "桥",
+  "label": "赵州桥",
+  "license": "Public domain",
+  "artist": "English Wikipedia user Zhao 1974",
+  "page": "https://commons.wikimedia.org/wiki/File:Zhaozhou_Bridge.jpg"
+ },
+ "lugou": {
+  "file": "assets/photos/lugou.jpg",
+  "title": "Lugou Bridge 2.jpg",
+  "ch": "桥",
+  "label": "卢沟桥",
+  "license": "CC0",
+  "artist": "H2v5o68z",
+  "page": "https://commons.wikimedia.org/wiki/File:Lugou_Bridge_2.jpg"
+ },
+ "dujiangyan": {
+  "file": "assets/photos/dujiangyan.jpg",
+  "title": "Dujiang Weir.jpg",
+  "ch": "水",
+  "label": "都江堰",
+  "license": "CC BY-SA 4.0",
+  "artist": "星星",
+  "page": "https://commons.wikimedia.org/wiki/File:Dujiang_Weir.jpg"
+ },
+ "sunmao": {
+  "file": "assets/photos/sunmao.jpg",
+  "title": "太和殿轉角柱頭榫卯.JPG",
+  "ch": "栋",
+  "label": "榫卯",
+  "license": "CC BY-SA 3.0",
+  "artist": "秋水平湖",
+  "page": "https://commons.wikimedia.org/wiki/File:%E5%A4%AA%E5%92%8C%E6%AE%BF%E8%BD%89%E8%A7%92%E6%9F%B1%E9%A0%AD%E6%A6%AB%E5%8D%AF.JPG"
+ },
+ "oracle": {
+  "file": "assets/photos/oracle.jpg",
+  "title": "Inscribed oracle turtle shell, Shang Dynasty, Huayuanzhuang, Anyang, Henan.jpg",
+  "ch": "龙",
+  "label": "殷墟甲骨实物",
+  "license": "CC0",
+  "artist": "Furius",
+  "page": "https://commons.wikimedia.org/wiki/File:Inscribed_oracle_turtle_shell,_Shang_Dynasty,_Huayuanzhuang,_Anyang,_Henan.jpg"
+ },
+ "siheyuan": {
+  "file": "assets/photos/siheyuan.jpg",
+  "title": "Beijingdoorpic1.jpg",
+  "ch": "庭",
+  "label": "四合院",
+  "license": "CC BY-SA 2.0",
+  "artist": "einalem",
+  "page": "https://commons.wikimedia.org/wiki/File:Beijingdoorpic1.jpg"
+ },
+ "huizhou": {
+  "file": "assets/photos/huizhou.jpg",
+  "title": "Xidi - 05.JPG",
+  "ch": "瓦",
+  "label": "徽派民居",
+  "license": "Public domain",
+  "artist": "Anna Frodesiak",
+  "page": "https://commons.wikimedia.org/wiki/File:Xidi_-_05.JPG"
+ }
+}

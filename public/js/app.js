@@ -40,7 +40,8 @@ var I18N = {
     "md-model": "模型", "md-save": "保存", "md-clear": "清除", "md-get": "还没有 Key？去阿里云百炼免费获取 →",
     "tab-evo": "字形演变", "tab-comp": "构字理据", "tab-story": "文化解码", "tab-cc": "中外对照", "tab-chat": "AI 追问", "tab-quiz": "一字一测", "tab-graph": "关系图谱",
     "nav-net": "🕸 文明网络", "net-stat": "节点", "vl-ing": "AI 识字中…", "vl-fail": "未识别出汉字",
-    "nav-ming": "甲骨名签", "nav-game": "营造工匠",
+    "nav-ming": "甲骨名签", "nav-game": "营造工匠", "nav-photo": "营造实拍",
+    "ph-kicker": "FIELD PHOTOS", "ph-title": "字·营造实拍", "ph-sub": "每一个字背后都站着一个真实的营造物 · 实拍图源 Wikimedia Commons（自由版权，署名见卡片）",
     "ming-kicker": "NAME SEAL", "ming-title": "甲骨文名签", "ming-sub": "输入你的名字（中文逐字生成），看看三千年前的你长什么样 · 一键导出分享", "ming-go": "生成名签", "ming-save": "保存名签卡 (PNG)",
     "gm-kicker": "GAME", "gm-title": "营造小工匠 · 部件拼字", "gm-sub": "汉字像房子一样是「搭」出来的：把散落的部件拖进梁架，拼回这个字",
     "src-kb": "知识库校订", "src-llm": "大模型解码", "src-cache": "缓存命中", "src-hybrid": "知识库＋AI增强",
@@ -68,7 +69,8 @@ var I18N = {
     "md-model": "Model", "md-save": "Save", "md-clear": "Clear", "md-get": "No key yet? Get one free on Alibaba Cloud Bailian →",
     "tab-evo": "Evolution", "tab-comp": "Structure", "tab-story": "Story", "tab-cc": "Contrast", "tab-chat": "Ask AI", "tab-quiz": "Quiz", "tab-graph": "Graph",
     "nav-net": "🕸 Web", "net-stat": "nodes", "vl-ing": "Recognizing…", "vl-fail": "Not recognized",
-    "nav-ming": "Name Seal", "nav-game": "Builder",
+    "nav-ming": "Name Seal", "nav-game": "Builder", "nav-photo": "Photos",
+    "ph-kicker": "FIELD PHOTOS", "ph-title": "Hanzi & Heritage in Real Photos", "ph-sub": "Every glyph stands in front of a real monument · via Wikimedia Commons (free license, credits on cards)",
     "ming-kicker": "NAME SEAL", "ming-title": "Oracle Bone Name Seal", "ming-sub": "Type your Chinese name — see yourself 3,000 years ago. Export as PNG.", "ming-go": "Generate", "ming-save": "Save Card (PNG)",
     "gm-kicker": "GAME", "gm-title": "Little Builder · Assemble the Character", "gm-sub": "Characters are houses: drag parts into the frame and rebuild the glyph",
     "src-kb": "Curated KB", "src-llm": "LLM decoded", "src-cache": "Cached", "src-hybrid": "KB + AI enhanced",
@@ -813,6 +815,24 @@ function renderGame() {
       "</div></div>";
 }
 
+/* ================= 营造实拍 ================= */
+var PHOTOS = null;
+function renderPhotos() {
+  if (!PHOTOS) return;
+  $("#phGrid").innerHTML = Object.keys(PHOTOS).map(function (k) {
+    var p = PHOTOS[k];
+    return '<div class="ph-card">' +
+      '<img src="' + p.file + '" alt="' + esc(p.label) + '" loading="lazy">' +
+      '<div class="ph-body">' +
+        '<div class="ph-label"><span class="ph-ch">' + esc(p.ch) + "</span>" + esc(p.label) + "</div>" +
+        '<div class="ph-actions"><button class="btn btn-primary btn-sm" onclick="ZLK.go(\'' + esc(p.ch) + '\')">解码此字</button>' +
+        '<a class="ph-src" href="' + p.page + '" target="_blank" rel="noopener">图源</a></div>' +
+      "</div>" +
+      '<div class="ph-credit">' + esc(p.artist || "—") + " · " + esc(p.license) + " · Wikimedia Commons</div>" +
+      "</div>";
+  }).join("");
+}
+
 /* ================= 测验 ================= */
 var QUIZ = [], qi = 0, qScore = 0;
 function pickQuiz() {
@@ -882,6 +902,7 @@ function init() {
       renderVols(); renderGrid(); pickQuiz(); heroRotate(); initDaily(); newGame();
     }
     if (sd.graph) GRAPH = sd.graph;
+    if (sd.photos) { PHOTOS = sd.photos; renderPhotos(); }
   } else fetch("/api/kb").then(function (r) { return r.json(); }).then(function (j) {
     if (j.ok) {
       KB = j.kb;
@@ -889,6 +910,7 @@ function init() {
       renderVols(); renderGrid(); pickQuiz(); heroRotate(); initDaily(); newGame();
     }
   }).catch(function () { toast("知识库加载失败"); });
+  if (!window.__STATIC_DATA__) fetch("/api/photos").then(function (r) { return r.json(); }).then(function (j) { if (j.ok) { PHOTOS = j.photos; renderPhotos(); } }).catch(function () {});
   $("#mingGo").addEventListener("click", genMing);
   $("#mingInput").addEventListener("keydown", function (e) { if (e.key === "Enter") genMing(); });
   $("#mingSave").addEventListener("click", mingSave);

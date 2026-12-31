@@ -345,6 +345,12 @@ const server = http.createServer((req, res) => {
     if (req.method === "GET" && u.pathname === "/api/graph") {
       return json(res, 200, Object.assign({ ok: true }, buildGraph()));
     }
+    if (req.method === "GET" && u.pathname === "/api/photos") {
+      try {
+        const photos = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "photos.json"), "utf8").replace(/^\uFEFF/, ""));
+        return json(res, 200, { ok: true, photos });
+      } catch (e) { return json(res, 200, { ok: false, photos: {} }); }
+    }
     if (req.method === "POST" && u.pathname === "/api/vision") {
       return apiVision(req, res).catch((e) => {
         console.error("[vision]", e.code || e.message);
