@@ -40,7 +40,9 @@ var I18N = {
     "md-model": "模型", "md-save": "保存", "md-clear": "清除", "md-get": "还没有 Key？去阿里云百炼免费获取 →",
     "tab-evo": "字形演变", "tab-comp": "构字理据", "tab-story": "文化解码", "tab-cc": "中外对照", "tab-chat": "AI 追问", "tab-quiz": "一字一测", "tab-graph": "关系图谱",
     "nav-net": "🕸 文明网络", "net-stat": "节点", "vl-ing": "AI 识字中…", "vl-fail": "未识别出汉字",
-    "nav-ming": "甲骨名签", "nav-game": "营造工匠", "nav-photo": "营造实拍",
+    "nav-ming": "甲骨名签", "nav-game": "营造工匠", "nav-photo": "营造实拍", "nav-mem": "消消乐",
+    "mem-kicker": "MEMORY", "mem-title": "甲骨消消乐", "mem-sub": "翻开卡片，把甲骨真图和它的现代字配成对 · 6 对 12 张，步数越少越懂汉字", "mem-new": "重新开局",
+    "cc-lang": "学习者母语", "cc-regen": "用此母语重做对照",
     "ph-kicker": "FIELD PHOTOS", "ph-title": "字·营造实拍", "ph-sub": "每一个字背后都站着一个真实的营造物 · 实拍图源 Wikimedia Commons（自由版权，署名见卡片）",
     "ming-kicker": "NAME SEAL", "ming-title": "甲骨文名签", "ming-sub": "输入你的名字（中文逐字生成），看看三千年前的你长什么样 · 一键导出分享", "ming-go": "生成名签", "ming-save": "保存名签卡 (PNG)",
     "gm-kicker": "GAME", "gm-title": "营造小工匠 · 部件拼字", "gm-sub": "汉字像房子一样是「搭」出来的：把散落的部件拖进梁架，拼回这个字",
@@ -69,7 +71,9 @@ var I18N = {
     "md-model": "Model", "md-save": "Save", "md-clear": "Clear", "md-get": "No key yet? Get one free on Alibaba Cloud Bailian →",
     "tab-evo": "Evolution", "tab-comp": "Structure", "tab-story": "Story", "tab-cc": "Contrast", "tab-chat": "Ask AI", "tab-quiz": "Quiz", "tab-graph": "Graph",
     "nav-net": "🕸 Web", "net-stat": "nodes", "vl-ing": "Recognizing…", "vl-fail": "Not recognized",
-    "nav-ming": "Name Seal", "nav-game": "Builder", "nav-photo": "Photos",
+    "nav-ming": "Name Seal", "nav-game": "Builder", "nav-photo": "Photos", "nav-mem": "Match",
+    "mem-kicker": "MEMORY", "mem-title": "Oracle Bone Match", "mem-sub": "Flip cards to pair real oracle-bone glyphs with modern characters · 6 pairs, fewer moves = better", "mem-new": "New round",
+    "cc-lang": "Learner L1", "cc-regen": "Redo contrast in this language",
     "ph-kicker": "FIELD PHOTOS", "ph-title": "Hanzi & Heritage in Real Photos", "ph-sub": "Every glyph stands in front of a real monument · via Wikimedia Commons (free license, credits on cards)",
     "ming-kicker": "NAME SEAL", "ming-title": "Oracle Bone Name Seal", "ming-sub": "Type your Chinese name — see yourself 3,000 years ago. Export as PNG.", "ming-go": "Generate", "ming-save": "Save Card (PNG)",
     "gm-kicker": "GAME", "gm-title": "Little Builder · Assemble the Character", "gm-sub": "Characters are houses: drag parts into the frame and rebuild the glyph",
@@ -151,7 +155,7 @@ function decode(char) {
   document.getElementById("work").scrollIntoView({ behavior: "smooth" });
   fetch("/api/decode", {
     method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ char: char, apiKey: getKey(), model: getModel() })
+    body: JSON.stringify({ char: char, apiKey: getKey(), model: getModel(), l1: getL1() })
   }).then(function (r) { return r.json(); }).then(function (j) {
     if (!j.ok) {
       cur = { char: char, story: "解码失败：" + (j.message || j.code || "未知错误"), storyEn: "", levels: [], comps: [], quotes: [], example: {}, contrast: null, teach: "", src: "none" };
@@ -169,6 +173,15 @@ function decode(char) {
 }
 
 /* ================= 工作台渲染 ================= */
+var L1S = [["en", "英语 English"], ["th", "泰语 ไทย"], ["vi", "越南语 Tiếng Việt"], ["kh", "高棉语 ខ្មែរ"], ["hi", "印地语 हिन्दी"], ["sw", "斯瓦希里语 Kiswahili"], ["es", "西班牙语 Español"], ["fr", "法语 Français"], ["ar", "阿拉伯语 العربية"], ["ja", "日语 日本語"], ["ko", "韩语 한국어"], ["ru", "俄语 Русский"], ["de", "德语 Deutsch"]];
+function getL1() { return localStorage.getItem("zlqk_l1") || "en"; }
+function langSel() {
+  var v = getL1();
+  return '<div class="cc-langrow">' + t("cc-lang") + ' <select id="ccLang" onchange="ZLK.setL1(this.value)">' +
+    L1S.map(function (l) { return '<option value="' + l[0] + '"' + (l[0] === v ? " selected" : "") + ">" + l[1] + "</option>"; }).join("") +
+    "</select></div>";
+}
+
 var TABS = ["evo", "comp", "graph", "story", "cc", "chat", "quiz"];
 var GRAPH = null;
 var simRAF = 0;
@@ -255,9 +268,9 @@ function panelHtml() {
     if (!c.contrast) {
       return '<div class="panel" style="text-align:center"><p style="color:var(--ink2);font-family:var(--sans);margin-bottom:14px">' +
         (lang === "zh" ? "中外文化意象对照卡由大模型实时生成" : "The contrast card is generated live by the LLM") +
-        '</p><button class="btn btn-primary btn-sm" onclick="ZLK.enhance()">' + t("btn-enhance") + "</button></div>";
+        '</p>' + langSel() + '<button class="btn btn-primary btn-sm" onclick="ZLK.enhance()">' + t("btn-enhance") + "</button></div>";
     }
-    return '<div class="panel"><div class="cc-wrap">' +
+    return '<div class="panel">' + langSel() + '<div class="cc-wrap">' +
       '<div class="cc-side cn"><h4>' + esc(c.char) + " · " + t("cc-cn") + "</h4><p>" + esc(c.contrast.cn || "") + "</p></div>" +
       '<div class="cc-side west"><h4>' + (lang === "zh" ? "世界 · " : "World · ") + t("cc-west") + "</h4><p>" + esc(c.contrast.west || "") + "</p></div>" +
       '<div class="cc-insight">💡 ' + esc(c.contrast.insight || "") + "</div>" +
@@ -309,7 +322,7 @@ function enhance() {
   cur = { char: char, loading: true }; renderWork();
   fetch("/api/decode", {
     method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ char: char, apiKey: getKey(), model: getModel() })
+    body: JSON.stringify({ char: char, apiKey: getKey(), model: getModel(), l1: getL1() })
   }).then(function (r) { return r.json(); }).then(function (j) {
     if (j.ok) {
       cur = llmToVM(j.data, hit);
@@ -614,32 +627,123 @@ function compressImage(file, cb) {
   };
   rd.readAsDataURL(file);
 }
+function visionSubmit(dataUrl, tag) {
+  var flash = document.createElement("div");
+  flash.className = "vl-flash";
+  flash.innerHTML = '<div class="vl-card"><div class="big">🔍</div><p>' + t("vl-ing") + "</p><p style=\"font-size:12px\">" + esc(tag || "") + "</p></div>";
+  document.body.appendChild(flash);
+  fetch("/api/vision", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ image: dataUrl })
+  }).then(function (r) { return r.json(); }).then(function (j) {
+    flash.remove();
+    if (j.ok) {
+      var card = document.createElement("div");
+      card.className = "vl-flash";
+      card.innerHTML = '<div class="vl-card"><div class="big">' + esc(j.char) + '</div>' +
+        "<p>" + esc(j.era || "今字") + " · 置信度 " + Math.round((j.confidence || 0) * 100) + "%</p>" +
+        "<p style=\"font-size:12.5px\">" + esc(j.reason || "") + "</p>" +
+        '<div style="margin-top:14px"><button class="btn btn-primary btn-sm" id="vlGo">解码这个字 →</button> <button class="btn btn-ghost btn-sm" id="vlNo">取消</button></div></div>';
+      document.body.appendChild(card);
+      card.querySelector("#vlGo").onclick = function () { card.remove(); decode(j.char); };
+      card.querySelector("#vlNo").onclick = function () { card.remove(); };
+    } else toast("⚠ " + (j.message || t("vl-fail")), 4200);
+  }).catch(function (e) { flash.remove(); toast("⚠ " + e.message); });
+}
 function visionRun(file) {
   if (!file) return;
   if (window.__STATIC__) return staticAI();
-  compressImage(file, function (dataUrl) {
-    var flash = document.createElement("div");
-    flash.className = "vl-flash";
-    flash.innerHTML = '<div class="vl-card"><div class="big">📷</div><p>' + t("vl-ing") + '</p><p style="font-size:12px">' + esc(file.name) + "</p></div>";
-    document.body.appendChild(flash);
-    fetch("/api/vision", {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ image: dataUrl })
-    }).then(function (r) { return r.json(); }).then(function (j) {
-      flash.remove();
-      if (j.ok) {
-        var card = document.createElement("div");
-        card.className = "vl-flash";
-        card.innerHTML = '<div class="vl-card"><div class="big">' + esc(j.char) + '</div>' +
-          "<p>" + esc(j.era || "今字") + " · 置信度 " + Math.round((j.confidence || 0) * 100) + "%</p>" +
-          "<p style=\"font-size:12.5px\">" + esc(j.reason || "") + "</p>" +
-          '<div style="margin-top:14px"><button class="btn btn-primary btn-sm" id="vlGo">解码这个字 →</button> <button class="btn btn-ghost btn-sm" id="vlNo">取消</button></div></div>';
-        document.body.appendChild(card);
-        card.querySelector("#vlGo").onclick = function () { card.remove(); decode(j.char); };
-        card.querySelector("#vlNo").onclick = function () { card.remove(); };
-      } else toast("⚠ " + (j.message || t("vl-fail")), 4200);
-    }).catch(function (e) { flash.remove(); toast("⚠ " + e.message); });
+  compressImage(file, function (dataUrl) { visionSubmit(dataUrl, file.name); });
+}
+
+/* ---------- 手写识字 ---------- */
+var handOn = false, drawing = false, drewAny = false;
+function handOpen() {
+  if (window.__STATIC__) return staticAI();
+  handOn = true;
+  $("#handMask").classList.remove("hidden");
+  $("#handWin").classList.remove("hidden");
+  handSetup();
+}
+function handClose() { handOn = false; $("#handMask").classList.add("hidden"); $("#handWin").classList.add("hidden"); }
+function handSetup() {
+  var cv = $("#handCanvas");
+  if (cv._ready) return;
+  cv._ready = true;
+  var g = cv.getContext("2d");
+  g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height);
+  g.lineCap = "round"; g.lineJoin = "round"; g.lineWidth = 9; g.strokeStyle = "#1c1a17";
+  function pos(e) { var r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * (cv.width / r.width), y: (e.clientY - r.top) * (cv.height / r.height) }; }
+  cv.addEventListener("pointerdown", function (e) { drawing = true; drewAny = true; var p = pos(e); g.beginPath(); g.moveTo(p.x, p.y); });
+  cv.addEventListener("pointermove", function (e) { if (!drawing) return; var p = pos(e); g.lineTo(p.x, p.y); g.stroke(); });
+  window.addEventListener("pointerup", function () { drawing = false; });
+}
+function handClear() {
+  var cv = $("#handCanvas"), g = cv.getContext("2d");
+  g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height);
+  drewAny = false;
+}
+function handGo() {
+  if (!drewAny) return toast("先画一个字 ✍");
+  var dataUrl = $("#handCanvas").toDataURL("image/png");
+  handClose();
+  visionSubmit(dataUrl, "手写输入");
+}
+
+/* ---------- 甲骨消消乐 ---------- */
+var MEM = null;
+function newMem() {
+  if (!KB.chars || !KB.chars.length) return;
+  var pool = KB.chars.filter(function (d) { return KB.real[d.c] && d.comp && d.comp.length >= 2; });
+  if (pool.length < 6) pool = KB.chars.filter(function (d) { return KB.real[d.c]; });
+  pool = pool.slice();
+  for (var i = pool.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tp = pool[i]; pool[i] = pool[j]; pool[j] = tp; }
+  var six = pool.slice(0, 6);
+  var cards = [];
+  six.forEach(function (d) {
+    cards.push({ ch: d.c, kind: "glyph", img: KB.real[d.c] });
+    cards.push({ ch: d.c, kind: "modern" });
   });
+  for (var k = cards.length - 1; k > 0; k--) { var m = Math.floor(Math.random() * (k + 1)); var tc = cards[k]; cards[k] = cards[m]; cards[m] = tc; }
+  MEM = { cards: cards, open: [], matched: {}, moves: 0, lock: false };
+  renderMem();
+}
+function flipMem(idx) {
+  if (!MEM || MEM.lock) return;
+  var c = MEM.cards[idx];
+  if (MEM.matched[idx] || MEM.open.indexOf(idx) >= 0) return;
+  MEM.open.push(idx);
+  var el = document.querySelector('.mcard[data-i="' + idx + '"]');
+  if (el) el.classList.add("flip");
+  if (MEM.open.length === 2) {
+    MEM.moves++; MEM.lock = true;
+    var a = MEM.open[0], b = MEM.open[1];
+    if (MEM.cards[a].ch === MEM.cards[b].ch) {
+      MEM.matched[a] = MEM.matched[b] = true;
+      setTimeout(function () {
+        [a, b].forEach(function (i2) { var e2 = document.querySelector('.mcard[data-i="' + i2 + '"]'); if (e2) e2.classList.add("done"); });
+        MEM.open = []; MEM.lock = false; renderMem();
+      }, 500);
+    } else {
+      setTimeout(function () {
+        [a, b].forEach(function (i2) { var e2 = document.querySelector('.mcard[data-i="' + i2 + '"]'); if (e2) e2.classList.remove("flip"); });
+        MEM.open = []; MEM.lock = false; renderMem();
+      }, 800);
+    }
+  }
+}
+function renderMem() {
+  if (!MEM) return;
+  var pairs = Object.keys(MEM.matched).length / 2;
+  var info = $("#memInfo");
+  info.innerHTML = "步数 <b>" + MEM.moves + "</b> · 配对 <b>" + pairs + " / 6</b>" +
+    (pairs === 6 ? ' · <span style="color:var(--green);font-weight:700">全部配对！甲骨已是你的老朋友 🏮</span>' : "");
+  $("#memGrid").innerHTML = MEM.cards.map(function (c, i) {
+    var flipped = MEM.open.indexOf(i) >= 0 || MEM.matched[i];
+    var face = c.kind === "glyph" ? '<img src="' + c.img + '" alt="oracle">' : '<span class="mg">' + esc(c.ch) + "</span>";
+    return '<div class="mcard' + (flipped ? " flip" : "") + (MEM.matched[i] ? " done" : "") + '" data-i="' + i + '" onclick="ZLK.flip(' + i + ')">' +
+      '<div class="in"><div class="mface back">字</div><div class="mface front">' + face + "</div></div></div>";
+  }).join("");
 }
 
 /* ================= 汉字库 ================= */
@@ -899,7 +1003,7 @@ function init() {
     if (sd.kb && sd.kb.chars) {
       KB = sd.kb;
       $("#statKb").textContent = KB.chars.length;
-      renderVols(); renderGrid(); pickQuiz(); heroRotate(); initDaily(); newGame();
+      renderVols(); renderGrid(); pickQuiz(); heroRotate(); initDaily(); newGame(); newMem();
     }
     if (sd.graph) GRAPH = sd.graph;
     if (sd.photos) { PHOTOS = sd.photos; renderPhotos(); }
@@ -907,7 +1011,7 @@ function init() {
     if (j.ok) {
       KB = j.kb;
       $("#statKb").textContent = KB.chars.length;
-      renderVols(); renderGrid(); pickQuiz(); heroRotate(); initDaily(); newGame();
+      renderVols(); renderGrid(); pickQuiz(); heroRotate(); initDaily(); newGame(); newMem();
     }
   }).catch(function () { toast("知识库加载失败"); });
   if (!window.__STATIC_DATA__) fetch("/api/photos").then(function (r) { return r.json(); }).then(function (j) { if (j.ok) { PHOTOS = j.photos; renderPhotos(); } }).catch(function () {});
@@ -944,6 +1048,12 @@ function init() {
   $("#netMask").addEventListener("click", closeNet);
   $("#camBtn").addEventListener("click", visionPick);
   $("#camFile").addEventListener("change", function (e) { visionRun(e.target.files[0]); e.target.value = ""; });
+  $("#handBtn").addEventListener("click", handOpen);
+  $("#handX").addEventListener("click", handClose);
+  $("#handMask").addEventListener("click", handClose);
+  $("#handClear").addEventListener("click", handClear);
+  $("#handGo").addEventListener("click", handGo);
+  $("#memNew").addEventListener("click", newMem);
 }
 
 window.ZLK = {
@@ -954,6 +1064,8 @@ window.ZLK = {
   keyAsk: function (e) { if (e.key === "Enter") ask(); },
   csAsk: function (s) { csSend(s); },
   place: placePart, newGame: newGame, genMing: genMing, mingSave: mingSave,
+  setL1: function (v) { localStorage.setItem("zlqk_l1", v); if (cur) renderTabs(); },
+  flip: flipMem, newMem: newMem,
   ans: ans, nextQ: function () { qi++; renderQuiz(); }, retryQuiz: pickQuiz,
   ansQ: function (i, el) {
     var q = cur && cur.quiz; if (!q) return;
