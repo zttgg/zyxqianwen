@@ -16,7 +16,9 @@
     <div class="brand">字筑乾坤<small>ZiZhu QianKun · AI Hanzi & Architecture Decoder</small></div>
     <nav class="nav-links">
       <a href="#work" data-i="nav-work">解码工作台</a>
+      <a href="#ming" data-i="nav-ming">甲骨名签</a>
       <a href="#zi" data-i="nav-lib">汉字库</a>
+      <a href="#game" data-i="nav-game">营造工匠</a>
       <a href="#quiz" data-i="nav-quiz">文化测验</a>
       <a href="#about" data-i="nav-about">关于作品</a>
       <button id="netBtn" data-i="nav-net">🕸 文明网络</button>
@@ -64,11 +66,31 @@
       <h2 data-i="wk-title">解码工作台</h2>
       <p data-i="wk-sub">知识库字符即时呈现 · 其余字符由大模型实时解码</p>
     </div>
+    <div id="dailyBar" class="daily-bar"></div>
     <div id="workbench" class="workbench">
       <div class="wb-empty">
         <div class="wb-empty-char">字</div>
         <p data-i="wk-empty">在上方输入任意汉字，开始一次跨文化传播的解码之旅</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 甲骨名签 ============ -->
+<section id="ming" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker" data-i="ming-kicker">NAME SEAL</div>
+      <h2 data-i="ming-title">甲骨文名签</h2>
+      <p data-i="ming-sub">输入你的名字（中英均可，中文逐字生成），看看三千年前的你长什么样 · 一键导出分享</p>
+    </div>
+    <div class="ming-box">
+      <input id="mingInput" maxlength="8" placeholder="输入中文名，如：王字筑">
+      <button id="mingGo" class="btn btn-primary" data-i="ming-go">生成名签</button>
+    </div>
+    <div id="mingOut" class="ming-out hidden">
+      <div id="mingTiles" class="ming-tiles"></div>
+      <button id="mingSave" class="btn btn-ghost btn-sm" data-i="ming-save">保存名签卡 (PNG)</button>
     </div>
   </div>
 </section>
@@ -83,6 +105,18 @@
     </div>
     <div class="vols" id="vols"></div>
     <div class="grid" id="libGrid"></div>
+  </div>
+</section>
+
+<!-- ============ 营造工匠拼字游戏 ============ -->
+<section id="game" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker" data-i="gm-kicker">GAME</div>
+      <h2 data-i="gm-title">营造小工匠 · 部件拼字</h2>
+      <p data-i="gm-sub">汉字像房子一样是「搭」出来的：把散落的部件拖进梁架，拼回这个字</p>
+    </div>
+    <div id="gameBox" class="game-box"></div>
   </div>
 </section>
 

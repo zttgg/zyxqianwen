@@ -40,6 +40,9 @@ var I18N = {
     "md-model": "模型", "md-save": "保存", "md-clear": "清除", "md-get": "还没有 Key？去阿里云百炼免费获取 →",
     "tab-evo": "字形演变", "tab-comp": "构字理据", "tab-story": "文化解码", "tab-cc": "中外对照", "tab-chat": "AI 追问", "tab-quiz": "一字一测", "tab-graph": "关系图谱",
     "nav-net": "🕸 文明网络", "net-stat": "节点", "vl-ing": "AI 识字中…", "vl-fail": "未识别出汉字",
+    "nav-ming": "甲骨名签", "nav-game": "营造工匠",
+    "ming-kicker": "NAME SEAL", "ming-title": "甲骨文名签", "ming-sub": "输入你的名字（中文逐字生成），看看三千年前的你长什么样 · 一键导出分享", "ming-go": "生成名签", "ming-save": "保存名签卡 (PNG)",
+    "gm-kicker": "GAME", "gm-title": "营造小工匠 · 部件拼字", "gm-sub": "汉字像房子一样是「搭」出来的：把散落的部件拖进梁架，拼回这个字",
     "src-kb": "知识库校订", "src-llm": "大模型解码", "src-cache": "缓存命中", "src-hybrid": "知识库＋AI增强",
     "btn-export": "生成传播卡片(PNG)", "btn-enhance": "AI 增强此字", "btn-replay": "重播演变动画",
     "nokey": "该字符不在知识库中，需要先在右上角「模型密钥」中填入 API Key 才能实时解码。",
@@ -65,6 +68,9 @@ var I18N = {
     "md-model": "Model", "md-save": "Save", "md-clear": "Clear", "md-get": "No key yet? Get one free on Alibaba Cloud Bailian →",
     "tab-evo": "Evolution", "tab-comp": "Structure", "tab-story": "Story", "tab-cc": "Contrast", "tab-chat": "Ask AI", "tab-quiz": "Quiz", "tab-graph": "Graph",
     "nav-net": "🕸 Web", "net-stat": "nodes", "vl-ing": "Recognizing…", "vl-fail": "Not recognized",
+    "nav-ming": "Name Seal", "nav-game": "Builder",
+    "ming-kicker": "NAME SEAL", "ming-title": "Oracle Bone Name Seal", "ming-sub": "Type your Chinese name — see yourself 3,000 years ago. Export as PNG.", "ming-go": "Generate", "ming-save": "Save Card (PNG)",
+    "gm-kicker": "GAME", "gm-title": "Little Builder · Assemble the Character", "gm-sub": "Characters are houses: drag parts into the frame and rebuild the glyph",
     "src-kb": "Curated KB", "src-llm": "LLM decoded", "src-cache": "Cached", "src-hybrid": "KB + AI enhanced",
     "btn-export": "Export Card (PNG)", "btn-enhance": "AI-enhance this char", "btn-replay": "Replay animation",
     "nokey": "This character is not in the curated KB. Add an API Key (top-right) for live decoding.",
@@ -652,6 +658,161 @@ function renderGrid() {
   }).join("");
 }
 
+/* ================= 每日一字打卡 ================= */
+function initDaily() {
+  if (!KB.chars.length) return;
+  var today = new Date().toISOString().slice(0, 10);
+  var seed = 0;
+  for (var i = 0; i < today.length; i++) seed = (seed * 31 + today.charCodeAt(i)) >>> 0;
+  var d = KB.chars[seed % KB.chars.length];
+  var st = {};
+  try { st = JSON.parse(localStorage.getItem("zlqk_daily") || "{}"); } catch (e) {}
+  if (st.last !== today) {
+    var y = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+    st.n = (st.last === y ? (st.n || 0) : 0) + 1;
+    st.last = today;
+    try { localStorage.setItem("zlqk_daily", JSON.stringify(st)); } catch (e) {}
+  }
+  $("#dailyBar").innerHTML = '<span class="dl-char">' + esc(d.c) + "</span>" +
+    '<div class="dl-info"><b>' + esc(d.py) + "</b> · " + esc(d.en) +
+    '<div class="dl-streak">今日打卡 · 已连续 ' + (st.n || 1) + " 天</div></div>" +
+    '<button class="btn btn-primary btn-sm" onclick="ZLK.go(\'' + d.c + '\')">解码今日字 →</button>';
+}
+
+/* ================= 甲骨名签 ================= */
+var MING = null;
+function genMing() {
+  if (!KB.chars.length) return toast("知识库加载中，请稍候");
+  var v = $("#mingInput").value.trim();
+  var chars = [];
+  for (var _i = 0; _i < v.length && chars.length < 6; _i++) {
+    var c = v[_i];
+    if (/[\u3400-\u9FFF\uF900-\uFAFF]/.test(c) && chars.indexOf(c) < 0) chars.push(c);
+  }
+  if (!chars.length) return toast(lang === "zh" ? "请输入中文名字（取前 6 个不重复汉字）" : "Please enter Chinese characters");
+  MING = chars.map(function (c) {
+    var real = KB.real && KB.real[c];
+    var ai = KB.img && KB.img[c];
+    var src = real || ai || null;
+    return { c: c, img: src, kind: real ? "真图" : ai ? "艺术示意" : "" };
+  });
+  $("#mingTiles").innerHTML = MING.map(function (m) {
+    return '<div class="mtile">' +
+      (m.img ? '<img src="' + m.img + '" alt="' + esc(m.c) + '">' : '<div class="mfallback">' + esc(m.c) + "</div>") +
+      '<div class="mchar">' + esc(m.c) + (m.kind ? ' <sup class="mtag ' + (m.kind === "真图" ? "real" : "ai") + '">' + m.kind + "</sup>" : "") + "</div></div>";
+  }).join("");
+  $("#mingOut").classList.remove("hidden");
+}
+function mingSave() {
+  if (!MING) return;
+  var cv = document.createElement("canvas");
+  var n = MING.length, tw = 170, W = n * tw + 120, H = 420;
+  cv.width = W; cv.height = H;
+  var g = cv.getContext("2d");
+  g.fillStyle = "#f6f1e3"; g.fillRect(0, 0, W, H);
+  g.strokeStyle = "rgba(42,38,34,.3)"; g.lineWidth = 3; g.strokeRect(14, 14, W - 28, H - 28);
+  g.fillStyle = "#a63a2a"; g.font = "bold 34px serif"; g.textAlign = "center";
+  g.fillText("甲骨文名签", W / 2, 68);
+  g.fillStyle = "#5a5248"; g.font = "16px sans-serif";
+  g.fillText("字筑乾坤 · " + new Date().toISOString().slice(0, 10), W / 2, 96);
+  function drawAll() {
+    MING.forEach(function (m, i) {
+      var cx = 60 + i * tw + tw / 2 - 60 + tw / 2;
+      cx = 60 + (i + 0.5) * tw;
+      if (m._imgEl && m._ok) g.drawImage(m._imgEl, cx - 62, 130, 124, 150);
+      else { g.fillStyle = "#2a2622"; g.font = "96px 'Songti SC',serif"; g.fillText(m.c, cx, 235); g.fillStyle = "#5a5248"; }
+      g.fillStyle = "#2a2622"; g.font = "bold 40px serif";
+      g.fillText(m.c, cx, 340);
+    });
+    g.fillStyle = "#5a5248"; g.font = "13px sans-serif";
+    g.fillText("字形参考 oraclebone.org 摹本（CC BY-NC）· 缺字为现代字示意", W / 2, 392);
+    var a = document.createElement("a");
+    a.download = "甲骨文名签.png"; a.href = cv.toDataURL("image/png"); a.click();
+    toast("名签卡已保存");
+  }
+  var pend = MING.filter(function (m) { return m.img; });
+  if (!pend.length) return drawAll();
+  var done = 0;
+  pend.forEach(function (m) {
+    var im = new Image();
+    im.onload = function () { m._imgEl = im; m._ok = true; if (++done === pend.length) drawAll(); };
+    im.onerror = function () { if (++done === pend.length) drawAll(); };
+    im.src = m.img;
+  });
+}
+
+/* ================= 营造小工匠 · 拼字游戏 ================= */
+var GM = null;
+function gamePool() {
+  return KB.chars.filter(function (d) { return (d.comp || []).length >= 2 && d.comp.length <= 3; });
+}
+function newGame() {
+  if (!KB.chars.length) return;
+  var pool = gamePool();
+  if (!pool.length) return;
+  var t = pool[Math.floor(Math.random() * pool.length)];
+  var okSet = t.comp.map(function (c) { return c.c; });
+  var decoys = [];
+  var guard = 0;
+  while (decoys.length < 3 && guard++ < 200) {
+    var r = KB.chars[Math.floor(Math.random() * KB.chars.length)];
+    if (r.c === t.c) continue;
+    var p = (r.comp || [])[0]; if (!p) continue;
+    if (okSet.indexOf(p.c) >= 0 || decoys.indexOf(p.c) >= 0) continue;
+    if (p.c.length > 2) continue;
+    decoys.push(p.c);
+  }
+  var parts = t.comp.map(function (c) { return { c: c.c, d: c.d, ok: true }; })
+    .concat(decoys.map(function (c) { return { c: c, d: "", ok: false }; }));
+  parts.sort(function () { return Math.random() - .5; });
+  GM = { target: t, parts: parts, placed: [], wrong: 0, won: false };
+  renderGame();
+}
+function placePart(idx) {
+  if (!GM || GM.won) return;
+  var p = GM.parts[idx];
+  if (!p || p.used) return;
+  if (!p.ok) {
+    p.used = true; GM.wrong++;
+    renderGame();
+    toast("「" + p.c + "」不是这个字的部件——再看看提示（误 " + GM.wrong + " 次）");
+    return;
+  }
+  p.used = true; GM.placed.push(p);
+  if (GM.placed.length === GM.target.comp.length) {
+    GM.won = true;
+    renderGame();
+    setTimeout(function () { toast("营造成功！屋顶落柱、部件归位 🏮 正在进入「" + GM.target.c + "」的演变动画…", 2600); decode(GM.target.c); }, 900);
+    return;
+  }
+  renderGame();
+}
+function renderGame() {
+  if (!GM) return;
+  var t = GM.target;
+  var hintPy = t.py, hintEn = t.en;
+  var storyMasked = (t.story || "").split(t.c).join("□");
+  var slots = t.comp.map(function (c) {
+    var got = GM.placed.filter(function (p) { return p.c === c.c; })[0];
+    return '<div class="slot' + (got ? " filled" : "") + '">' + (got ? esc(got.c) : "＿") + "</div>";
+  }).join('<span class="slotplus">+</span>');
+  var tray = GM.parts.map(function (p, i) {
+    return '<button class="chip' + (p.used ? (p.ok ? " used" : " dead") : "") + '" onclick="ZLK.place(' + i + ')">' + esc(p.c) + "</button>";
+  }).join("");
+  $("#gameBox").innerHTML =
+    '<div class="gm-grid">' +
+      '<div class="gm-card">' +
+        '<div class="gm-title">工程图纸 · 第 ' + (GM.round || 1) + " 期</div>" +
+        '<div class="gm-hint">读音 <b>' + esc(hintPy) + "</b> · 本义 <b>" + esc(hintEn) + "</b></div>" +
+        '<p class="gm-story">' + esc(storyMasked.slice(0, 110)) + "…</p>" +
+        '<div class="gm-frame">' + slots + '</div><div class="gm-frame-label">↑ 把部件放进梁架：顺序不限，放对自动归位</div>' +
+        '<div class="gm-tray">' + tray + '</div>' +
+        '<div class="gm-foot"><span>失误 ' + GM.wrong + " 次</span>" +
+          (GM.won ? '<span class="gm-won">大师傅！✦</span>' : "") +
+          '<button class="btn btn-ghost btn-sm" onclick="ZLK.newGame()">换一字 🔨</button></div>' +
+      "</div></div>";
+}
+
 /* ================= 测验 ================= */
 var QUIZ = [], qi = 0, qScore = 0;
 function pickQuiz() {
@@ -718,16 +879,19 @@ function init() {
     if (sd.kb && sd.kb.chars) {
       KB = sd.kb;
       $("#statKb").textContent = KB.chars.length;
-      renderVols(); renderGrid(); pickQuiz(); heroRotate();
+      renderVols(); renderGrid(); pickQuiz(); heroRotate(); initDaily(); newGame();
     }
     if (sd.graph) GRAPH = sd.graph;
   } else fetch("/api/kb").then(function (r) { return r.json(); }).then(function (j) {
     if (j.ok) {
       KB = j.kb;
       $("#statKb").textContent = KB.chars.length;
-      renderVols(); renderGrid(); pickQuiz(); heroRotate();
+      renderVols(); renderGrid(); pickQuiz(); heroRotate(); initDaily(); newGame();
     }
   }).catch(function () { toast("知识库加载失败"); });
+  $("#mingGo").addEventListener("click", genMing);
+  $("#mingInput").addEventListener("keydown", function (e) { if (e.key === "Enter") genMing(); });
+  $("#mingSave").addEventListener("click", mingSave);
 
   $("#heroGo").addEventListener("click", function () { decode($("#heroInput").value); });
   $("#heroInput").addEventListener("keydown", function (e) { if (e.key === "Enter") decode(e.target.value); });
@@ -767,6 +931,7 @@ window.ZLK = {
   enhance: enhance, ask: ask, exportCard: exportCard,
   keyAsk: function (e) { if (e.key === "Enter") ask(); },
   csAsk: function (s) { csSend(s); },
+  place: placePart, newGame: newGame, genMing: genMing, mingSave: mingSave,
   ans: ans, nextQ: function () { qi++; renderQuiz(); }, retryQuiz: pickQuiz,
   ansQ: function (i, el) {
     var q = cur && cur.quiz; if (!q) return;
