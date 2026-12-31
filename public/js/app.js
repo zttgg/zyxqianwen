@@ -130,6 +130,14 @@ function decode(char) {
     document.getElementById("work").scrollIntoView({ behavior: "smooth" });
     return;
   }
+  if (window.__STATIC__) {
+    cur = { char: char, pinyin: "?", en: "", levels: [], comps: [], quotes: [], example: {}, contrast: null, teach: "", src: "none",
+      story: "离线静态版不含实时 AI 解码。完整体验（任意汉字解码 / 拍照识字 / 双语伴学 / 在线客服）请访问在线版：https://cew4jaez.qwenwork.host/",
+      storyEn: "This offline build has no live AI. For full features visit https://cew4jaez.qwenwork.host/" };
+    renderWork();
+    document.getElementById("work").scrollIntoView({ behavior: "smooth" });
+    return;
+  }
   cur = { char: char, loading: true };
   renderWork();
   document.getElementById("work").scrollIntoView({ behavior: "smooth" });
@@ -284,8 +292,10 @@ function startEvo() {
 }
 
 /* ================= AI 增强 / 追问 ================= */
+function staticAI() { toast((lang === "zh" ? "离线版无 AI 实时功能，完整体验：" : "Offline build has no live AI: ") + "https://cew4jaez.qwenwork.host/", 5200); }
 function enhance() {
   if (!cur) return;
+  if (window.__STATIC__) return staticAI();
   var char = cur.char;
   var hit = kbEntry(char);
   cur = { char: char, loading: true }; renderWork();
@@ -308,6 +318,7 @@ function ask(preset) {
   var text = preset || (input && input.value.trim());
   if (!text) return;
   if (input) input.value = "";
+  if (window.__STATIC__) return staticAI();
   var log = $("#chatLog");
   log.insertAdjacentHTML("beforeend", '<div class="msg user">' + esc(text) + "</div>");
   var th = document.createElement("div"); th.className = "msg ai thinking"; th.textContent = "…";
@@ -339,6 +350,10 @@ function csSend(preset) {
   if (!text) return;
   if (input) input.value = "";
   csMsg("user", text);
+  if (window.__STATIC__) {
+    csMsg("ai", "这里是 GitHub Pages 离线演示，AI 客服未启用。完整在线版（实时解码/拍照识字/双语伴学/在线客服）：https://cew4jaez.qwenwork.host/");
+    return;
+  }
   csHist.push({ role: "user", content: text });
   var log = $("#csLog");
   var th = document.createElement("div"); th.className = "msg ai thinking"; th.textContent = "字小乾正在输入…";
@@ -593,6 +608,7 @@ function compressImage(file, cb) {
 }
 function visionRun(file) {
   if (!file) return;
+  if (window.__STATIC__) return staticAI();
   compressImage(file, function (dataUrl) {
     var flash = document.createElement("div");
     flash.className = "vl-flash";
@@ -697,7 +713,15 @@ function heroRotate() {
 
 /* ================= 启动 ================= */
 function init() {
-  fetch("/api/kb").then(function (r) { return r.json(); }).then(function (j) {
+  if (window.__STATIC_DATA__) {
+    var sd = window.__STATIC_DATA__;
+    if (sd.kb && sd.kb.chars) {
+      KB = sd.kb;
+      $("#statKb").textContent = KB.chars.length;
+      renderVols(); renderGrid(); pickQuiz(); heroRotate();
+    }
+    if (sd.graph) GRAPH = sd.graph;
+  } else fetch("/api/kb").then(function (r) { return r.json(); }).then(function (j) {
     if (j.ok) {
       KB = j.kb;
       $("#statKb").textContent = KB.chars.length;
@@ -728,7 +752,7 @@ function init() {
   });
   refreshKeyBtn();
   csInit();
-  fetch("/api/graph").then(function (r) { return r.json(); }).then(function (j) { if (j.ok) GRAPH = j; }).catch(function () {});
+  if (!window.__STATIC_DATA__) fetch("/api/graph").then(function (r) { return r.json(); }).then(function (j) { if (j.ok) GRAPH = j; }).catch(function () {});
   $("#netBtn").addEventListener("click", openNet);
   $("#netClose").addEventListener("click", closeNet);
   $("#netMask").addEventListener("click", closeNet);

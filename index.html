@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>字筑乾坤 · AI汉字文化解码与中外传播智能体（营造卷）</title>
+<meta name="description" content="输入一个汉字，得到字形演变、构字理据、文化解码、中外对照与双语传播素材。以汉字为钥匙，打开中国古代建筑与文明的智能体。">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div style="background:#2f5d78;color:#fff;text-align:center;font:13px/1.9 sans-serif;padding:6px 12px">GitHub Pages 离线静态版（知识库 / 真图字源 / 图谱 / 测验可离线使用）· 完整 AI 体验（任意字解码·拍照识字·伴学·客服）请访问 <a style="color:#ffd9a0" href="https://cew4jaez.qwenwork.host/">在线版</a></div>
+<div class="wrap-bg"></div>
+
+<header>
+  <div class="nav">
+    <div class="seal">筑</div>
+    <div class="brand">字筑乾坤<small>ZiZhu QianKun · AI Hanzi & Architecture Decoder</small></div>
+    <nav class="nav-links">
+      <a href="#work" data-i="nav-work">解码工作台</a>
+      <a href="#zi" data-i="nav-lib">汉字库</a>
+      <a href="#quiz" data-i="nav-quiz">文化测验</a>
+      <a href="#about" data-i="nav-about">关于作品</a>
+      <button id="netBtn" data-i="nav-net">🕸 文明网络</button>
+      <button id="keyBtn" title="API Key">⚙ <span data-i="nav-key">模型密钥</span></button>
+      <button id="langBtn">中/EN</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="kicker" data-i="hero-kicker">一个汉字 · 一部文明史</div>
+      <h1>字里<em>乾坤</em><br><span data-i="hero-h2">把汉字讲给世界听</span></h1>
+      <p class="sub" data-i="hero-sub">输入任意汉字，AI 完成字形演变、构字理据、文化解码与中外对照，同步生成双语传播素材——为来华留学生与海外中文学习者而建。</p>
+      <div class="search-box">
+        <input id="heroInput" maxlength="4" placeholder="输入一个汉字，如：栋 / 桥 / 家" autocomplete="off">
+        <button id="heroGo" class="btn btn-primary" data-i="hero-go">解码</button>
+        <button id="camBtn" class="btn btn-ghost" title="上传甲骨/碑刻/手写图片，AI 识字并解码">📷</button>
+        <input type="file" id="camFile" accept="image/*" class="hidden">
+      </div>
+      <div class="quick" id="heroQuick"></div>
+      <div class="hero-stat">
+        <div><b id="statKb">30</b><span data-i="stat1">校订知识库</span></div>
+        <div><b>5</b><span data-i="stat2">字形演变阶段</span></div>
+        <div><b>2</b><span data-i="stat3">语言同步输出</span></div>
+        <div><b>∞</b><span data-i="stat4">任意汉字扩展</span></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div id="heroChar">家</div>
+      <div class="pi" id="heroPi">jiā</div>
+      <div class="en" id="heroEn">home · family</div>
+      <div class="hsk" id="heroTip">AI 解码演示轮播中…</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 解码工作台 ============ -->
+<section id="work" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker" data-i="wk-kicker">DECODER</div>
+      <h2 data-i="wk-title">解码工作台</h2>
+      <p data-i="wk-sub">知识库字符即时呈现 · 其余字符由大模型实时解码</p>
+    </div>
+    <div id="workbench" class="workbench">
+      <div class="wb-empty">
+        <div class="wb-empty-char">字</div>
+        <p data-i="wk-empty">在上方输入任意汉字，开始一次跨文化传播的解码之旅</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 汉字库 ============ -->
+<section id="zi" class="sec alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker" data-i="lib-kicker">LIBRARY</div>
+      <h2 data-i="lib-title">主题字簇 · 汉字库</h2>
+      <p data-i="lib-sub">按「自然 · 器物 · 伦理 · 传播」四卷组织的校订知识库</p>
+    </div>
+    <div class="vols" id="vols"></div>
+    <div class="grid" id="libGrid"></div>
+  </div>
+</section>
+
+<!-- ============ 测验 ============ -->
+<section id="quiz" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker" data-i="qz-kicker">QUIZ</div>
+      <h2 data-i="qz-title">汉字文化小测</h2>
+      <p data-i="qz-sub">题目全部来自字源典故——适合课堂与文化交流活动</p>
+    </div>
+    <div id="quizBox" class="quiz-box"></div>
+  </div>
+</section>
+
+<!-- ============ 关于作品 ============ -->
+<section id="about" class="sec alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker" data-i="ab-kicker">ABOUT</div>
+      <h2 data-i="ab-title">关于作品</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-card">
+        <h3 data-i="ab-h1">它解决什么问题</h3>
+        <p data-i="ab-p1">传统字典止步于「读音+释义」。留学生认得「家」字，却不明白屋顶下为何有一头猪；知道「龙」字，却带着西方 dragon 的偏见。「认字」与「懂文化」之间的鸿沟，正是汉字国际传播的痛点。</p>
+      </div>
+      <div class="about-card">
+        <h3 data-i="ab-h2">三层智能体架构</h3>
+        <p data-i="ab-p2">① 校订知识库层：30 字精校数据，含字形演变、部件理据与双语典故，演示零延迟；② 解码流水线层：分层提示工程驱动大模型输出九段式结构化 JSON，含字源校验与二次纠错；③ 传播伴学层：对话式追问 + 中外意象对照 + 传播素材一键生成。</p>
+      </div>
+      <div class="about-card">
+        <h3 data-i="ab-h3">为国际传播原生设计</h3>
+        <p data-i="ab-p3">双语输出不是附加翻译，而是核心信息架构：每个字都产出「中外文化意象对照卡」，以学习者母文化为桥梁（龙/dragon、家/hearth、和/harmony）。可直接服务课堂、短视频与文化活动，让汉字故事走出去。</p>
+      </div>
+      <div class="about-card eval-card">
+        <h3>📊 技术实证 · 评测基准 v0.2（27 字试点）</h3>
+        <p class="eval-lead">覆盖伦理卷 + 营造卷的 27 字金标准（《说文解字》及学界主流），同一底座模型、同温度下「裸提示 vs 分层流水线」公平对照，有效样本 24-25 字：</p>
+        <table class="eval-table">
+          <tr><th>指标</th><th>裸提示</th><th>本项目流水线</th></tr>
+          <tr><td>造字法准确率</td><td>84.0%</td><td class="win">91.7%</td></tr>
+          <tr><td>构字部件命中率</td><td>80.7%</td><td class="win">95.8%</td></tr>
+          <tr><td>结构化输出合法率</td><td class="dim">不支持</td><td class="win">100%</td></tr>
+          <tr><td>双语内容产出率</td><td class="dim">0%</td><td class="win">100%</td></tr>
+          <tr><td>平均时延</td><td class="dim">8.0s</td><td>19.7s（换取全结构双语文创输出）</td></tr>
+        </table>
+        <p class="eval-note">复现脚本开源：github.com/zttgg/zyxqianwen → eval/（gold/run/run-arch + 原始 results.json）｜ 含真实错例（和/梁/亭 争议字），评测集持续扩充至 200 字</p>
+      </div>
+      <div class="about-card">
+        <h3 data-i="ab-h4">参赛定位</h3>
+        <p data-i="ab-p4">一份作品、两赛通用：中国大学生计算机设计大赛国际生「汉学」赛道 + 传智杯全国大学生 AI 生产力挑战赛。团队由中外学生共同组成——产品为谁而建，就由谁来打磨。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  字筑乾坤 ZiZhu QianKun · AI 汉字文化解码与中外传播智能体 v2.5（真图字源上线）<br>
+  甲骨文真图字源：oraclebone.org（CC BY-NC 4.0）45 字 · 部分插图为 AI 艺术再现（已标注）<br>
+  <span data-i="foot">本作品由中外学生团队创作 · 知识库参考《说文解字》及学界主流字源研究</span>
+</footer>
+
+<!-- ============ 密钥设置 ============ -->
+<div id="mask" class="mask hidden"></div>
+<div id="modal" class="modal hidden">
+  <h3 data-i="md-title">模型接入设置</h3>
+  <p class="md-note" data-i="md-note">作品使用阿里云百炼（通义千问）兼容接口。密钥仅保存在你自己的浏览器 localStorage，解码请求经服务端代理转发、不落盘不缓存。</p>
+  <label>API Key（sk-…）</label>
+  <input id="keyInput" type="password" placeholder="sk-xxxxxxxxxxxxxxxx" autocomplete="off">
+  <label data-i="md-model">模型</label>
+  <select id="modelSel">
+    <option value="qwen-plus">qwen-plus（推荐）</option>
+    <option value="qwen-max">qwen-max（更强）</option>
+    <option value="qwen-turbo">qwen-turbo（更快）</option>
+  </select>
+  <div class="md-row">
+    <button id="keySave" class="btn btn-primary" data-i="md-save">保存</button>
+    <button id="keyClear" class="btn btn-ghost" data-i="md-clear">清除</button>
+    <a class="md-link" href="https://bailian.console.aliyun.com/" target="_blank" rel="noopener" data-i="md-get">还没有 Key？去阿里云百炼免费获取 →</a>
+  </div>
+  <button id="mdClose" class="md-x">×</button>
+</div>
+
+<!-- ============ 在线客服 ============ -->
+<button id="csFab" title="在线客服">💬<span class="cs-badge">1</span></button>
+<div id="csWin" class="cs-win hidden">
+  <div class="cs-head"><span class="cs-dot"></span>在线客服 · 字小乾<small>由七牛 AI 驱动 · 免密钥</small><button id="csMin" class="cs-x">×</button></div>
+  <div class="cs-log" id="csLog"></div>
+  <div class="cs-sugs" id="csSugs"></div>
+  <div class="cs-row"><input id="csIn" placeholder="输入您的问题…（Enter 发送）"><button id="csSend" class="btn btn-primary btn-sm">发送</button></div>
+</div>
+
+<!-- ============ 文明网络（知识图谱） ============ -->
+<div id="netMask" class="mask hidden"></div>
+<div id="netWin" class="net-win hidden">
+  <div class="cs-head"><span class="cs-dot"></span>汉字文明网络 · 知识图谱<small id="netStat"></small><button id="netClose" class="cs-x">×</button></div>
+  <canvas id="netCanvas"></canvas>
+  <div class="net-tip" id="netTip">拖拽平移 · 滚轮缩放 · 点选汉字即入解码 · 四色：字(朱) 部件(靛) 成语(金) 典籍/文化(绿)</div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
