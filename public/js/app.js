@@ -23,19 +23,19 @@ function toast(msg, ms) {
 var I18N = {
   zh: {
     "nav-work": "解码工作台", "nav-lib": "汉字库", "nav-quiz": "文化测验", "nav-about": "关于作品", "nav-key": "模型密钥",
-    "hero-kicker": "一个汉字 · 一部文明史", "hero-h2": "把汉字讲给世界听",
-    "hero-sub": "输入任意汉字，AI 完成字形演变、构字理据、文化解码与中外对照，同步生成双语传播素材——为来华留学生与海外中文学习者而建。",
+    "hero-kicker": "一个字 · 一栋中国", "hero-h2": "把汉字里的<br>建筑基因讲给世界",
+    "hero-sub": "从「栋」「梁」「檐」「户」出发，AI 解码字形演变与营造智慧——汉字如何造出屋宇，也如何丈量宇宙。为来华留学生与中外文化传播而建。",
     "hero-go": "解码", "stat1": "校订知识库", "stat2": "字形演变阶段", "stat3": "语言同步输出", "stat4": "任意汉字扩展",
     "wk-kicker": "DECODER", "wk-title": "解码工作台", "wk-sub": "知识库字符即时呈现 · 其余字符由大模型实时解码",
     "wk-empty": "在上方输入任意汉字，开始一次跨文化传播的解码之旅",
-    "lib-kicker": "LIBRARY", "lib-title": "主题字簇 · 汉字库", "lib-sub": "按「自然 · 器物 · 伦理 · 传播」四卷组织的校订知识库",
+    "lib-kicker": "LIBRARY", "lib-title": "主题字簇 · 汉字库", "lib-sub": "按「自然 · 器物 · 伦理 · 营造 · 传播」五卷组织的校订知识库",
     "qz-kicker": "QUIZ", "qz-title": "汉字文化小测", "qz-sub": "题目全部来自字源典故——适合课堂与文化交流活动",
     "ab-kicker": "ABOUT", "ab-title": "关于作品",
-    "ab-h1": "它解决什么问题", "ab-p1": "传统字典止步于「读音+释义」。留学生认得「家」字，却不明白屋顶下为何有一头猪；知道「龙」字，却带着西方 dragon 的偏见。「认字」与「懂文化」之间的鸿沟，正是汉字国际传播的痛点。",
-    "ab-h2": "三层智能体架构", "ab-p2": "① 校订知识库层：30 字精校数据，含字形演变、部件理据与双语典故，演示零延迟；② 解码流水线层：分层提示工程驱动大模型输出九段式结构化 JSON，含字源校验与二次纠错；③ 传播伴学层：对话式追问 + 中外意象对照 + 传播素材一键生成。",
-    "ab-h3": "为国际传播原生设计", "ab-p3": "双语输出不是附加翻译，而是核心信息架构：每个字都产出「中外文化意象对照卡」，以学习者母文化为桥梁（龙/dragon、家/hearth、和/harmony）。可直接服务课堂、短视频与文化活动，让汉字故事走出去。",
-    "ab-h4": "参赛定位", "ab-p4": "一份作品、两赛通用：中国大学生计算机设计大赛国际生「汉学」赛道 + 传智杯全国大学生 AI 生产力挑战赛。团队由中外学生共同组成——产品为谁而建，就由谁来打磨。",
-    "foot": "本作品由中外学生团队创作 · 知识库参考《说文解字》及学界主流字源研究",
+    "ab-h1": "它解决什么问题", "ab-p1": "中国建筑的密码藏在汉字里，却没人把它讲出来：留学生会写「家」，看不懂屋顶为何叫「宇」；路过故宫，认不出「栋」「梁」「檐」正在他头顶工作。「认字」与「懂营造」的双重鸿沟，是文化国际传播最具体的痛点。",
+    "ab-h2": "四层作品架构", "ab-p2": "① 校订知识库：42 字五卷（自然/器物/伦理/营造/传播），营造卷 12 字专讲建筑基因；② 知识图谱：字-部件-成语-典籍-营造技艺 300+ 关系（《营造法式》《考工记》、榫卯斗拱入图）；③ 解码流水线：分层提示驱动大模型九段结构化输出，含评测基准实证；④ 传播层：中外对照卡、拍照识字、双语伴学与素材导出。",
+    "ab-h3": "为什么是「字×建筑」", "ab-p3": "汉字与建筑同构：都在「基」上立柱架梁，都在一个空间里安顿伦理与生活。「宇」从屋檐长成宇宙，「栋」从正梁长成人才——这条隐喻链中国独有。建筑又是官方文化系列的钦定主题：小切口、硬实证，可升华到人类栖居的共同问题。",
+    "ab-h4": "参赛定位与适应性", "ab-p4": "系统平台 + 可换内容层是抗风险设计：汉学赛道逐年限定主题（第五系列古代物理、第六系列古代建筑），图谱与流水线可在数周内换装新内容包。当前以「字×建筑」应战，同时对话传智杯——一份作品、两赛通用。",
+    "foot": "字筑乾坤 · 中外学生团队创作 · 字源参考《说文解字》《营造法式》及学界主流研究",
     "md-title": "模型接入设置", "md-note": "作品使用阿里云百炼（通义千问）兼容接口。密钥仅保存在你自己的浏览器 localStorage，解码请求经服务端代理转发、不落盘不缓存。",
     "md-model": "模型", "md-save": "保存", "md-clear": "清除", "md-get": "还没有 Key？去阿里云百炼免费获取 →",
     "tab-evo": "字形演变", "tab-comp": "构字理据", "tab-story": "文化解码", "tab-cc": "中外对照", "tab-chat": "AI 追问", "tab-quiz": "一字一测", "tab-graph": "关系图谱",
@@ -48,19 +48,19 @@ var I18N = {
   },
   en: {
     "nav-work": "Decoder", "nav-lib": "Library", "nav-quiz": "Quiz", "nav-about": "About", "nav-key": "API Key",
-    "hero-kicker": "ONE CHARACTER · ONE CIVILIZATION", "hero-h2": "Tell Hanzi to the World",
-    "hero-sub": "Enter any Chinese character: AI decodes its evolution, structure, cultural story and cross-cultural contrast — then generates bilingual outreach material.",
+    "hero-kicker": "ONE GLYPH · ONE HOUSE OF CHINA", "hero-h2": "The Architectural DNA Inside Hanzi",
+    "hero-sub": "From 栋 ridgepole to 户 door: AI decodes how Chinese characters encodes ancient building wisdom — and how one roof measured the universe.",
     "hero-go": "Decode", "stat1": "Curated entries", "stat2": "Evolution stages", "stat3": "Languages at once", "stat4": "Any Hanzi",
     "wk-kicker": "DECODER", "wk-title": "Decoding Studio", "wk-sub": "Curated characters instantly · all others decoded live by LLM",
     "wk-empty": "Type a character above to begin a cross-cultural journey",
-    "lib-kicker": "LIBRARY", "lib-title": "Themed Character Library", "lib-sub": "Curated knowledge in four volumes: Nature · Artifacts · Virtues · Legacy",
+    "lib-kicker": "LIBRARY", "lib-title": "Themed Character Library", "lib-sub": "Curated knowledge in five volumes: Nature · Artifacts · Virtues · Craft · Legacy",
     "qz-kicker": "QUIZ", "qz-title": "Hanzi Culture Quiz", "qz-sub": "Every question comes from real character etymology",
     "ab-kicker": "ABOUT", "ab-title": "About This Project",
-    "ab-h1": "The Problem", "ab-p1": "Dictionaries stop at pronunciation and meaning. An international student can read 家 yet not know why a pig lives under its roof; they know 龙 but carry a dragon bias. The gap between 'reading' and 'understanding culture' is exactly the pain point of global Hanzi outreach.",
-    "ab-h2": "Three-layer Agent Architecture", "ab-p2": "1) Curated KB: 30 scholarly-reviewed entries with evolution, component logic and bilingual stories — zero-latency demo. 2) Decoding pipeline: layered prompt engineering drives an LLM into a 9-section structured JSON with etymology grounding and a self-repair pass. 3) Outreach layer: follow-up chat, cultural contrast cards and one-click shareable material.",
-    "ab-h3": "Born for International Outreach", "ab-p3": "Bilingual output is the core information architecture, not a translation add-on: every character yields a China-vs-World imagery card bridged by the learner's own culture (龙/dragon, 家/hearth, 和/harmony).",
-    "ab-h4": "Competition Positioning", "ab-p4": "One project, two contests: the 4C International Students 'Sinology' track and the ChuangZhi Cup AI Productivity Challenge. Built by a mixed Chinese-international student team.",
-    "foot": "Created by a Chinese-international student team · KB references Shuowen Jiezi and mainstream paleography",
+    "ab-h1": "The Problem", "ab-p1": "China's building wisdom is encoded in its characters — but nobody says so: students can write 家 yet don't know a roof is called 宇; they walk past the Forbidden City without seeing 栋·梁·檐 working overhead. The double gap between 'reading Hanzi' and 'reading Chinese space' is the pain point.",
+    "ab-h2": "Four-layer Architecture", "ab-p2": "1) Curated KB of 42 characters in five volumes, including a dedicated 'Craft' volume of 12 architectural glyphs. 2) Knowledge graph linking characters, components, idioms, classics (Yingzao Fashi) and crafts (mortise-tenon, dougong). 3) Decoding pipeline with an open evaluation benchmark. 4) Outreach: contrast cards, photo-to-character vision, bilingual tutoring.",
+    "ab-h3": "Why Hanzi × Architecture", "ab-p3": "Character and house share one structure: both stand on a 基, raise beams, shelter life. 宇 grew from eave to universe; 栋 grew from ridgepole to 'pillar of the nation'. Small cut, hard evidence, universal theme — how humans dwell.",
+    "ab-h4": "Positioning & Adaptability", "ab-p4": "Platform + swappable content layer: the Sinology track sets a yearly theme (2026: ancient architecture). Our graph and pipeline can be re-skinned within weeks for the next theme — currently built to fight with Hanzi × Architecture, valid for two contests at once.",
+    "foot": "ZiZhu QianKun · by a Chinese-international student team · referencing Shuowen Jiezi, Yingzao Fashi and mainstream scholarship",
     "md-title": "Model Access", "md-note": "Uses the Alibaba Cloud Bailian (Qwen) compatible API. Your key stays in this browser's localStorage; decode requests are proxied server-side, never stored or cached.",
     "md-model": "Model", "md-save": "Save", "md-clear": "Clear", "md-get": "No key yet? Get one free on Alibaba Cloud Bailian →",
     "tab-evo": "Evolution", "tab-comp": "Structure", "tab-story": "Story", "tab-cc": "Contrast", "tab-chat": "Ask AI", "tab-quiz": "Quiz", "tab-graph": "Graph",
@@ -619,7 +619,7 @@ function visionRun(file) {
 /* ================= 汉字库 ================= */
 var curVol = "all";
 function renderVols() {
-  var vols = [["all", lang === "zh" ? "全部" : "All"], ["nature", volZh("nature")], ["artifact", volZh("artifact")], ["ethics", volZh("ethics")], ["spread", volZh("spread")]];
+  var vols = [["all", lang === "zh" ? "全部" : "All"], ["nature", volZh("nature")], ["artifact", volZh("artifact")], ["ethics", volZh("ethics")], ["arch", volZh("arch")], ["spread", volZh("spread")]];
   $("#vols").innerHTML = vols.map(function (v) {
     return '<button class="volbtn' + (curVol === v[0] ? " on" : "") + '" onclick="ZLK.setVol(\'' + v[0] + '\')">' + esc(v[1]) + "</button>";
   }).join("");
@@ -677,7 +677,7 @@ function closeModal() { $("#mask").classList.add("hidden"); $("#modal").classLis
 function heroRotate() {
   if (!KB.chars.length) return;
   var i = 0;
-  var order = ["家", "龙", "和", "信", "明", "茶", "友", "安"];
+  var order = ["栋", "桥", "宇", "庭", "亭", "檐", "户", "家"];
   setInterval(function () {
     if (document.hidden) return;
     var pick = KB.chars.find(function (d) { return d.c === order[i % order.length]; }) || KB.chars[i % KB.chars.length];
@@ -705,7 +705,7 @@ function init() {
 
   $("#heroGo").addEventListener("click", function () { decode($("#heroInput").value); });
   $("#heroInput").addEventListener("keydown", function (e) { if (e.key === "Enter") decode(e.target.value); });
-  var quick = ["家", "龙", "和", "茶", "信"];
+  var quick = ["栋", "桥", "宇", "亭", "门"];
   $("#heroQuick").innerHTML = (lang === "zh" ? "试试：" : "Try: ") + quick.map(function (c) {
     return "<span onclick=\"ZLK.go('" + c + "')\">" + c + "</span>";
   }).join("");

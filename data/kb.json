@@ -1799,6 +1799,706 @@
     "exp": "甲骨文「书」即「聿」：手执笔而书——写字的动作成字。"
    },
    "vol": "spread"
+  },
+  {
+   "c": "宇",
+   "py": "yǔ",
+   "en": "eaves; the universe",
+   "hsk": 5,
+   "type": "形声",
+   "typeEn": "Phono-semantic",
+   "evo": [
+    {
+     "s": "甲骨",
+     "d": "「于」像舒展之气，「宀」象屋顶，卜辞中合文罕见"
+    },
+    {
+     "s": "金文",
+     "d": "宀下加于，屋檐之形定型"
+    },
+    {
+     "s": "小篆",
+     "d": "《说文》：宇，宀也——屋檐"
+    },
+    {
+     "s": "隶书",
+     "d": "宝盖拉宽，宇字平直化"
+    },
+    {
+     "s": "楷书",
+     "big": 1,
+     "d": "宀+于：屋檐下的一方天地"
+    }
+   ],
+   "comp": [
+    {
+     "c": "宀",
+     "d": "屋顶 · 房屋覆盖之形",
+     "col": "#2f5d78"
+    },
+    {
+     "c": "于",
+     "d": "声旁 · 兼表舒展延展",
+     "col": "#a63a3a"
+    }
+   ],
+   "story": "「宇」的本义只是屋檐——屋顶向外挑出的那一段。但中国人很快把屋顶的意象放大：《淮南子》说「四方上下曰宇」，屋檐之上是苍穹，屋檐四面是八方，一个建筑的部件，成了「无限空间」的代称。今天说「宇宙」「气宇轩昂」「琼楼玉宇」，住的仍是三千年前那片屋檐。",
+   "storyEn": "宇 first meant only the eaves — the roof's outstretched edge. Then the Chinese made the roof cosmic: 'The four directions above and below are called 宇.' From one shelter's rim to all of space, a building part became a word for infinity. Your 'universe' still lives under an eave.",
+   "ex": "「宇宙」一词，把屋檐扩展成了整个空间。",
+   "exEn": "The word for universe began as an eave stretched into all space.",
+   "q": {
+    "a": "「宇」的本义是什么？",
+    "o": [
+     "房屋的屋檐",
+     "星星",
+     "大山",
+     "河流"
+    ],
+    "r": 0,
+    "exp": "《说文》：宇，宀也——屋檐，后引申为空间。"
+   },
+   "vol": "arch"
+  },
+  {
+   "c": "栋",
+   "py": "dòng",
+   "en": "ridgepole; pillar (of talent)",
+   "hsk": 5,
+   "type": "形声",
+   "typeEn": "Phono-semantic",
+   "evo": [
+    {
+     "s": "战国",
+     "d": "从木東声，典籍习见",
+     "note": "甲骨未见早于战国的字形",
+     "col": ""
+    },
+    {
+     "s": "小篆",
+     "d": "棟：木左東右，结构定型"
+    },
+    {
+     "s": "隶书",
+     "d": "東中加横，笔势开张"
+    },
+    {
+     "s": "楷书",
+     "big": 1,
+     "d": "简体「栋」，木东相合"
+    }
+   ],
+   "comp": [
+    {
+     "c": "木",
+     "d": "形旁 · 梁以木为之",
+     "col": "#3a6b35"
+    },
+    {
+     "c": "东",
+     "d": "声旁 · 东亦象木中居正",
+     "col": "#a63a3a"
+    }
+   ],
+   "story": "栋是屋顶最高处那根正梁——整座房子的重量都交给它。于是中国人把最值得托付的人叫「栋梁之材」，把国家的依靠叫「国家栋梁」。柳宗元写藏书之富则有「汗牛充栋」：运书牛马出汗，堆书直到屋梁。一根梁，托起屋宇，也托起人才与学问的隐喻。",
+   "storyEn": "The 栋 is the ridgepole — the beam that carries the whole roof. So the person a family or nation leans on is called 'the ridgepole timber.' Even book collections are measured against it: 'so many they fill the ridgepole and sweat the oxen.' One beam holds up houses, talent and scholarship alike.",
+   "ex": "他是这支团队的栋梁。",
+   "exEn": "He is the pillar of this team.",
+   "q": {
+    "a": "「栋梁之材」最初说的是？",
+    "o": [
+     "屋顶正中承重的梁",
+     "高大的树",
+     "打仗的攻城车",
+     "房屋的台阶"
+    ],
+    "r": 0,
+    "exp": "栋=屋脊正梁，承重所在，喻能担大事的人。"
+   },
+   "vol": "arch"
+  },
+  {
+   "c": "梁",
+   "py": "liáng",
+   "en": "beam; bridge; Liang River",
+   "hsk": 5,
+   "type": "形声",
+   "typeEn": "Phono-semantic",
+   "evo": [
+    {
+     "s": "战国",
+     "d": "《说文》：梁，水桥也——从木从水，刃声",
+     "note": "早期字形以桥义为先",
+     "col": ""
+    },
+    {
+     "s": "小篆",
+     "d": "左右从水从木，上以刃声"
+    },
+    {
+     "s": "隶书",
+     "d": "刃变丶刀，木居右下"
+    },
+    {
+     "s": "楷书",
+     "big": 1,
+     "d": "房梁之梁沿用至今"
+    }
+   ],
+   "comp": [
+    {
+     "c": "木",
+     "d": "桥梁与屋梁，皆以木为之",
+     "col": "#3a6b35"
+    },
+    {
+     "c": "水",
+     "d": "跨水为桥：梁之初心",
+     "col": "#2f5d78"
+    },
+    {
+     "c": "刃",
+     "d": "声旁 · 兼取横跨利落之象",
+     "col": "#a63a3a"
+    }
+   ],
+   "story": "《说文》里「梁」竟是桥：水上的木横梁。架在屋顶叫房梁，横在河上叫桥梁——同一个字，横跨与承重两副担子。山西人至今管桥叫「梁」；「梁上君子」藏在屋梁，「余音绕梁」栖在厅堂。而「雕梁画栋」把中国建筑的屋顶装饰，直接写成了成语里的博物馆。",
+   "storyEn": "In the Shuowen, 梁 was a bridge — timber laid across water. Set it overhead and it is a roof beam; set it on a river and it is a bridge. Thieves hid on its beam, music circled around it, and 'carved beams, painted ridgepoles' turned Chinese ceilings into a museum in four characters.",
+   "ex": "这座古庙的梁架已有六百年。",
+   "exEn": "The beam frame of this old temple is six hundred years old.",
+   "q": {
+    "a": "《说文解字》中「梁」的本义是？",
+    "o": [
+     "水上的桥",
+     "屋顶",
+     "车轮",
+     "台阶"
+    ],
+    "r": 0,
+    "exp": "梁从木从水——跨水的横梁是它最早的形貌。"
+   },
+   "vol": "arch"
+  },
+  {
+   "c": "户",
+   "py": "hù",
+   "en": "single-leaf door; household",
+   "hsk": 4,
+   "type": "象形",
+   "typeEn": "Pictograph",
+   "evo": [
+    {
+     "s": "甲骨文",
+     "svg": "户",
+     "d": "「門」之一半：单扇之门"
+    },
+    {
+     "s": "金文",
+     "d": "门板带门轴之形"
+    },
+    {
+     "s": "小篆",
+     "d": "《说文》：户，从半门形"
+    },
+    {
+     "s": "隶书",
+     "d": "点折成形，门板写意化"
+    },
+    {
+     "s": "楷书",
+     "big": 1,
+     "d": "一点一横折：仍是那扇门"
+    }
+   ],
+   "comp": [
+    {
+     "c": "丶",
+     "d": "户轴 · 单扇可转之枢",
+     "col": "#b08a3e"
+    },
+    {
+     "c": "尸",
+     "d": "门板垂下之形（非「尸」义）",
+     "col": "#2f5d78"
+    }
+   ],
+   "story": "一扇曰户，两扇曰门。古人的住宅开单扇小门，所以「户」是「门」的一半——也是「家」的计量单位：先秦按门数点人头，「万户侯」是食邑万户的显贵，「夜不闭户」是大同社会的图景。从一扇小门，开出「户口」「门户」「千家万户」的一整套人间秩序。",
+   "storyEn": "One panel is 户, two make 门. The single-leaf door was so basic that it became the unit of a household: counts of people, titles like 'Marquis of Ten Thousand Doors,' and the utopia 'nobody shuts doors at night.' One small door opened into a whole social order.",
+   "ex": "这栋楼住着六十六户人家。",
+   "exEn": "This building houses sixty-six families.",
+   "q": {
+    "a": "「户」与「门」在古建筑里的区别是？",
+    "o": [
+     "户是单扇，门是双扇",
+     "户比门大",
+     "户在屋顶",
+     "没有区别"
+    ],
+    "r": 0,
+    "exp": "一扇曰户、两扇曰门——户正是「半门之形」。"
+   },
+   "vol": "arch"
+  },
+  {
+   "c": "基",
+   "py": "jī",
+   "en": "foundation; base",
+   "hsk": 4,
+   "type": "形声",
+   "typeEn": "Phono-semantic",
+   "evo": [
+    {
+     "s": "西周金文",
+     "d": "从土从其：以畚盛土夯基",
+     "note": "卜辞少见，金文为早",
+     "col": ""
+    },
+    {
+     "s": "小篆",
+     "d": "《说文》：墙始也——筑墙的起点"
+    },
+    {
+     "s": "隶书",
+     "d": "其下加土，基形固定"
+    },
+    {
+     "s": "楷书",
+     "big": 1,
+     "d": "地基之基，千年未变"
+    }
+   ],
+   "comp": [
+    {
+     "c": "土",
+     "d": "形旁 · 夯土筑基",
+     "col": "#b08a3e"
+    },
+    {
+     "c": "其",
+     "d": "声旁 · 古像畚筐，盛土之器",
+     "col": "#2f5d78"
+    }
+   ],
+   "story": "「基」字下面是土，上面那只「畚筐」——它的本义是墙脚：先把土一层层夯下去，墙才开始站起来。商周宫殿的高台，全是一杵一杵夯出的「版筑」。于是中国人把一切大事都交给它打头：筑基、奠基、百年基业。「高以下为基」，《老子》一句话把地基说成了处世的哲学。",
+   "storyEn": "基 carries earth below and a basket above — its root meaning is the first course of a wall, built by rammed earth, basket by basket. Shang-Zhou palaces rose on such layers. Hence 'lay the foundation' for every great undertaking; Laozi added the philosophy: 'the high is based on the low.'",
+   "ex": "万丈高楼，从地基开始。",
+   "exEn": "A tower of ten thousand stories starts from its foundation.",
+   "q": {
+    "a": "「基」的本义是？",
+    "o": [
+     "墙脚/ foundation",
+     "屋顶",
+     "水井",
+     "院墙"
+    ],
+    "r": 0,
+    "exp": "《说文》：基，墙始也——夯土起墙之始。"
+   },
+   "vol": "arch"
+  },
+  {
+   "c": "堂",
+   "py": "táng",
+   "en": "main hall; hall",
+   "hsk": 4,
+   "type": "形声",
+   "typeEn": "Phono-semantic",
+   "evo": [
+    {
+     "s": "西周金文",
+     "d": "高台之上敞屋：从土尚声",
+     "note": "堂为建筑正厅之字",
+     "col": ""
+    },
+    {
+     "s": "小篆",
+     "d": "尚声定音，土基显其高"
+    },
+    {
+     "s": "隶书",
+     "d": "口变尚首，土脚平展"
+    },
+    {
+     "s": "楷书",
+     "big": 1,
+     "d": "堂堂正正之堂"
+    }
+   ],
+   "comp": [
+    {
+     "c": "土",
+     "d": "堂基崇土：台基上的正屋",
+     "col": "#b08a3e"
+    },
+    {
+     "c": "尚",
+     "d": "声旁 · 兼取「高、尊」之意",
+     "col": "#a63a3a"
+    }
+   ],
+   "story": "堂是四合院里地位最高的房子：台基垫高、大门敞开、不设隔墙——议事、祭祀、待客都在堂上。孔子说子路「由也升堂矣，未入于室也」，学问从此有了「登堂入室」的台阶。堂上的坐席住进了父母：「高堂」「令堂」；坦荡住进了气质：「堂堂正正」。一间敞屋，撑起中国人的体面。",
+   "storyEn": "The 堂 is the highest hall of a courtyard house — raised on its platform, open to the light, where families meet guests and ancestors. Confucius graded learning by its rooms: 'ascend the hall, then enter the inner chamber.' 'Your honored堂' means mother; '堂' itself means upright.",
+   "ex": "祖父坐在正堂里喝茶。",
+   "exEn": "Grandfather sat drinking tea in the main hall.",
+   "q": {
+    "a": "「登堂入室」比喻学问进入了怎样的境地？",
+    "o": [
+     "由入门到精深的次序",
+     "盖房子",
+     "搬家",
+     "考试得高分"
+    ],
+    "r": 0,
+    "exp": "孔子评子路：升堂矣，未入于室——堂与室是学问的两级台阶。"
+   },
+   "vol": "arch"
+  },
+  {
+   "c": "庭",
+   "py": "tíng",
+   "en": "courtyard; court",
+   "hsk": 4,
+   "type": "形声",
+   "typeEn": "Phono-semantic",
+   "evo": [
+    {
+     "s": "春秋金文",
+     "d": "广下坐朝：廷、庭同源",
+     "note": "庭由「廷」分化",
+     "col": ""
+    },
+    {
+     "s": "小篆",
+     "d": "从广廷声，宫中之庭"
+    },
+    {
+     "s": "隶书",
+     "d": "广旁一点，廷省其笔"
+    },
+    {
+     "s": "楷书",
+     "big": 1,
+     "d": "庭院之庭定形"
+    }
+   ],
+   "comp": [
+    {
+     "c": "广",
+     "d": "读yǎn · 建筑一侧之墙屋",
+     "col": "#2f5d78"
+    },
+    {
+     "c": "廷",
+     "d": "声旁 · 朝中办事之地",
+     "col": "#a63a3a"
+    }
+   ],
+   "story": "「广」（yǎn）不是广阔，是房屋侧墙的一撇——「庭」就依着这面墙展开：宫殿前的广场叫朝廷，宅院中的空地叫庭院。欧阳修写「庭院深深深几许」，中国住宅的层次感全在庭的纵深里。而《庭中有奇树》里那株手植的树，是游子寄给远方的整个家。",
+   "storyEn": "The top stroke 广 is not 'wide' — it is a wall leaning under a roof. 庭 spreads out beside it: the grand court before a palace, the open heart of a home. 'Courtyard after courtyard, how deep?' — a Chinese house is measured in courtyards, each one a layer of family.",
+   "ex": "秋天，庭院里的柿子熟了。",
+   "exEn": "In autumn the persimmons in the courtyard ripen.",
+   "q": {
+    "a": "「庭」的部首「广」表示什么？",
+    "o": [
+     "房屋侧墙",
+     "广阔",
+     "山崖",
+     "平原"
+    ],
+    "r": 0,
+    "exp": "广读yǎn，象一边的屋檐墙——依墙之地即庭。"
+   },
+   "vol": "arch"
+  },
+  {
+   "c": "瓦",
+   "py": "wǎ",
+   "en": "tile; earthenware",
+   "hsk": 4,
+   "type": "象形",
+   "typeEn": "Pictograph",
+   "evo": [
+    {
+     "s": "金文",
+     "d": "像烧制弯土之形——屋瓦弧面",
+     "note": "甲骨罕见，金文为早",
+     "col": ""
+    },
+    {
+     "s": "小篆",
+     "d": "《说文》：土器已燔之总名"
+    },
+    {
+     "s": "隶书",
+     "d": "横折弯钩定架"
+    },
+    {
+     "s": "楷书",
+     "big": 1,
+     "d": "一片仰瓦，仍是字形"
+    }
+   ],
+   "comp": [
+    {
+     "c": "⺊",
+     "d": "弧面 · 仰瓦覆脊之象",
+     "col": "#b08a3e"
+    },
+    {
+     "c": "横折弯钩",
+     "d": "瓦壁 · 烧土成器之廓",
+     "col": "#2f5d78"
+    }
+   ],
+   "story": "「瓦」是烧过的土的总名：陶、砖、瓦同出一门。西周人已把仰俯相扣的瓦铺上屋顶，从此中国屋檐有了「瓦当」——那圈刻着云纹与「千秋万岁」的瓦头，是两千年前的门面广告。而《诗经》里生女孩「载弄之瓦」，那「瓦」本是纺锤：一片屋檐，盖住了两种人生的祝语。",
+   "storyEn": "瓦 is fired earth itself: pottery, brick, tile share one root. Zhou builders snapped curved tiles onto roofs; the round tile-ends stamped with clouds and 'a thousand autumns' were China's first facade branding. In the Book of Songs a newborn girl plays with '瓦' — a spindle, not a tile.",
+   "ex": "老屋的瓦缝里长出了青苔。",
+   "exEn": "Moss has grown in the seams of the old roof tiles.",
+   "q": {
+    "a": "「宁为玉碎，不为瓦全」里的「瓦」指？",
+    "o": [
+     "普通的瓦片",
+     "美玉",
+     "黄金",
+     "丝绸"
+    ],
+    "r": 0,
+    "exp": "玉贵瓦贱——宁可作玉碎裂，不作瓦苟全。"
+   },
+   "vol": "arch"
+  },
+  {
+   "c": "檐",
+   "py": "yán",
+   "en": "eaves",
+   "hsk": 5,
+   "type": "形声",
+   "typeEn": "Phono-semantic",
+   "evo": [
+    {
+     "s": "《说文》新附",
+     "d": "从木詹声：榱也——屋檐",
+     "note": "先秦多作「橑」「宇」",
+     "col": ""
+    },
+    {
+     "s": "小篆",
+     "d": "木旁詹声定形"
+    },
+    {
+     "s": "隶书",
+     "d": "詹首省笔，木旁直立"
+    },
+    {
+     "s": "楷书",
+     "big": 1,
+     "d": "屋檐之檐"
+    }
+   ],
+   "comp": [
+    {
+     "c": "木",
+     "d": "檐椽皆木出跳之构件",
+     "col": "#3a6b35"
+    },
+    {
+     "c": "詹",
+     "d": "声旁 · 兼取「言多屋深」之说",
+     "col": "#2f5d78"
+    }
+   ],
+   "story": "杜牧写阿房宫：「檐牙高啄」——屋檐的角像鸟喙仰天啄食，这就是飞檐最早的文学表情。中国建筑的檐是唯一向上翘起的屋顶边缘：雨天把水抛远，晴天把光收进廊下。雨从檐口连成一条线，叫「垂帘」；雁栖于檐下，叫「宾鸿」。一片挑出的屋檐，是房子最生动的表情。",
+   "storyEn": "Du Mu saw the palace eaves as 'bird's beaks pecking the sky' — the first smile of the upturned Chinese roof. The 檐 throws rain far, courts light in, and turns downpour into a hanging curtain. No roofline in the world is more expressive than this single lifted edge.",
+   "ex": "燕子在屋檐下筑了巢。",
+   "exEn": "Swallows built a nest under the eaves.",
+   "q": {
+    "a": "「檐牙高啄」形容屋檐像什么？",
+    "o": [
+     "鸟向上啄食的喙",
+     "张开的嘴",
+     "锯齿",
+     "屋檐下的牙"
+    ],
+    "r": 0,
+    "exp": "杜牧《阿房宫赋》：飞檐如鸟喙高啄——最经典的檐之比喻。"
+   },
+   "vol": "arch"
+  },
+  {
+   "c": "廊",
+   "py": "láng",
+   "en": "veranda; covered corridor",
+   "hsk": 5,
+   "type": "形声",
+   "typeEn": "Phono-semantic",
+   "evo": [
+    {
+     "s": "战国",
+     "d": "从邑（阝）郎声：本为亭庑之屋",
+     "note": "传世文献廊字后起",
+     "col": ""
+    },
+    {
+     "s": "小篆",
+     "d": "阜旁郎声，屋列成行"
+    },
+    {
+     "s": "隶书",
+     "d": "阝简化，郎右定形"
+    },
+    {
+     "s": "楷书",
+     "big": 1,
+     "d": "长廊之廊"
+    }
+   ],
+   "comp": [
+    {
+     "c": "阝",
+     "d": "阜形 · 依墙屋连属如垣",
+     "col": "#2f5d78"
+    },
+    {
+     "c": "郎",
+     "d": "声旁 · 古官署廊署之语源",
+     "col": "#a63a3a"
+    }
+   ],
+   "story": "「廊腰缦回」——杜牧用绸带形容阿房宫的走廊：有顶的通道，让房子与房子手拉手。北方宫苑以廊围院，江南园林以廊引路，颐和园长廊七百二十六米、画出一百四十四幅画。下雨天不湿鞋、烈日下不打伞地逛完一座园，全靠这个字——中国人把「顺便散步」也盖成了建筑。",
+   "storyEn": "'Corridors looping like silk sashes' — Du Mu. A roofed passage lets buildings hold hands: northern palaces ring their courts with them, gardens let them lead the walk. The Summer Palace's 728-meter gallery carries 144 painted scenes — China even architecture'd the stroll.",
+   "ex": "下雨天，我们沿长廊走回正屋。",
+   "exEn": "On rainy days we walk back along the covered corridor.",
+   "q": {
+    "a": "颐和园长廊最著名的功能是？",
+    "o": [
+     "晴雨皆宜地串起景点",
+     "关押犯人",
+     "存放粮食",
+     "举行典礼"
+    ],
+    "r": 0,
+    "exp": "长廊如绸带连缀殿宇，移步换画，是园林的导游线。"
+   },
+   "vol": "arch"
+  },
+  {
+   "c": "亭",
+   "py": "tíng",
+   "en": "pavilion",
+   "hsk": 5,
+   "type": "象形",
+   "typeEn": "Pictograph",
+   "evo": [
+    {
+     "s": "秦篆",
+     "d": "《说文》：民所安定也——像高建筑层叠之形",
+     "note": "见于秦权诏版，篆书本字",
+     "col": ""
+    },
+    {
+     "s": "小篆",
+     "d": "高屋重檐之形定形"
+    },
+    {
+     "s": "隶书",
+     "d": "层叠笔画化，口足分明"
+    },
+    {
+     "s": "楷书",
+     "big": 1,
+     "d": "亭：一点一横，下有口与丁足"
+    }
+   ],
+   "comp": [
+    {
+     "c": "亠",
+     "d": "亭顶 · 攒尖屋顶之象",
+     "col": "#a63a2a"
+    },
+    {
+     "c": "口",
+     "d": "亭身 · 开敞容人之室",
+     "col": "#2f5d78"
+    },
+    {
+     "c": "丁",
+     "d": "亭足 · 立柱独立之形",
+     "col": "#b08a3e"
+    }
+   ],
+   "story": "秦汉制：十里一亭，亭是建在大路旁的高层公房——公差止宿、捕盗治安，刘邦就当过泗水亭长。后来它的实用身份退场，美学身份登场：饯别的长亭短亭、湖心的湖心亭、半山的爱晚亭。「亭」从政府岗亭变成中国人安放在风景里的一个问号：走累了，为什么不停一下？",
+   "storyEn": "Qin-Han law placed a 亭 every ten li: a two-story public building for couriers and constables — Liu Bang was a 'pavilion chief.' On duty it became the farewell pavilion of the poets, then the garden pavilion perched where a view needs a pause — China's question mark set inside scenery.",
+   "ex": "冬夜，他在湖心亭看到了雪。",
+   "exEn": "On a winter night, he saw the snow at the Lake-Heart Pavilion.",
+   "q": {
+    "a": "「长亭送别」里亭的来历是？",
+    "o": [
+     "古代官道旁十里一设的止息之所",
+     "私人花园",
+     "集市",
+     "寺庙"
+    ],
+    "r": 0,
+    "exp": "秦汉十里一亭，行人止宿饯别之地——化作送别的意象。"
+   },
+   "vol": "arch"
+  },
+  {
+   "c": "窗",
+   "py": "chuāng",
+   "en": "window",
+   "hsk": 3,
+   "type": "象形",
+   "typeEn": "Pictograph",
+   "evo": [
+    {
+     "s": "甲骨文",
+     "svg": "囧",
+     "d": "「囧」本像开窗之形——天窗",
+     "note": "窗初义为屋顶开孔",
+     "col": ""
+    },
+    {
+     "s": "小篆",
+     "d": "《说文》：牖在墙，窗在屋"
+    },
+    {
+     "s": "隶书",
+     "d": "穴头加囱，形声化"
+    },
+    {
+     "s": "楷书",
+     "big": 1,
+     "d": "穴+囱：墙上之孔定形"
+    }
+   ],
+   "comp": [
+    {
+     "c": "穴",
+     "d": "凿孔 · 墙屋 openings",
+     "col": "#2f5d78"
+    },
+    {
+     "c": "囱",
+     "d": "交窗之格 · 亦是烟囱之源",
+     "col": "#b08a3e"
+    }
+   ],
+   "story": "「窗」最早写作「囧」——屋顶开的一孔，光与烟由此出入（囱就是它的亲戚：烟从口出）。在墙曰牖，在屋曰窗，后来才统统叫窗。杜甫「窗含西岭千秋雪」，把窗写成了中国美学的画框：不隔景，只取景。今天「同窗」二字还带着古义——同一扇窗下读书的人。",
+   "storyEn": "Window was first written 囧 — a hole in the roof through which light and smoke left the house ('烟囱' still keeps its smoke sense). Du Fu framed 'a thousand autumns of snow' inside one; Chinese windows do not shut out views, they crop them. '同窗' = those who read under one window.",
+   "ex": "清晨，阳光落在书窗上。",
+   "exEn": "Morning light fell on the study window.",
+   "q": {
+    "a": "古人说「同窗」，本义是？",
+    "o": [
+     "同一扇窗下读书",
+     "住同一间房",
+     "一起坐车",
+     "窗台上种同一盆花"
+    ],
+    "r": 0,
+    "exp": "窗下共读即同窗——书斋一窗，结成学谊。"
+   },
+   "vol": "arch"
   }
  ],
  "svg": {
@@ -1809,7 +2509,9 @@
   "木": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"#2a2622\" stroke-width=\"4\" stroke-linecap=\"round\"><path d=\"M32 8 V56\"/><path d=\"M32 26 L14 12\"/><path d=\"M32 26 L50 12\"/><path d=\"M32 42 L18 52\"/><path d=\"M32 42 L46 52\"/></svg>",
   "人": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"#2a2622\" stroke-width=\"4\" stroke-linecap=\"round\"><path d=\"M34 10 C28 16 28 24 32 30 L24 34 C18 40 16 50 18 58\"/><path d=\"M34 30 L44 38 C50 42 52 46 54 56\"/></svg>",
   "火": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"#2a2622\" stroke-width=\"4\" stroke-linecap=\"round\"><path d=\"M32 6 C26 18 14 24 16 38 C18 50 26 58 32 58 C38 58 46 50 48 38 C50 26 38 18 32 6 Z\"/><path d=\"M32 30 C29 36 27 40 29 46\" stroke=\"#a63a2a\" stroke-width=\"3\"/></svg>",
-  "門": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"#2a2622\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 56 V22 C14 14 22 10 30 10 V56\"/><path d=\"M50 56 V22 C50 14 42 10 34 10 V56\"/><path d=\"M30 30 H34\"/><path d=\"M30 44 H34\"/></svg>"
+  "門": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"#2a2622\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 56 V22 C14 14 22 10 30 10 V56\"/><path d=\"M50 56 V22 C50 14 42 10 34 10 V56\"/><path d=\"M30 30 H34\"/><path d=\"M30 44 H34\"/></svg>",
+  "户": "<svg viewBox='0 0 64 64' fill='none' stroke='#2a2622' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'><path d='M40 8 V56'/><path d='M40 12 C24 16 18 30 20 44 C22 52 28 56 40 56'/><circle cx='30' cy='32' r='3' fill='#a63a2a' stroke='none'/></svg>",
+  "囧": "<svg viewBox='0 0 64 64' fill='none' stroke='#2a2622' stroke-width='4' stroke-linecap='round'><rect x='12' y='12' width='40' height='40' rx='6'/><path d='M12 32 H52'/><path d='M32 12 V32'/><path d='M22 42 L42 42' stroke-width='3.5'/></svg>"
  },
  "img": {
   "家": "assets/jgw_jia.png",
@@ -1827,12 +2529,14 @@
   "nature": "自然卷",
   "artifact": "器物卷",
   "ethics": "伦理卷",
-  "spread": "传播卷"
+  "spread": "传播卷",
+  "arch": "营造卷"
  },
  "volNameEn": {
   "nature": "Nature",
   "artifact": "Artifacts",
   "ethics": "Virtues",
-  "spread": "Legacy"
+  "spread": "Legacy",
+  "arch": "Craft"
  }
 }
