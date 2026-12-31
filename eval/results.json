@@ -1,22 +1,23 @@
 {
  "model": "deepseek/deepseek-v4-flash",
  "date": "2026-12-31",
+ "n": 27,
  "summary": {
   "bare": {
-   "n": 15,
-   "type_acc": 0.8666666666666667,
-   "comp_hit": 0.8666666666666667,
+   "n": 25,
+   "type_acc": 0.84,
+   "comp_hit": 0.8066666666666665,
    "json_ok": null,
    "bilingual": 0,
-   "ms_avg": 9225
+   "ms_avg": 7974
   },
   "pipe": {
-   "n": 15,
-   "type_acc": 0.9333333333333333,
-   "comp_hit": 1,
+   "n": 24,
+   "type_acc": 0.9166666666666666,
+   "comp_hit": 0.9583333333333334,
    "json_ok": 1,
    "bilingual": 1,
-   "ms_avg": 23641
+   "ms_avg": 19694
   }
  },
  "rows": [
@@ -273,6 +274,192 @@
     "type_ok": true,
     "comp_rate": 1,
     "has_en": true
+   }
+  },
+  {
+   "char": "宇",
+   "type": "形声",
+   "bare": {
+    "ms": 10718,
+    "type_ok": true,
+    "comp_rate": 1,
+    "has_en": false
+   },
+   "pipe": {
+    "ms": 10990,
+    "json_ok": true,
+    "type_ok": true,
+    "comp_rate": 1,
+    "has_en": true
+   }
+  },
+  {
+   "char": "栋",
+   "type": "形声",
+   "bare": {
+    "ms": 10519,
+    "type_ok": true,
+    "comp_rate": 1,
+    "has_en": false
+   },
+   "pipe": {
+    "ms": 24236,
+    "json_ok": true,
+    "type_ok": true,
+    "comp_rate": 1,
+    "has_en": true
+   }
+  },
+  {
+   "char": "梁",
+   "type": "形声",
+   "bare": {
+    "ms": 6942,
+    "type_ok": false,
+    "comp_rate": 0.6666666666666666,
+    "has_en": false
+   },
+   "pipe": {
+    "ms": 11564,
+    "json_ok": true,
+    "type_ok": false,
+    "comp_rate": 1,
+    "has_en": true
+   }
+  },
+  {
+   "char": "堂",
+   "type": "形声",
+   "bare": {
+    "ms": 4175,
+    "type_ok": true,
+    "comp_rate": 1,
+    "has_en": false
+   },
+   "pipe": {
+    "ms": 11317,
+    "json_ok": true,
+    "type_ok": true,
+    "comp_rate": 1,
+    "has_en": true
+   }
+  },
+  {
+   "char": "庭",
+   "type": "形声",
+   "bare": {
+    "ms": 5714,
+    "type_ok": false,
+    "comp_rate": 1,
+    "has_en": false
+   },
+   "pipe": {
+    "err": "rate limit reached for RPM (request_id: chatcmpl-ca153a620f7"
+   }
+  },
+  {
+   "char": "窗",
+   "type": "象形",
+   "bare": {
+    "err": "rate limit reached for RPM (request_id: chatcmpl-361148ab5f8"
+   },
+   "pipe": {
+    "err": "rate limit reached for RPM (request_id: chatcmpl-af883f8ab50"
+   }
+  },
+  {
+   "char": "户",
+   "type": "象形",
+   "bare": {
+    "ms": 5045,
+    "type_ok": true,
+    "comp_rate": 0,
+    "has_en": false
+   },
+   "pipe": {
+    "ms": 10265,
+    "json_ok": true,
+    "type_ok": true,
+    "comp_rate": 0.5,
+    "has_en": true
+   }
+  },
+  {
+   "char": "基",
+   "type": "形声",
+   "bare": {
+    "ms": 4288,
+    "type_ok": true,
+    "comp_rate": 1,
+    "has_en": false
+   },
+   "pipe": {
+    "ms": 11709,
+    "json_ok": true,
+    "type_ok": true,
+    "comp_rate": 1,
+    "has_en": true
+   }
+  },
+  {
+   "char": "瓦",
+   "type": "象形",
+   "bare": {
+    "ms": 4921,
+    "type_ok": true,
+    "comp_rate": null,
+    "has_en": false
+   },
+   "pipe": {
+    "ms": 11365,
+    "json_ok": true,
+    "type_ok": true,
+    "comp_rate": null,
+    "has_en": true
+   }
+  },
+  {
+   "char": "檐",
+   "type": "形声",
+   "bare": {
+    "ms": 4445,
+    "type_ok": true,
+    "comp_rate": 1,
+    "has_en": false
+   },
+   "pipe": {
+    "ms": 9279,
+    "json_ok": true,
+    "type_ok": true,
+    "comp_rate": 1,
+    "has_en": true
+   }
+  },
+  {
+   "char": "廊",
+   "type": "形声",
+   "bare": {
+    "ms": 4201,
+    "type_ok": true,
+    "comp_rate": 0.5,
+    "has_en": false
+   },
+   "pipe": {
+    "ms": 17308,
+    "json_ok": true,
+    "type_ok": true,
+    "comp_rate": 0.5,
+    "has_en": true
+   }
+  },
+  {
+   "char": "亭",
+   "type": "象形",
+   "bare": {
+    "err": "rate limit reached for RPM (request_id: chatcmpl-a1063fca54d"
+   },
+   "pipe": {
+    "err": "rate limit reached for RPM (request_id: chatcmpl-ed11daf1e26"
    }
   }
  ]
