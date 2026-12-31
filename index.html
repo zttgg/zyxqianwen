@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>字里乾坤 · AI汉字文化解码智能体</title>
+<meta name="description" content="字里乾坤——AI汉字文化解码与中外传播智能体。一个汉字，一部文明史。">
+<style>
+:root{
+  --paper:#f6f1e3; --paper2:#efe7d2; --ink:#2a2622; --ink2:#5a5248;
+  --cinnabar:#a63a2a; --cinnabar-d:#8a2f22; --gold:#b08a3e; --green:#3a6b35;
+  --blue:#2f5d78; --shadow:0 10px 30px rgba(42,38,34,.12);
+  --serif:"Songti SC","STSong","SimSun","Noto Serif SC",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--serif);line-height:1.7;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(rgba(42,38,34,.035) 1px,transparent 1px);background-size:22px 22px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(246,241,227,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(42,38,34,.15)}
+.nav{max-width:1120px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:18px}
+.seal{width:44px;height:44px;background:var(--cinnabar);color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:24px;font-family:var(--serif);border-radius:6px;box-shadow:0 4px 12px rgba(166,58,42,.35);flex:none}
+.brand{font-size:20px;font-weight:700;letter-spacing:2px}
+.brand small{display:block;font-size:11px;color:var(--ink2);letter-spacing:1px;font-family:var(--sans);font-weight:400}
+.nav-links{margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.nav-links a{color:var(--ink2);text-decoration:none;font-size:14px;padding:6px 12px;border-radius:20px;font-family:var(--sans);transition:.25s}
+.nav-links a:hover{background:rgba(42,38,34,.08);color:var(--ink)}
+#langBtn{border:1.5px solid var(--cinnabar);color:var(--cinnabar);background:none;cursor:pointer;font-size:13px;
+  padding:5px 14px;border-radius:20px;font-family:var(--sans);font-weight:600;transition:.25s}
+#langBtn:hover{background:var(--cinnabar);color:#fff}
+/* hero */
+.hero{padding:70px 0 50px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-size:46px;line-height:1.25;letter-spacing:3px}
+.hero h1 em{font-style:normal;color:var(--cinnabar)}
+.hero .sub{margin:18px 0 26px;font-size:16px;color:var(--ink2);max-width:520px}
+.hero .sub b{color:var(--ink)}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{cursor:pointer;border:none;font-family:var(--sans);font-size:15px;font-weight:600;padding:13px 28px;border-radius:8px;transition:.25s;text-decoration:none;display:inline-block}
+.btn-primary{background:var(--cinnabar);color:#fff;box-shadow:0 6px 18px rgba(166,58,42,.35)}
+.btn-primary:hover{background:var(--cinnabar-d);transform:translateY(-2px)}
+.btn-ghost{background:none;border:1.5px solid rgba(42,38,34,.3);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink);background:rgba(42,38,34,.05)}
+.hero-stat{display:flex;gap:28px;margin-top:34px;font-family:var(--sans)}
+.hero-stat div b{display:block;font-size:22px;color:var(--cinnabar);font-family:var(--serif)}
+.hero-stat div span{font-size:12px;color:var(--ink2)}
+.hero-card{background:#fff;border:1px solid rgba(42,38,34,.12);border-radius:16px;box-shadow:var(--shadow);
+  padding:34px;text-align:center;position:relative}
+.hero-card::before{content:"印";position:absolute;top:14px;right:16px;color:rgba(166,58,42,.15);font-size:40px}
+#heroChar{font-size:150px;line-height:1;color:var(--ink);transition:opacity .4s;user-select:none}
+.hero-card .pi{font-size:20px;color:var(--cinnabar);letter-spacing:4px;margin-top:10px;font-family:var(--sans)}
+.hero-card .en{font-size:14px;color:var(--ink2);font-family:var(--sans)}
+.hero-card .hsk{display:inline-block;margin-top:12px;font-size:12px;font-family:var(--sans);color:var(--gold);
+  border:1px solid var(--gold);padding:2px 12px;border-radius:12px}
+/* section */
+section{padding:60px 0}
+.sec-head{text-align:center;margin-bottom:40px}
+.sec-head .kicker{font-family:var(--sans);font-size:12px;letter-spacing:4px;color:var(--cinnabar);text-transform:uppercase}
+.sec-head h2{font-size:30px;letter-spacing:3px;margin-top:8px}
+.sec-head p{color:var(--ink2);font-size:14px;margin-top:10px;font-family:var(--sans)}
+/* volume filter */
+.vols{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.volbtn{cursor:pointer;border:1.5px solid rgba(42,38,34,.25);background:#fff;color:var(--ink2);border-radius:22px;
+  padding:7px 18px;font-size:13.5px;font-family:var(--serif);letter-spacing:1px;transition:.25s}
+.volbtn:hover{border-color:var(--cinnabar);color:var(--cinnabar)}
+.volbtn.on{background:var(--cinnabar);border-color:var(--cinnabar);color:#fff;box-shadow:0 4px 12px rgba(166,58,42,.25)}
+.card .vol{position:absolute;top:8px;left:10px;font-size:10px;font-family:var(--sans);color:var(--gold);opacity:.85}
+/* char grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:14px}
+.card{background:#fff;border:1px solid rgba(42,38,34,.12);border-radius:12px;padding:20px 10px 14px;text-align:center;
+  cursor:pointer;transition:.25s;position:relative}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:rgba(166,58,42,.4)}
+.card .ch{font-size:40px;line-height:1.2}
+.card .py{font-size:13px;color:var(--cinnabar);font-family:var(--sans)}
+.card .tp{font-size:11px;color:var(--ink2);font-family:var(--sans);margin-top:4px}
+.card.active{border-color:var(--cinnabar);background:#fdf8f0;box-shadow:0 6px 16px rgba(166,58,42,.18)}
+.searchbar{display:flex;gap:10px;max-width:480px;margin:0 auto 20px}
+.searchbar input{flex:1;padding:13px 18px;border:1.5px solid rgba(42,38,34,.25);border-radius:10px;background:#fff;
+  font-size:16px;font-family:var(--serif);outline:none;transition:.25s}
+.searchbar input:focus{border-color:var(--cinnabar)}
+.searchbar button{padding:0 22px;background:var(--ink);color:#fff;border:none;border-radius:10px;cursor:pointer;font-size:15px;font-family:var(--serif);transition:.25s}
+.searchbar button:hover{background:var(--cinnabar)}
+.hint{text-align:center;font-size:13px;color:var(--ink2);font-family:var(--sans);margin-top:-6px;margin-bottom:24px}
+/* scrolls */
+.scrolls{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.scard{background:#fff;border:1px solid rgba(42,38,34,.12);border-radius:14px;overflow:hidden;transition:.25s}
+.scard:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.scard svg{display:block;width:100%;height:150px}
+.scard .sbody{padding:16px 18px 18px}
+.scard .svol{font-size:12px;letter-spacing:3px;color:var(--gold);font-family:var(--sans)}
+.scard h3{font-size:19px;margin:4px 0 8px;letter-spacing:2px}
+.scard p{font-size:13px;color:var(--ink2);font-family:var(--sans);line-height:1.65}
+.schips{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap}
+.schips span{font-size:15px;background:var(--paper2);border:1px solid rgba(42,38,34,.14);border-radius:6px;padding:2px 10px;cursor:pointer;transition:.2s}
+.schips span:hover{border-color:var(--cinnabar);color:var(--cinnabar);background:#fdf6ee}
+/* decode panel */
+.decode{background:#fff;border:1px solid rgba(42,38,34,.12);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.decode-top{display:grid;grid-template-columns:280px 1fr;border-bottom:1px solid rgba(42,38,34,.1)}
+.decode-left{padding:34px;border-right:1px solid rgba(42,38,34,.1);text-align:center;background:linear-gradient(160deg,#fbf7ec,#f3ead6)}
+#bigChar{font-size:130px;line-height:1.1;display:inline-block;position:relative}
+#bigChar::after{content:attr(data-stamp);position:absolute;bottom:-6px;right:-24px;font-size:15px;color:#fff;background:var(--cinnabar);
+  padding:3px 8px;border-radius:4px;writing-mode:vertical-rl;font-family:var(--serif);letter-spacing:2px;box-shadow:0 3px 8px rgba(166,58,42,.3)}
+.decode-left .py{font-size:22px;color:var(--cinnabar);font-family:var(--sans);margin-top:16px}
+.decode-left .mean{font-size:14px;color:var(--ink2);font-family:var(--sans);margin-top:6px}
+.decode-left .spk{margin-top:14px;font-size:13px;font-family:var(--sans);color:var(--ink2);background:none;border:1px solid rgba(42,38,34,.25);
+  border-radius:20px;padding:6px 16px;cursor:pointer;transition:.25s}
+.decode-left .spk:hover{border-color:var(--cinnabar);color:var(--cinnabar)}
+.decode-right{padding:26px 30px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid rgba(42,38,34,.12);flex-wrap:wrap}
+.tab{padding:10px 20px;cursor:pointer;font-size:15px;color:var(--ink2);border-bottom:2.5px solid transparent;transition:.25s;font-family:var(--serif)}
+.tab:hover{color:var(--ink)}
+.tab.on{color:var(--cinnabar);border-bottom-color:var(--cinnabar);font-weight:700}
+.tab-body{padding-top:22px;min-height:230px}
+/* evolution */
+.evo-line{display:flex;gap:12px;overflow-x:auto;padding:8px 2px 16px}
+.evo{min-width:168px;flex:none;background:var(--paper2);border:1px solid rgba(42,38,34,.14);border-radius:10px;padding:16px;text-align:center}
+.evo .stage{font-size:13px;color:var(--gold);font-weight:700;letter-spacing:2px}
+.evo .glyph{height:84px;display:flex;align-items:center;justify-content:center;margin:10px 0}
+.evo .glyph svg{width:64px;height:64px}
+.evo .glyph img{width:64px;height:64px;object-fit:contain;border-radius:6px;background:#fff;border:1px solid rgba(42,38,34,.1)}
+.evo .glyph .zi{font-size:54px}
+.evo .dsc{font-size:12.5px;color:var(--ink2);line-height:1.55;font-family:var(--sans);text-align:left}
+.evo.cur{border-color:var(--cinnabar);background:#fdf6ee}
+/* components */
+.comp-eq{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:10px 0 22px}
+.comp{background:var(--paper2);border:2px solid;border-radius:12px;padding:12px 18px;text-align:center;min-width:110px;
+  animation:pop .5s backwards}
+.comp .cz{font-size:42px;line-height:1.2}
+.comp .cd{font-size:11.5px;font-family:var(--sans);color:var(--ink2);margin-top:4px}
+.op{font-size:30px;color:var(--ink2)}
+.eq-res{border-color:var(--cinnabar);background:#fdf3ec;position:relative}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.story{font-size:15.5px;line-height:2;color:var(--ink);max-width:820px}
+.story .hl{color:var(--cinnabar);font-weight:700}
+.idiom{margin-top:16px;font-size:14px;color:var(--ink2);font-family:var(--sans);background:var(--paper2);
+  border-left:3px solid var(--gold);padding:10px 16px;border-radius:0 8px 8px 0}
+/* bilingual */
+.biling{max-width:820px}
+.biling .row{display:flex;gap:14px;margin-bottom:16px;align-items:flex-start}
+.biling .tag{flex:none;font-size:12px;font-family:var(--sans);color:#fff;background:var(--blue);border-radius:6px;padding:3px 10px;margin-top:5px}
+.biling .row.zh .tag{background:var(--cinnabar)}
+.biling .txt{font-size:16px}
+.biling .txt .hsklvl{display:inline-block;font-size:11px;font-family:var(--sans);color:var(--gold);border:1px solid var(--gold);padding:1px 8px;border-radius:10px;margin-left:8px;vertical-align:2px}
+/* lab */
+.lab{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.lab-card{background:#fff;border:1px solid rgba(42,38,34,.12);border-radius:14px;padding:26px;box-shadow:0 4px 14px rgba(42,38,34,.06)}
+.lab-card h3{font-size:19px;letter-spacing:1px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lab-card h3 .dot{width:9px;height:9px;border-radius:50%;background:var(--cinnabar);flex:none}
+.lab-card>p{font-size:13px;color:var(--ink2);font-family:var(--sans);margin:8px 0 16px}
+.lab-card .badge{font-size:11px;font-family:var(--sans);color:var(--gold);border:1px dashed var(--gold);border-radius:12px;padding:2px 10px;margin-left:auto}
+.up{border:2px dashed rgba(42,38,34,.25);border-radius:12px;padding:26px;text-align:center;cursor:pointer;transition:.25s;font-family:var(--sans);color:var(--ink2);font-size:14px;display:block}
+.up:hover{border-color:var(--cinnabar);color:var(--cinnabar);background:#fdf6ee}
+.up .plus{font-size:30px;display:block;margin-bottom:6px;color:var(--cinnabar)}
+#ocrRes{margin-top:16px;display:none}
+#ocrRes .found{display:flex;align-items:center;gap:18px;background:var(--paper2);border-radius:12px;padding:16px 20px}
+#ocrRes .fc{font-size:60px}
+#ocrRes .go{margin-left:auto;background:var(--cinnabar);color:#fff;border:none;border-radius:8px;padding:9px 18px;cursor:pointer;font-size:14px;font-family:var(--sans)}
+.chat{border:1px solid rgba(42,38,34,.14);border-radius:12px;height:250px;overflow-y:auto;padding:14px;background:var(--paper);display:flex;flex-direction:column;gap:10px}
+.msg{max-width:86%;padding:9px 14px;border-radius:12px;font-size:14px;font-family:var(--sans);line-height:1.6}
+.msg.bot{background:#fff;border:1px solid rgba(42,38,34,.1);align-self:flex-start}
+.msg.me{background:var(--cinnabar);color:#fff;align-self:flex-end}
+.chat-in{display:flex;gap:8px;margin-top:10px}
+.chat-in input{flex:1;padding:10px 14px;border:1px solid rgba(42,38,34,.25);border-radius:8px;font-size:14px;font-family:var(--sans);outline:none}
+.chat-in input:focus{border-color:var(--cinnabar)}
+.chat-in button{background:var(--ink);color:#fff;border:none;border-radius:8px;padding:0 18px;cursor:pointer;font-size:14px}
+.cre-grid{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
+.cre{width:96px;height:96px;background:#fff;border:1px solid rgba(42,38,34,.15);border-radius:10px;display:flex;
+  align-items:center;justify-content:center;font-size:44px;color:var(--cinnabar);cursor:pointer;transition:.25s;font-family:var(--serif)}
+.cre:hover{transform:rotate(-4deg) scale(1.06);box-shadow:var(--shadow)}
+/* voices */
+.voices{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.vcard{background:#fff;border:1px solid rgba(42,38,34,.12);border-radius:14px;padding:26px 22px;position:relative;transition:.25s}
+.vcard:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.vcard .vchar{position:absolute;top:14px;right:18px;font-size:44px;color:rgba(166,58,42,.16);line-height:1}
+.vname{font-size:12px;font-family:var(--sans);color:var(--gold);letter-spacing:1px;margin-bottom:10px}
+.vq{font-size:15px;line-height:1.9}
+.vqen{font-size:12.5px;font-family:var(--sans);color:var(--ink2);margin-top:10px;line-height:1.6}
+/* quiz */
+.quiz-box{max-width:760px;margin:0 auto;background:#fff;border:1px solid rgba(42,38,34,.12);border-radius:16px;box-shadow:var(--shadow);padding:32px}
+.q-prog{font-size:13px;color:var(--ink2);font-family:var(--sans);margin-bottom:14px;display:flex;justify-content:space-between}
+.q-ask{font-size:19px;line-height:1.7;margin-bottom:20px}
+.q-opt{display:block;width:100%;text-align:left;background:var(--paper2);border:1.5px solid rgba(42,38,34,.14);border-radius:10px;
+  padding:13px 18px;margin-bottom:10px;cursor:pointer;font-size:15px;font-family:var(--serif);transition:.2s}
+.q-opt:hover{border-color:var(--cinnabar)}
+.q-opt.right{background:#e8f2e4;border-color:var(--green);color:var(--green)}
+.q-opt.wrong{background:#f8e8e4;border-color:var(--cinnabar);color:var(--cinnabar)}
+.q-meta{font-size:13px;color:var(--ink2);font-family:var(--sans);margin-top:10px;min-height:20px}
+.q-next{margin-top:14px;background:var(--cinnabar);color:#fff;border:none;border-radius:8px;padding:11px 26px;cursor:pointer;font-size:15px;font-family:var(--serif);display:none}
+.q-done{text-align:center;padding:20px}
+.q-done .score{font-size:52px;color:var(--cinnabar)}
+/* about */
+.about{background:var(--ink);color:#e9e2d0;padding:56px 0}
+.about .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px}
+.about h3{font-size:24px;letter-spacing:2px;color:#f6f1e3;margin-bottom:16px}
+.about p{font-size:14px;color:rgba(233,226,208,.75);font-family:var(--sans);margin-bottom:12px;line-height:1.8}
+.about .col b{color:#f6f1e3}
+.tech{background:rgba(246,241,227,.06);border:1px solid rgba(246,241,227,.15);border-radius:12px;padding:22px}
+.tech h4{font-size:15px;color:var(--gold);margin-bottom:12px;letter-spacing:1px}
+.tech li{font-size:13px;font-family:var(--sans);color:rgba(233,226,208,.8);margin-bottom:8px;list-style:none;padding-left:18px;position:relative}
+.tech li::before{content:"◆";position:absolute;left:0;color:var(--cinnabar);font-size:9px}
+footer{padding:26px 0;text-align:center;font-size:12px;color:var(--ink2);font-family:var(--sans);border-top:1px solid rgba(42,38,34,.1)}
+@media(max-width:880px){
+  .hero-grid{grid-template-columns:1fr}.hero h1{font-size:34px}
+  .decode-top{grid-template-columns:1fr}.decode-left{border-right:none;border-bottom:1px solid rgba(42,38,34,.1)}
+  #heroChar{font-size:110px}#bigChar{font-size:100px}
+  .about .wrap{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="seal">字</div>
+    <div class="brand"><span data-i18n="brand">字里乾坤</span><small data-i18n="brandSub">AI 汉字文化解码智能体 · ZiLi QianKun</small></div>
+    <nav class="nav-links">
+      <a href="#zi" data-i18n="nav1">字盘</a>
+      <a href="#lab" data-i18n="nav2">AI 实验室</a>
+      <a href="#voices" data-i18n="nav5">国际生说字</a>
+      <a href="#scrolleds" data-i18n="nav6">四卷长卷</a>
+      <a href="#quiz" data-i18n="nav3">研学测验</a>
+      <a href="#about" data-i18n="nav4">关于作品</a>
+      <button id="langBtn" onclick="toggleLang()">EN</button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1 data-i18n="heroTitle">一个汉字，<em>一部文明史</em>。</h1>
+      <p class="sub" data-i18n="heroSub">从甲骨文的图画，到今天笔尖的字——每个汉字都封存着三千年的智慧密码。<b>字里乾坤</b>带你拆字观形、溯源故事、双语研学，让世界透过汉字读懂中国。</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#zi" data-i18n="cta1">开始解码</a>
+        <a class="btn btn-ghost" href="#lab" data-i18n="cta2">进入 AI 实验室</a>
+      </div>
+      <div class="hero-stat">
+        <div><b>30</b><span data-i18n="st1">精选汉字全解</span></div>
+        <div><b>4</b><span data-i18n="st4">文化分卷体系</span></div>
+        <div><b>2</b><span data-i18n="st3">语种对照研学</span></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div id="heroChar">家</div>
+      <div class="pi" id="heroPy">jiā · home</div>
+      <div class="hsk">HSK 1</div>
+      <p class="hint" style="margin-top:14px" data-i18n="heroHint">每 2 秒轮换 · 点击字盘任选汉字</p>
+    </div>
+  </div>
+</section>
+
+<section id="zi">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker" data-i18n="k1">CHARACTER BOARD</div>
+      <h2 data-i18n="t1">字盘 · 选一字，解千年</h2>
+      <p data-i18n="d1">点击汉字卡片，或输入框中直接输入内置汉字，进入解码台</p>
+    </div>
+    <div class="searchbar">
+      <input id="q" maxlength="1" placeholder="输入一个汉字…" data-i18n-ph="qph">
+      <button onclick="searchChar()" data-i18n="qbtn">解码</button>
+    </div>
+    <div class="vols" id="volBtns">
+      <button class="volbtn on" data-vol="all" onclick="setVol(this)">全部 · 30字</button>
+      <button class="volbtn" data-vol="nature" onclick="setVol(this)">自然卷</button>
+      <button class="volbtn" data-vol="artifact" onclick="setVol(this)">器物卷</button>
+      <button class="volbtn" data-vol="ethics" onclick="setVol(this)">伦理卷</button>
+      <button class="volbtn" data-vol="spread" onclick="setVol(this)">传播卷</button>
+    </div>
+    <div class="grid" id="charGrid"></div>
+
+    <div class="decode" id="decode" style="margin-top:40px;display:none">
+      <div class="decode-top">
+        <div class="decode-left">
+          <div id="bigChar" data-stamp="解">日</div>
+          <div class="py" id="dPy"></div>
+          <div class="mean" id="dMean"></div>
+          <button class="spk" onclick="speak()" data-i18n="speak">🔊 朗读此字</button>
+        </div>
+        <div class="decode-right">
+          <div class="tabs">
+            <div class="tab on" data-tab="evo" data-i18n="tab1">字形演变</div>
+            <div class="tab" data-tab="comp" data-i18n="tab2">造字解码</div>
+            <div class="tab" data-tab="story" data-i18n="tab3">文化故事</div>
+            <div class="tab" data-tab="bi" data-i18n="tab4">双语研学</div>
+          </div>
+          <div class="tab-body" id="tabBody"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="lab" style="background:var(--paper2)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker" data-i18n="k2">AI LAB</div>
+      <h2 data-i18n="t2">AI 实验室 · 智能体演示</h2>
+      <p data-i18n="d2">演示原型内置数据驱动 · 正式版将接入千问大模型实现全字库实时生成</p>
+    </div>
+    <div class="lab">
+      <div class="lab-card">
+        <h3><span class="dot"></span><span data-i18n="lab1">拍照识字</span><span class="badge">Vision · 演示</span></h3>
+        <p data-i18n="lab1d">上传一张含汉字的照片（如街拍招牌、书法作品），智能体识别后自动进入解码流程。</p>
+        <label class="up" id="upLabel">
+          <span class="plus">＋</span>
+          <span data-i18n="up">点击选择图片，模拟视觉识别</span>
+          <input type="file" accept="image/*" hidden onchange="ocrDemo(this)">
+        </label>
+        <div id="ocrRes">
+          <div class="found">
+            <div class="fc" id="ocrChar">明</div>
+            <div style="font-size:13px;font-family:var(--sans);color:var(--ink2)">
+              <div data-i18n="ocr1">识别完成 · 置信度 96.4%</div>
+              <div id="ocrPy" style="color:var(--cinnabar)"></div>
+            </div>
+            <button class="go" onclick="jumpFromOcr()" data-i18n="ocr2">解码此字</button>
+          </div>
+        </div>
+      </div>
+      <div class="lab-card">
+        <h3><span class="dot"></span><span data-i18n="lab2">汉字学问答</span><span class="badge">Agent · 演示</span></h3>
+        <p data-i18n="lab2d">向研学智能体提问，例如「桥为什么是木字旁」「家的甲骨文是什么」。基于内置知识库应答。</p>
+        <div class="chat" id="chat">
+          <div class="msg bot" data-i18n="bot1">你好！我是汉字研学智能体，问问我吧：试试「休是什么造字法」或「讲讲桥的故事」</div>
+        </div>
+        <div class="chat-in">
+          <input id="chatQ" placeholder="输入问题…" onkeydown="if(event.key==='Enter')ask()">
+          <button onclick="ask()" data-i18n="send">提问</button>
+        </div>
+      </div>
+      <div class="lab-card">
+        <h3><span class="dot"></span><span data-i18n="lab3">文创灵感</span><span class="badge">AIGC · 演示</span></h3>
+        <p data-i18n="lab3d">选择一个字，生成印章、纹样等文创设计意象（正式版接入千问图像生成）。</p>
+        <div style="margin-bottom:12px">
+          <select id="creSel" style="padding:8px 12px;border:1px solid rgba(42,38,34,.25);border-radius:8px;font-size:14px;font-family:var(--sans);outline:none"></select>
+          <button class="btn btn-primary" style="padding:9px 20px;font-size:14px" onclick="genCre()" data-i18n="gen">生成</button>
+        </div>
+        <div class="cre-grid" id="creGrid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="voices" style="background:var(--paper2)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">GLOBAL VOICES</div>
+      <h2 data-i18n="v1">国际生说字 · 我们在字里相遇</h2>
+      <p data-i18n="v2">团队中的来华留学生，讲述他们与汉字的第一次相遇（正式版将配实地采访视频）</p>
+    </div>
+    <div class="voices">
+      <div class="vcard">
+        <div class="vchar">家</div>
+        <div class="vname">NGUYEN Thi Le · 越南</div>
+        <div class="vq">「屋顶下有一头猪就是『家』。我的母语里也有汉源词——那一刻，汉字突然离我这么近。」</div>
+        <div class="vqen">“A pig under a roof means home. My language also borrows from Chinese — suddenly the characters felt so close to me.”</div>
+      </div>
+      <div class="vcard">
+        <div class="vchar">桥</div>
+        <div class="vname">NIYONKURU Samuel · 卢旺达</div>
+        <div class="vq">「『桥』字里有木头，也有高耸的意思。桥是过河的路，也是人与人之间的路。」</div>
+        <div class="vqen">“There is wood and height inside 桥. A bridge crosses a river — and also crosses between people.”</div>
+      </div>
+      <div class="vcard">
+        <div class="vchar">友</div>
+        <div class="vname">WONG Chai Tai · 泰国</div>
+        <div class="vq">「两只手握在一起就是朋友。我第一次写这个字的时候，想起在中国认识的第一个朋友。」</div>
+        <div class="vqen">“Two hands joined together make a friend. The first time I wrote it, I thought of my first friend in China.”</div>
+      </div>
+      <div class="vcard">
+        <div class="vchar">茶</div>
+        <div class="vname">VALENCIA · 印度尼西亚</div>
+        <div class="vq">「草、人、木——人在草木之间。我的国家也有茶，喝的时候感觉两个家挨得很近。」</div>
+        <div class="vqen">“Grass, person, tree — a human between plants. My country has tea too; drinking it, my two homes feel close.”</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="scrolleds">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker" data-i18n="k4">FOUR SCROLLS</div>
+      <h2 data-i18n="t4">四卷长卷 · 字中有画</h2>
+      <p data-i18n="d4">三十个字摊开是四卷画轴：自然、器物、伦理、传播。点击画轴里的字，直接进入解码台</p>
+    </div>
+    <div class="scrolls">
+      <div class="scard">
+        <svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="320" height="150" fill="#f3ead6"/>
+          <circle cx="264" cy="36" r="19" fill="#b08a3e" opacity=".88"/>
+          <path d="M34 42 q10 -12 22 0 q11 -11 22 1" stroke="#5a5248" fill="none" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M88 58 q9 -10 19 0" stroke="#5a5248" fill="none" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M0 116 L52 60 L94 110 L142 48 L198 116 Z" fill="#3a6b35" opacity=".26"/>
+          <path d="M150 120 L212 62 L272 120 Z" fill="#2f5d78" opacity=".30"/>
+          <path d="M196 24 q5 11 -4 17 q11 -2 15 -13" stroke="#3a6b35" fill="none" stroke-width="3" stroke-linecap="round"/>
+          <path d="M0 134 q40 -11 80 0 t80 0 t80 0 t80 0" stroke="#2f5d78" fill="none" stroke-width="3" opacity=".5"/>
+          <circle cx="66" cy="96" r="3.5" fill="#2a2622" opacity=".5"/>
+          <path d="M60 96 q6 -14 12 0" stroke="#3a6b35" stroke-width="2.5" fill="none"/>
+        </svg>
+        <div class="sbody">
+          <div class="svol" data-i18n="sc1v">自然卷 · 天地有大美</div>
+          <h3 data-i18n="sc1h">抬头看见的世界</h3>
+          <p data-i18n="sc1p">日月山水、云鸟木火——三千年前先民抬头所见，全画进了字里。这些象形字是汉字最古老的根。</p>
+          <div class="schips">
+            <span onclick="selC('日')">日</span><span onclick="selC('月')">月</span><span onclick="selC('山')">山</span><span onclick="selC('水')">水</span><span onclick="selC('云')">云</span><span onclick="selC('鸟')">鸟</span><span onclick="selC('木')">木</span><span onclick="selC('火')">火</span>
+          </div>
+        </div>
+      </div>
+      <div class="scard">
+        <svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="320" height="150" fill="#f3ead6"/>
+          <path d="M24 106 Q92 40 160 106" stroke="#a63a2a" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M24 106 L160 106" stroke="#2a2622" stroke-width="3"/>
+          <path d="M44 96 L44 84 M64 88 L64 74 M84 84 L84 70 M104 86 L104 72 M124 92 L124 78 M144 100 L144 88" stroke="#a63a2a" stroke-width="2" opacity=".8"/>
+          <path d="M56 96 Q92 62 128 96" stroke="#8a2f22" stroke-width="2.5" fill="none"/>
+          <path d="M0 126 q40 -9 80 0 t80 0 t80 0 t80 0" stroke="#2f5d78" fill="none" stroke-width="3" opacity=".45"/>
+          <circle cx="240" cy="102" r="24" fill="none" stroke="#2a2622" stroke-width="3.5"/>
+          <circle cx="240" cy="102" r="6" fill="#b08a3e"/>
+          <path d="M240 78 L240 126 M216 102 L264 102 M223 85 L257 119 M257 85 L223 119" stroke="#2a2622" stroke-width="2"/>
+          <path d="M196 34 q16 12 16 26 a8 8 0 0 0 12 6 q-2 10 -14 10 a20 20 0 0 1 -14 -42" fill="#b08a3e" opacity=".85"/>
+          <path d="M288 40 q4 8 -2 14 M298 36 q5 10 -2 18" stroke="#5a5248" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M282 96 h34 l-5 22 h-24 z" fill="#2f5d78" opacity=".7"/>
+        </svg>
+        <div class="sbody">
+          <div class="svol" data-i18n="sc2v">器物卷 · 器以载道</div>
+          <h3 data-i18n="sc2h">耕织营建的双手</h3>
+          <p data-i18n="sc2p">虹桥、大车、茶碗、丝缕——农耕与工坊里的中国发明，被一笔一笔铸进了字形。</p>
+          <div class="schips">
+            <span onclick="selC('桥')">桥</span><span onclick="selC('车')">车</span><span onclick="selC('舟')">舟</span><span onclick="selC('田')">田</span><span onclick="selC('丝')">丝</span><span onclick="selC('纸')">纸</span><span onclick="selC('茶')">茶</span><span onclick="selC('门')">门</span>
+          </div>
+        </div>
+      </div>
+      <div class="scard">
+        <svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="320" height="150" fill="#f3ead6"/>
+          <circle cx="270" cy="34" r="14" fill="#2f5d78" opacity=".75"/>
+          <path d="M42 70 L160 22 L278 70 Z" fill="#8a2f22" opacity=".85"/>
+          <path d="M34 70 L160 26 L286 70" stroke="#2a2622" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M160 26 L160 14" stroke="#2a2622" stroke-width="3" stroke-linecap="round"/>
+          <rect x="72" y="70" width="176" height="52" fill="#fffdf6" stroke="#5a5248" stroke-width="2.5"/>
+          <rect x="100" y="82" width="30" height="28" fill="#b08a3e" opacity=".85"/>
+          <path d="M115 82 L115 110 M100 96 L130 96" stroke="#f6f1e3" stroke-width="2.5"/>
+          <rect x="200" y="80" width="26" height="42" fill="#2a2622" opacity=".75"/>
+          <circle cx="219" cy="101" r="2.5" fill="#f6f1e3"/>
+          <path d="M0 136 h320" stroke="#5a5248" stroke-width="2.5"/>
+          <path d="M52 90 q-8 10 0 20 M52 90 q8 10 0 20" stroke="#3a6b35" stroke-width="2.5" fill="none" opacity=".6"/>
+          <circle cx="160" cy="94" r="10" fill="none" stroke="#a63a2a" stroke-width="2.5" opacity=".8"/>
+          <path d="M160 104 L160 116" stroke="#a63a2a" stroke-width="2.5" opacity=".8"/>
+        </svg>
+        <div class="sbody">
+          <div class="svol" data-i18n="sc3v">伦理卷 · 一字一做人</div>
+          <h3 data-i18n="sc3h">屋檐下的伦理世界</h3>
+          <p data-i18n="sc3p">家与安、信与仁、礼与友——中国人把「如何做人」直接写进了字形，道德就是构造本身。</p>
+          <div class="schips">
+            <span onclick="selC('家')">家</span><span onclick="selC('安')">安</span><span onclick="selC('和')">和</span><span onclick="selC('仁')">仁</span><span onclick="selC('信')">信</span><span onclick="selC('友')">友</span><span onclick="selC('礼')">礼</span><span onclick="selC('好')">好</span><span onclick="selC('休')">休</span><span onclick="selC('明')">明</span>
+          </div>
+        </div>
+      </div>
+      <div class="scard">
+        <svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="320" height="150" fill="#f3ead6"/>
+          <circle cx="52" cy="36" r="13" fill="#b08a3e" opacity=".8"/>
+          <path d="M22 108 L112 108 L96 128 L40 128 Z" fill="#2a2622" opacity=".8"/>
+          <path d="M67 108 L67 52" stroke="#5a5248" stroke-width="3"/>
+          <path d="M67 52 L106 92 L67 92 Z" fill="#a63a2a" opacity=".75"/>
+          <path d="M0 136 q30 -8 60 0 t60 0 t60 0 t60 0 t60 0" stroke="#2f5d78" fill="none" stroke-width="3" opacity=".5"/>
+          <path d="M140 30 q14 6 12 20 q-10 6 -18 -2 q10 -2 6 -18" stroke="#2a2622" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M152 46 q12 4 10 16 q-8 4 -14 -2" stroke="#2a2622" stroke-width="2" fill="none" opacity=".7"/>
+          <rect x="208" y="52" width="64" height="46" rx="4" fill="#fffdf6" stroke="#5a5248" stroke-width="2.5"/>
+          <path d="M218 64 h44 M218 74 h44 M218 84 h30" stroke="#5a5248" stroke-width="2" opacity=".6"/>
+          <path d="M240 52 L240 98" stroke="#a63a2a" stroke-width="2" opacity=".7"/>
+          <path d="M286 116 q10 -16 24 -14 q-4 12 -18 16 z" fill="#3a6b35" opacity=".55"/>
+          <path d="M262 122 h44" stroke="#b08a3e" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 7"/>
+        </svg>
+        <div class="sbody">
+          <div class="svol" data-i18n="sc4v">传播卷 · 字行万里</div>
+          <h3 data-i18n="sc4h">从甲骨到世界的航路</h3>
+          <p data-i18n="sc4p">龙、诗、书——汉字沿丝绸之路远行，tea、察的读音至今活在百种语言里，此刻正随你继续上路。</p>
+          <div class="schips">
+            <span onclick="selC('龙')">龙</span><span onclick="selC('诗')">诗</span><span onclick="selC('书')">书</span><span onclick="selC('丝')">丝</span><span onclick="selC('茶')">茶</span><span onclick="selC('桥')">桥</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="hint" style="margin-top:18px" data-i18n="scnote">＊四卷场景插图为作者手绘 SVG 矢量绘制（AI 辅助构图）· 正式版将依主题逐卷校订</p>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker" data-i18n="k3">QUIZ</div>
+      <h2 data-i18n="t3">研学测验 · 字里闯关</h2>
+      <p data-i18n="d3">答对 8 题以上，获得「字里乾坤 · 小小汉字学家」称号</p>
+    </div>
+    <div class="quiz-box" id="quizBox"></div>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="wrap">
+    <div>
+      <h3 data-i18n="ab1">关于《字里乾坤》</h3>
+      <p data-i18n="ab1d1">作品以汉字为中华文化的「基因片段」，用 AI 智能体将「识字」升级为「读文明」：字形演变可视化、造字法结构化解码、双语文化叙事、HSK 分级研学，让中国学生与国际学生在同一个字里相遇。</p>
+      <p data-i18n="ab1d2">设计理念源自「字里行间见乾坤」——一撇一捺皆有故事，一字一词皆可传播。适用于国际中文教育课堂、博物馆研学、中外文化交流活动三类场景。</p>
+      <p data-i18n="ab1d3">团队：中外学生联合创作（来华留学生 × 中国学生跨学科组队），呼应「美美与共、天下大同」的跨文化共创理念。</p>
+    </div>
+    <div class="tech">
+      <h4 data-i18n="ab2">技术路径（千问生态）</h4>
+      <ul>
+        <li data-i18n="tech1">多模态识别：拍照 → 汉字检测与识别 → 解码流程</li>
+        <li data-i18n="tech2">大模型智能体：字源知识问答 + 多语种讲解生成</li>
+        <li data-i18n="tech3">图像生成：字形演变插图、印章文创纹样</li>
+        <li data-i18n="tech4">交互页面：字盘 / 解码台 / AI 实验室 / 研学测验</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>字里乾坤 ZiLi QianKun · AI 汉字文化解码与中外传播智能体（原型 v3 · 含 AI 生成字形插图）</footer>
+
+<script>
+/* ============ 数据层 ============ */
+var SVG = {
+"日":'<svg viewBox="0 0 64 64" fill="none" stroke="#2a2622" stroke-width="4" stroke-linecap="round"><rect x="10" y="10" width="44" height="44" rx="8" transform="rotate(8 32 32)"/><circle cx="32" cy="32" r="3" fill="#a63a2a" stroke="none"/></svg>',
+"月":'<svg viewBox="0 0 64 64" fill="none" stroke="#2a2622" stroke-width="4" stroke-linecap="round"><path d="M42 8 C22 14 18 34 30 48 C40 58 52 56 56 50 C36 52 22 38 26 22 C28 15 34 10 42 8 Z" transform="rotate(14 32 32)"/></svg>',
+"山":'<svg viewBox="0 0 64 64" fill="none" stroke="#2a2622" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 52 L22 18 L34 42 L44 30 L58 52 Z" fill="none"/><path d="M8 52 H58"/></svg>',
+"水":'<svg viewBox="0 0 64 64" fill="none" stroke="#2a2622" stroke-width="4" stroke-linecap="round"><path d="M32 6 C24 16 40 24 32 34 C24 44 40 52 32 60" /><path d="M12 20 C8 26 12 32 8 38" stroke-width="3.5"/><path d="M52 20 C56 26 52 32 56 38" stroke-width="3.5"/></svg>',
+"木":'<svg viewBox="0 0 64 64" fill="none" stroke="#2a2622" stroke-width="4" stroke-linecap="round"><path d="M32 8 V56"/><path d="M32 26 L14 12"/><path d="M32 26 L50 12"/><path d="M32 42 L18 52"/><path d="M32 42 L46 52"/></svg>',
+"人":'<svg viewBox="0 0 64 64" fill="none" stroke="#2a2622" stroke-width="4" stroke-linecap="round"><path d="M34 10 C28 16 28 24 32 30 L24 34 C18 40 16 50 18 58"/><path d="M34 30 L44 38 C50 42 52 46 54 56"/></svg>',
+"火":'<svg viewBox="0 0 64 64" fill="none" stroke="#2a2622" stroke-width="4" stroke-linecap="round"><path d="M32 6 C26 18 14 24 16 38 C18 50 26 58 32 58 C38 58 46 50 48 38 C50 26 38 18 32 6 Z"/><path d="M32 30 C29 36 27 40 29 46" stroke="#a63a2a" stroke-width="3"/></svg>',
+"門":'<svg viewBox="0 0 64 64" fill="none" stroke="#2a2622" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 56 V22 C14 14 22 10 30 10 V56"/><path d="M50 56 V22 C50 14 42 10 34 10 V56"/><path d="M30 30 H34"/><path d="M30 44 H34"/></svg>'
+};
+
+var IMG = {
+"家":"assets/jgw_jia.png","休":"assets/jgw_xiu.png","桥":"assets/jgw_qiao.png","明":"assets/jgw_ming.png",
+"信":"assets/jgw_xin.png","好":"assets/jgw_hao.png","龙":"assets/jgw_long.png","茶":"assets/jgw_cha.png",
+"友":"assets/jgw_you.png","和":"assets/jgw_he.png"
+};
+
+var D = [
+{c:"日",py:"rì",en:"sun; day",hsk:1,type:"象形",typeEn:"Pictograph",
+ evo:[{s:"甲骨文",svg:"日",d:"圆轮之中加一点，正是先民眼中的太阳"},{s:"金文",d:"点渐变为一横，形体更规整"},{s:"小篆",d:"线条匀圆，太阳轮廓定型"},{s:"隶书",d:"圆转变方折，日字框架形成"},{s:"楷书",big:1,d:"横平竖直，沿用至今"}],
+ comp:[{c:"口",d:"外廓 · 太阳的轮廓",col:"#2f5d78"},{c:"一",d:"中点 · 太阳的光核",col:"#a63a2a"}],
+ story:"先民抬头看见的那轮金乌，被他们画成一个圆、中间一点。这是最古老的「取象于物」。从「日出而作」的农耕节律，到后羿射日的神话，再到「一日不见如隔三秋」的思念，「日」既是天文，也是中国人时间观念的起点。",
+ storyEn:"The sun the ancients saw became a circle with a dot in the middle — nature painted straight into writing. From farming rhythms to the myth of Houyi shooting the suns, 日 marks the beginning of Chinese time.",
+ ex:"太阳从东方升起。",exEn:"The sun rises in the east.",
+ q:{a:"甲骨文的「日」中间有一点，它表示什么？",o:["太阳的光芒或实体核心","夜晚的星星","地平线","月亮的倒影"],r:0,exp:"一点在圆中，象形太阳本体，是「取象于物」的典范。"}},
+{c:"月",py:"yuè",en:"moon; month",hsk:1,type:"象形",typeEn:"Pictograph",
+ evo:[{s:"甲骨文",svg:"月",d:"一弯残月之形，缺口朝内"},{s:"金文",d:"轮廓添出月中阴影"},{s:"小篆",d:"弯月线条拉长定形"},{s:"隶书",d:"弯月之形渐失，笔画化"},{s:"楷书",big:1,d:"今日之月，仅存两横之遗意"}],
+ comp:[{c:"冂",d:"外廓 · 弯月的轮廓",col:"#2f5d78"},{c:"二",d:"内部 · 月中阴影",col:"#a63a2a"}],
+ story:"月亮在中国文化里从来不只是一颗卫星。「床前明月光，疑是地上霜」是乡愁，「月有阴晴圆缺」是哲思，中秋的圆月则是团圆。因为月亮缺而复圆，它成了中国人心中「圆满」与「相思」的意象总和。",
+ storyEn:"The moon in Chinese culture is far more than a satellite: a homesick poem, a philosophy of waxing and waning, and the reunion of Mid-Autumn Festival. 月 carries longing and completeness at once.",
+ ex:"中秋的月亮又大又圆。",exEn:"The Mid-Autumn moon is big and round.",
+ q:{a:"中国人看见圆月，最自然联想到什么？",o:["团圆","离别考试","寒冷的冬天","日出"],r:0,exp:"月圆人团圆——中秋圆月承载「团圆」的文化编码。"}},
+{c:"山",py:"shān",en:"mountain",hsk:1,type:"象形",typeEn:"Pictograph",
+ evo:[{s:"甲骨文",svg:"山",d:"三峰并立，如远望群山剪影"},{s:"金文",d:"三峰填实，粗壮厚重"},{s:"小篆",d:"三峰演为三竖"},{s:"隶书",d:"竖笔折叠为「凵」框"},{s:"楷书",big:1,d:"中竖挺立，两山相叠"}],
+ comp:[{c:"丨",d:"中峰 · 主山之脊",col:"#3a6b35"},{c:"凵",d:"山体 · 连绵基座",col:"#2f5d78"}],
+ story:"三峰并立的「山」字，是汉字里最直观的风景。五岳从此有了名字，「愚公移山」有了信念，「会当凌绝顶」有了豪情。山在中国人心中既是自然的巍峨，也是人格的标高。",
+ storyEn:"Three peaks standing together — one of the most intuitive pictures in Chinese writing. From the Five Sacred Mountains to the fable of the Foolish Old Man moving mountains, 山 is both scenery and character.",
+ ex:"我们爬了一上午的山。",exEn:"We climbed the mountain all morning.",
+ q:{a:"「愚公移山」的故事表达了中国人的什么精神？",o:["坚持不懈、人定胜天","畏惧自然","投机取巧","及时行乐"],r:0,exp:"世代挖山不止，是中国寓言中「恒心」的原型叙事。"}},
+{c:"水",py:"shuǐ",en:"water; river",hsk:1,type:"象形",typeEn:"Pictograph",
+ evo:[{s:"甲骨文",svg:"水",d:"中为主流，旁为水花四溅"},{s:"金文",d:"水流线条更加柔曲"},{s:"小篆",d:"两侧点画规整对称"},{s:"隶书",d:"竖为干流，横为波纹"},{s:"楷书",big:1,d:"竖钩居中，两翼四点"}],
+ comp:[{c:"亅",d:"中竖 · 主干水流",col:"#2f5d78"},{c:"氵",d:"侧笔 · 飞溅水花",col:"#3a6b35"}],
+ story:"「上善若水」——老子说最高的善像水一样，滋养万物而不争。大禹治水三过家门而不入，都江堰分水润泽天府两千年。柔能克刚、利万物而不争，「水」是中华文化里最深刻的一堂哲学课。",
+ storyEn:"“The highest good is like water” — Laozi. Yu the Great tamed floods; Dujiangyan irrigates Sichuan for two thousand years. 水 teaches the philosophy of softness that outlasts hardness.",
+ ex:"我喜欢喝热水。",exEn:"I like drinking hot water.",
+ q:{a:"「上善若水」出自哪部经典？",o:["《道德经》","《论语》","《西游记》","《天工开物》"],r:0,exp:"老子《道德经》八章：上善若水，水善利万物而不争。"}},
+{c:"木",py:"mù",en:"tree; wood",hsk:2,type:"象形",typeEn:"Pictograph",
+ evo:[{s:"甲骨文",svg:"木",d:"上枝下根，中为主干"},{s:"金文",d:"枝根肥厚，形体端庄"},{s:"小篆",d:"上曲枝、下曲根定型"},{s:"隶书",d:"枝根拉直成横撇捺"},{s:"楷书",big:1,d:"横竖撇捺，一树入字"}],
+ comp:[{c:"一",d:"上横 · 树冠枝桠",col:"#3a6b35"},{c:"丨",d:"中竖 · 树之主干",col:"#2a2622"},{c:"丿㇏",d:"下撇捺 · 深扎之根",col:"#b08a3e"}],
+ story:"甲骨文的「木」上画枝、下画根——一棵完整的树。「十年树木，百年树人」把种树与育人并论；木还组成了「桥」「梁」「村」等一整个生活的世界。从一棵树的图画出发，中国人长出了一片森林的文明。",
+ storyEn:"In oracle bone script, 木 draws branches above and roots below — a complete tree. “Ten years to grow a tree, a hundred years to cultivate a person”: wood grew into bridges, villages and a whole civilization.",
+ ex:"院子里种了一棵木瓜树。",exEn:"A papaya tree grows in the courtyard.",
+ q:{a:"「十年树木，百年树人」强调什么？",o:["育人是长期工程","种树需要一百年","木头比人重要","不必着急学习"],r:0,exp:"以树喻人：人才培养如同种树，贵在长期深耕。"}},
+{c:"人",py:"rén",en:"person; human",hsk:1,type:"象形",typeEn:"Pictograph",
+ evo:[{s:"甲骨文",svg:"人",d:"侧立之人，垂臂躬身"},{s:"金文",d:"轮廓丰满，腰身舒展"},{s:"小篆",d:"线条圆润，臂背分明"},{s:"隶书",d:"一撇一捺，垂臂化为笔画"},{s:"楷书",big:1,d:"撇捺互撑，顶天立地"}],
+ comp:[{c:"丿",d:"撇 · 侧立的身躯",col:"#a63a2a"},{c:"乀",d:"捺 · 垂下的手臂",col:"#2f5d78"}],
+ story:"甲骨文的「人」是一个侧身垂手而立的形象——谦恭有礼。一撇一捺互相支撑才能立住，于是有了「人」字的民间解读：人与人要彼此扶持。「仁者爱人」，两个「人」字在一起就是「仁」。",
+ storyEn:"The oracle-bone 人 is a standing figure, bowing slightly with arms down — courtesy built into the glyph. Two 人 standing together make 仁 (benevolence): to be human is to love.",
+ ex:"教室里有很多人。",exEn:"There are many people in the classroom.",
+ q:{a:"「仁」字由什么构成？",o:["两个「人」","三个「火」","一个「口」","「日」和「月」"],r:0,exp:"仁＝亻＋二，二人相偶、将心比心，儒家仁爱思想的字形基础。"}},
+{c:"火",py:"huǒ",en:"fire",hsk:2,type:"象形",typeEn:"Pictograph",
+ evo:[{s:"甲骨文",svg:"火",d:"火苗之形，两旁点缀火星"},{s:"金文",d:"主焰高耸，星点饱满"},{s:"小篆",d:"焰形线条对称化"},{s:"隶书",d:"焰形拉直为人字底"},{s:"楷书",big:1,d:"两点一撇一捺，烈焰成字"}],
+ comp:[{c:"人",d:"中焰 · 火的主苗",col:"#a63a2a"},{c:"丶丶",d:"两点 · 四溅的火星",col:"#b08a3e"}],
+ story:"燧人氏钻木取火，是中华文明的第一缕光。火带来熟食、光明与温暖，也带来「薪火相传」的文明隐喻。红红火火的年节、灶王爷的传说，「火」至今仍在中国的日子里燃烧。",
+ storyEn:"Suiren's drilling wood for fire was civilization's first light. Fire gave warmth, cooked food and the metaphor of 薪火相传 — passing the flame of learning from one generation to the next.",
+ ex:"小心，锅里的水开了，别被火烫到。",exEn:"Careful, the pot is boiling — don't get burned by the fire.",
+ q:{a:"「薪火相传」比喻什么？",o:["智慧与文明代代传承","柴火很多","火焰熄灭","冬天取暖"],r:0,exp:"柴烧尽，火种仍传——知识与精神的接续传承。"}},
+{c:"桥",py:"qiáo",en:"bridge",hsk:3,type:"形声",typeEn:"Phono-semantic",
+ evo:[{s:"本字",d:"「橋」从木、乔声——形声造字的代表"},{s:"古义",d:"木旁点明材料：上古之桥以木为之"},{s:"演进",d:"石拱代木：赵州桥一千四百年不倒"},{s:"意象",d:"「乔」表高耸：跨水凌空之姿"},{s:"楷书",big:1,d:"简体「桥」，木乔相合"}],
+ comp:[{c:"木",d:"形旁 · 建桥的材料",col:"#3a6b35"},{c:"乔",d:"声旁 · 高耸之意兼表音",col:"#a63a2a"}],
+ story:"「桥」从木、乔声：木头搭出的高耸跨水之路。一千四百年前的赵州桥是世界现存最古老的敞肩石拱桥；北宋《清明上河图》里的虹桥不用一根钉子，全靠木梁编织相扣。「桥」在中国文化里更是沟通的象征——语言是桥，翻译是桥，桥见天下大同。",
+ storyEn:"桥 = wood + tall: a lofty path across water. Zhaozhou Bridge has stood 1,400 years; the Rainbow Bridge in “Along the River During Qingming” interlocks logs without a single nail. In Chinese, every act of connection is a bridge.",
+ ex:"这座桥有三百年历史。",exEn:"This bridge is three hundred years old.",
+ q:{a:"《清明上河图》中著名的木拱桥叫什么？",o:["虹桥","卢沟桥","赵州桥","断桥"],r:0,exp:"编木为虹——北宋虹桥的编木拱技艺是古桥智慧的巅峰。"}},
+{c:"家",py:"jiā",en:"home; family",hsk:1,type:"会意",typeEn:"Associative",
+ evo:[{s:"甲骨文",d:"宀下有豕：屋顶之下一头猪"},{s:"金文",d:"豕形肥硕，安居之象"},{s:"小篆",d:"宀豕定型，笔画匀称"},{s:"隶书",d:"豕尾拉直，宝盖覆下"},{s:"楷书",big:1,d:"宝盖头下一「豕」，沿用至今"}],
+ comp:[{c:"宀",d:"宝盖 · 房屋的屋顶",col:"#2f5d78"},{c:"豕",d:"豕 · 驯养的猪",col:"#b08a3e"}],
+ story:"为什么屋顶下有一头猪就是「家」？因为定居驯养、家有存粮，正是先民从流浪走向安居的标志。从此「家」又长出「家国」的千年之辨：家国同构、保家卫国。「家和万事兴」，一个字里住着整个中国人的伦理世界。",
+ storyEn:"A roof plus a pig = home: settled life with livestock and grain. From this glyph grew the Chinese idea that family and state form one structure, and that harmony at home brings prosperity to all under heaven.",
+ ex:"我想回家了。",exEn:"I want to go home.",
+ q:{a:"「家」字的宝盖头（宀）表示什么？",o:["房屋的屋顶","天空","一座山","一本书"],r:0,exp:"宀即屋顶之形，屋顶＋豕（猪）＝安居的家。"}},
+{c:"休",py:"xiū",en:"to rest",hsk:2,type:"会意",typeEn:"Associative",
+ evo:[{s:"甲骨文",d:"人倚于木旁：劳作树下小憩"},{s:"金文",d:"人形清晰，木形舒展"},{s:"小篆",d:"人木相依，结构定型"},{s:"隶书",d:"亻旁笔画化，木旁横竖化"},{s:"楷书",big:1,d:"亻＋木，一个人靠着一棵树"}],
+ comp:[{c:"亻",d:"人 · 劳作的路人",col:"#a63a2a"},{c:"木",d:"木 · 荫凉的大树",col:"#3a6b35"}],
+ story:"一个人走累了，靠在树荫下——这就是「休」。会意字最迷人的地方：把一个生活场景定格成字。今天我们说「休息」「休假」，那棵三千年前供人乘凉的树，还在字里站着。",
+ storyEn:"A person walking far leans against a shady tree — that moment, frozen, is 休 (rest). The most poetic of compound glyphs: a three-thousand-year-old tree still standing inside the character.",
+ ex:"学习累了就休息一会儿。",exEn:"Take a rest when you're tired from studying.",
+ q:{a:"「休」的造字场景是什么？",o:["人倚树歇息","人在河边","两人抬木头","太阳落山"],r:0,exp:"亻＋木＝休，人倚树下而息，会意造字经典。"}},
+{c:"明",py:"míng",en:"bright; tomorrow",hsk:3,type:"会意",typeEn:"Associative",
+ evo:[{s:"甲骨文",d:"有作日月并列，有作月照窗牖（囧）"},{s:"金文",d:"日月同辉之形渐定"},{s:"小篆",d:"左日右月，结构成型"},{s:"隶书",d:"日月笔画平直化"},{s:"楷书",big:1,d:"日＋月，光明磊落"}],
+ comp:[{c:"日",d:"日 · 白昼之光",col:"#b08a3e"},{c:"月",d:"月 · 夜晚之光",col:"#2f5d78"}],
+ story:"太阳与月亮——白天最亮与夜里最亮的天体放在一起，就是「明」。会意造字最浪漫的一笔。由此有了「明月照我还」的乡愁、「明镜高悬」的公正、「光明磊落」的人格。",
+ storyEn:"The sun and the moon — the two brightest things in heaven — put together make 明 (bright). From it came a whole vocabulary of clarity, justice and honesty in Chinese.",
+ ex:"明天我们去博物馆。",exEn:"We will go to the museum tomorrow.",
+ q:{a:"「明」由哪两个部件会意而成？",o:["日＋月","日＋火","月＋星","门＋日"],r:0,exp:"日为昼光、月为夜光，日月同辉即为「明」。"}},
+{c:"信",py:"xìn",en:"trust; letter",hsk:3,type:"会意",typeEn:"Associative",
+ evo:[{s:"金文",d:"人旁有言：人言为信"},{s:"小篆",d:"左人右言，结构定型"},{s:"隶书",d:"言旁笔画化，口上加点画"},{s:"楷书",big:1,d:"亻＋言，一个字一份契约"}],
+ comp:[{c:"亻",d:"人 · 站立的承诺者",col:"#a63a2a"},{c:"言",d:"言 · 说出的言语",col:"#2f5d78"}],
+ story:"一个人站在自己说的话旁边——这就是「信」。人言为信，是中国商业文明与交友伦理的基石：一诺千金、言而有信。「信」还指书信：见字如面，纸上的字也带着人的温度。",
+ storyEn:"A person standing beside his own words — that is 信 (trust). “A promise is worth a thousand gold coins”: the foundation of Chinese commerce, friendship and correspondence.",
+ ex:"我们要做诚实守信的人。",exEn:"We should be honest and trustworthy.",
+ q:{a:"「人言为信」说明了什么造字逻辑？",o:["人的言语要算数，是为「信」","人说话不重要","文字很难懂","信是一种动物"],r:0,exp:"会意造字：人＋言＝信，人格担保言语，道德直接写进字形。"}},
+{c:"好",py:"hǎo",en:"good",hsk:1,type:"会意",typeEn:"Associative",
+ evo:[{s:"甲骨文",d:"女旁有子：母子相依"},{s:"金文",d:"女跪抱子之形生动"},{s:"小篆",d:"女子并列定型"},{s:"隶书",d:"女旁笔画平直"},{s:"楷书",big:1,d:"女＋子，一个「好」字"}],
+ comp:[{c:"女",d:"女 · 母亲",col:"#a63a2a"},{c:"子",d:"子 · 孩子",col:"#b08a3e"}],
+ story:"母亲抱着孩子，就是「好」。最朴素的会意，也是最动人的一瞬。孩子的降生是「好事」，「好」由此有了美好、喜爱、和睦的引申义。一个字，定格了中国人最初对幸福的定义。",
+ storyEn:"A mother holding her child is 好 (good) — the simplest and warmest associative character. The first Chinese definition of happiness, frozen in two glyphs.",
+ ex:"今天的天气很好。",exEn:"The weather is nice today.",
+ q:{a:"「好」最初描绘的画面是？",o:["母亲怀抱孩子","两个人握手","种田丰收","太阳升起"],r:0,exp:"女＋子：母子相依为「好」，幸福最初的样子。"}},
+{c:"门",py:"mén",en:"door; gate",hsk:2,type:"象形",typeEn:"Pictograph",
+ evo:[{s:"甲骨文",svg:"門",d:"两扇门板之形，繁体「門」完整保留"},{s:"金文",d:"门板添钉，结构清晰"},{s:"小篆",d:"对称双扉规整化"},{s:"隶书",d:"门框笔画化"},{s:"楷书",big:1,d:"简体「门」，一扇大门"}],
+ comp:[{c:"丨",d:"左竖 · 左门轴",col:"#2f5d78"},{c:"丶",d:"点 · 门上之钉",col:"#b08a3e"},{c:"乛",d:"横折 · 门楣与右扉",col:"#a63a2a"}],
+ story:"甲骨文的「门」是两扇木板对开的样子，今天你走进任何一座中式院落，还能看见它。「门」承载了无数礼俗：贴门神、迎门送客、开门见山。「门当户对」里藏着古建筑的等级密码。",
+ storyEn:"The oracle-bone 門 is two door panels — you can still walk through it in any Chinese courtyard. Door gods, thresholds and the idiom “open the door, see the mountain” all live in this glyph.",
+ ex:"请随手关门。",exEn:"Please close the door behind you.",
+ q:{a:"「开门见山」形容说话怎样？",o:["直截了当","绕圈子","声音很大","爬山辛苦"],r:0,exp:"一开门就见山——比喻说话直接了当、不绕弯子。"}},
+{c:"安",py:"ān",en:"peace; safe",hsk:1,type:"会意",typeEn:"Associative",
+ evo:[{s:"甲骨文",d:"宀下有女：女子安坐屋内"},{s:"金文",d:"女形跪坐，安居之态"},{s:"小篆",d:"宀女定型，端庄匀称"},{s:"隶书",d:"宝盖宽覆，女旁笔画化"},{s:"楷书",big:1,d:"安字如画：屋檐下安坐的身影"}],
+ comp:[{c:"宀",d:"宝盖 · 房屋",col:"#2f5d78"},{c:"女",d:"女 · 安坐之人",col:"#a63a2a"}],
+ story:"屋顶之下，一个人安坐其中，这就是「安」。先民最大的心愿，不过是风雨不动、岁月静好。由此生出「安居乐业」「安身立命」，再到「国泰民安」——小到一间屋、大到一个国，中国人的安全感都写在这一个字里。",
+ storyEn:"A person sitting peacefully under a roof — that is 安 (safe). From a humble wish for shelter grew 安居乐业 (live and work in peace) and 国泰民安 (the country prospers, the people rest): safety for a home, and for a nation.",
+ ex:"一路平安。",exEn:"Have a safe trip.",
+ q:{a:"「安」由哪两个部件构成？",o:["宀（屋顶）＋女（安坐之人）","宀＋心","山＋女","日＋女"],r:0,exp:"屋下有人，安然自处——会意出「平安」之义。"}},
+{c:"和",py:"hé",en:"harmony; and",hsk:3,type:"会意",typeEn:"Associative",
+ evo:[{s:"甲骨文",d:"龠（乐器）旁有禾：乐声应和"},{s:"金文",d:"禾旁渐显，谷物入声"},{s:"小篆",d:"左禾右口，结构定型"},{s:"隶书",d:"禾旁与口笔画平直化"},{s:"楷书",big:1,d:"禾＋口，五谷入口谓之「和」"}],
+ comp:[{c:"禾",d:"禾 · 成熟的谷物",col:"#3a6b35"},{c:"口",d:"口 · 人的进食与发声",col:"#a63a2a"}],
+ story:"一种解释说：禾苗入口，人人有饭吃就是「和」；另一种说：以禾为声、乐声相谐。两条路殊途同归——吃饱、和谐。「君子和而不同」是两千年前就有的包容智慧，「家和万事兴」「以和为贵」至今仍是中国人处理一切关系的底层逻辑。",
+ storyEn:"Grain entering mouths, or music sounding together — both readings meet at harmony. “The gentleman harmonizes without conforming” is a 2,000-year-old principle of diversity in unity that still governs Chinese relationships today.",
+ ex:"我们和平相处。",exEn:"We get along in peace.",
+ q:{a:"「君子和而不同」出自哪部经典？",o:["《论语》","《庄子》","《史记》","《红楼梦》"],r:0,exp:"孔子答子路问君子，见《论语·子路》——和谐而不盲从。"}},
+{c:"仁",py:"rén",en:"benevolence",hsk:4,type:"会意",typeEn:"Associative",
+ evo:[{s:"金文",d:"人旁有二：人偶相亲"},{s:"小篆",d:"左人右二，结构定型"},{s:"隶书",d:"亻旁笔画化，两横平直"},{s:"楷书",big:1,d:"亻＋二，将心比心"}],
+ comp:[{c:"亻",d:"人 · 立着的我",col:"#a63a2a"},{c:"二",d:"二 · 对面的他人",col:"#2f5d78"}],
+ story:"「仁」是一撇一捺的「人」旁边站着另一个人：想到自己时也想到别人，这就是儒家最核心的一个字。孔子说「仁者爱人」，孟子说「恻隐之心，仁之端也」。它翻译成英文只有 benevolence 一个词，翻译成生活却是整个中华伦理的起点。",
+ storyEn:"仁: a person standing beside another — think of others as you think of yourself. Confucius's one-word ethics: “The benevolent love others.” It translates as one English word, but into a whole civilization's moral starting point.",
+ ex:"医生有一颗仁心。",exEn:"The doctor has a benevolent heart.",
+ q:{a:"「仁者爱人」是谁说的？",o:["孔子","李白","墨子","屈原"],r:0,exp:"《论语》：「樊迟问仁。子曰：爱人。」儒家思想的核心。"}},
+{c:"龙",py:"lóng",en:"dragon",hsk:3,type:"象形",typeEn:"Pictograph",
+ evo:[{s:"甲骨文",d:"巨口长身，头顶有冠"},{s:"金文",d:"身躯蜿蜒，鳞爪渐具"},{s:"小篆",d:"马首蛇身，线条定型"},{s:"繁体",d:"「龍」保留头冠与鳞身之形"},{s:"楷书",big:1,d:"简体「龙」，三笔化龙"}],
+ comp:[{c:"尤",d:"尤 · 蜿蜒的主体",col:"#a63a2a"},{c:"丿",d:"撇 · 龙首之冠",col:"#b08a3e"}],
+ story:"西方的 dragon 喷火为祸，中国的「龙」行云布雨、泽被苍生——同一个形象，两种文明。中国人称自己是「龙的传人」，皇帝的袍子绣龙，端午的龙舟竞渡，正月舞龙祈福。「龙」是唯一从甲骨文游到今天的神兽。",
+ storyEn:"The Western dragon burns; the Chinese 龙 brings rain and blessing — one image, two civilizations. “Descendants of the dragon”: the only mythical beast that has swum from oracle bones to today.",
+ ex:"端午节有赛龙舟的习俗。",exEn:"Dragon-boat racing is a Dragon Boat Festival custom.",
+ q:{a:"中国的「龙」主要象征什么？",o:["行云布雨、力量与吉祥","邪恶与灾祸","战争与死亡","寒冷的冬天"],r:0,exp:"龙司水泽被苍生——与西方恶龙形象恰成对照。"}},
+{c:"茶",py:"chá",en:"tea",hsk:2,type:"会意",typeEn:"Associative",
+ evo:[{s:"本字",d:"本作「荼」，苦菜之意"},{s:"减笔",d:"减去一横而为「茶」，专指茶饮"},{s:"结构",d:"艹（草）＋人＋木：人在草木间"},{s:"定型",d:"字形随茶事流行而定"},{s:"楷书",big:1,d:"一横之减，一字之生"}],
+ comp:[{c:"艹",d:"草字头 · 茶树的嫩叶",col:"#3a6b35"},{c:"人",d:"人 · 采茶的人",col:"#a63a2a"},{c:"木",d:"木 · 茶树",col:"#b08a3e"}],
+ story:"拆开「茶」：草、人、木——人在草木之间。这是汉字里最富诗意的一个拆字。从陆羽《茶经》到茶马古道，从「以茶会友」到今天遍布街角的茶饮，「茶」还是汉语借给全世界的词：英语 tea、俄语 чай 都源于中国茶的方言读音。",
+ storyEn:"Break apart 茶: grass, person, tree — a human standing between plants. From Lu Yu's Classic of Tea to the Tea Horse Road, it is also China's greatest linguistic export: “tea” in English and чай in Russian all trace to Chinese dialects.",
+ ex:"请喝茶。",exEn:"Please have some tea.",
+ q:{a:"「茶」字可以拆成哪三个部分？",o:["草＋人＋木","水＋人＋口","山＋木＋口","草＋田＋木"],r:0,exp:"人在草木之间——汉字里最诗意的会意之一。"}},
+{c:"友",py:"yǒu",en:"friend",hsk:1,type:"会意",typeEn:"Associative",
+ evo:[{s:"甲骨文",d:"两只右手相并：握手为友"},{s:"金文",d:"两手相依之形清晰"},{s:"小篆",d:"上部一横，下部「又」手"},{s:"隶书",d:"笔画平直化"},{s:"楷书",big:1,d:"一横一撇一捺：仍是相握之手"}],
+ comp:[{c:"一",d:"上横 · 相并的指节",col:"#2f5d78"},{c:"又",d:"又 · 相握的右手",col:"#a63a2a"}],
+ story:"甲骨文的「友」是两只并在一起的右手——最早的握手。三千年前中国人就把友谊画成了动作。「有朋自远方来，不亦乐乎」，伯牙子期「高山流水觅知音」，友谊在中国文化里从来是高级的事：不问贫富，只问知心。",
+ storyEn:"The oracle-bone 友 is two right hands joined — the earliest handshake, drawn 3,000 years ago. “Is it not a joy to have friends come from afar?” Friendship in China was never small talk; it is 高山流水, the meeting of true hearts.",
+ ex:"我们是好朋友。",exEn:"We are good friends.",
+ q:{a:"「高山流水」的典故讲的是什么故事？",o:["伯牙与钟子期的知音之交","两位将军结拜","兄弟争家产","老师与学生下棋"],r:0,exp:"伯牙鼓琴，子期知音——「知音」一词的出处，友谊的最高意象。"}},
+{c:"云",py:"yún",en:"cloud",hsk:2,type:"象形",typeEn:"Pictograph",
+ evo:[{s:"甲骨文",d:"卷云回旋之形，两朵勾连"},{s:"金文",d:"云形加曲，添雨意"},{s:"小篆",d:"加「雨」头成「雲」"},{s:"隶书",d:"雨头之下云纹笔画化"},{s:"楷书",big:1,d:"简体「云」，古字复活"}],
+ comp:[{c:"二",d:"回纹 · 卷云之躯",col:"#2f5d78"},{c:"厶",d:"云脚 · 翻卷之势",col:"#b08a3e"}],
+ story:"「云」本来是两朵卷云的图画，后来借去说了「说话」（人云亦云），古人只好给它加个雨字头。汉字简化又请回了最早的云。中国人的云从来不只是气象——「行到水穷处，坐看云起时」是超然，「云想衣裳花想容」是美，「不坠青云之志」是抱负。",
+ storyEn:"云 began as a drawing of curling clouds, then was borrowed to mean “say”; so rain was added on top. Simplification brought the original back. In Chinese poetry clouds are never weather only — they are freedom, beauty and ambition.",
+ ex:"天上的云像棉花糖。",exEn:"The clouds in the sky look like cotton candy.",
+ q:{a:"「坐看云起时」出自哪位诗人？",o:["王维","杜甫","白居易","李贺"],r:0,exp:"王维《终南别业》：行到水穷处，坐看云起时。"}},
+{c:"鸟",py:"niǎo",en:"bird",hsk:1,type:"象形",typeEn:"Pictograph",
+ evo:[{s:"甲骨文",d:"侧立之鸟：喙冠翅足俱全"},{s:"金文",d:"羽毛丰泽，形似凤雏"},{s:"小篆",d:"鸟形线条化，尾羽上加画"},{s:"隶书",d:"鸟形笔画化，四点为羽"},{s:"楷书",big:1,d:"鸟字仍见喙与羽"}],
+ comp:[{c:"丿",d:"首撇 · 鸟之冠喙",col:"#a63a2a"},{c:"丶",d:"点 · 鸟之眼睛",col:"#2f5d78"},{c:"鸟身",d:"横折钩 · 躯羽之形",col:"#3a6b35"}],
+ story:"甲骨文的「鸟」有喙、有冠、有翅、有爪，是一只完整的侧影。鸟在中国文化里身份极高：凤凰是百鸟之王的祥瑞，「精卫填海」是不屈，「鸿鹄之志」是远图，「两个黄鹂鸣翠柳」是春光。观鸟即是观天地之心。",
+ storyEn:"The oracle-bone 鸟 has beak, crest, wing and claw — a complete bird in profile. Birds rank high in Chinese culture: the phoenix, the tiding-bird Jingwei, the swan's ambition, and orioles singing in willows.",
+ ex:"树上有一只小鸟。",exEn:"There is a little bird in the tree.",
+ q:{a:"「精卫填海」的精卫原本是什么？",o:["炎帝之女所化的鸟","一条鱼","一只老虎","一阵风"],r:0,exp:"炎帝少女溺于东海，化为精卫鸟，衔木石以填海——不屈精神的化身。"}},
+{c:"车",py:"chē",en:"vehicle",hsk:1,type:"象形",typeEn:"Pictograph",
+ evo:[{s:"甲骨文",d:"俯视之车：轮轴车厢俱全"},{s:"金文",d:"车形渐简，轮居其中"},{s:"小篆",d:"只留一舆一轮"},{s:"隶书",d:"车形笔画化"},{s:"楷书",big:1,d:"简体「车」，一轴一轮"}],
+ comp:[{c:"一",d:"上横 · 车厢之舆",col:"#2f5d78"},{c:"丨",d:"中竖 · 车轴",col:"#2a2622"},{c:"车底",d:"撇折 · 轮之半形",col:"#b08a3e"}],
+ story:"甲骨文的「车」是一辆车的俯视图：车厢、车轴、两个轮子都画了出来——古人造字竟像工程师画图纸。从战车千乘的「万乘之国」，到「学富五车」，再到今天的高铁名片，「车」一路载着中国的速度。",
+ storyEn:"The oracle-bone 车 is a chariot seen from above — cabin, axle, twin wheels, like an engineer's drawing. From ten-thousand-chariot states to “learning worth five carts of books” to today's high-speed rail, 车 carries China's speed.",
+ ex:"我坐车去学校。",exEn:"I go to school by car.",
+ q:{a:"「学富五车」形容什么？",o:["学问渊博（古书需车载）","会开五种车","家里有五辆车","旅行很远"],r:0,exp:"古时书为竹简，五车竹简极言藏书之富、学问之深。"}},
+{c:"舟",py:"zhōu",en:"boat",hsk:3,type:"象形",typeEn:"Pictograph",
+ evo:[{s:"甲骨文",d:"侧视之船：船身加舱板"},{s:"金文",d:"船形简练，横板可见"},{s:"小篆",d:"舟形曲线定型"},{s:"隶书",d:"笔画化为一舟"}],
+ comp:[{c:"丿",d:"首撇 · 船头翘起",col:"#2f5d78"},{c:"一",d:"横 · 舱中隔板",col:"#b08a3e"},{c:"舟身",d:"横折 · 船身",col:"#2a2622"}],
+ story:"「舟」是一叶小船的侧影，船舱的横板都画了出来。「同舟共济」出自《孙子》——风雨同船的人自然要互助；李白「两岸猿声啼不住，轻舟已过万重山」把小船写成了最快的自由。今天「神舟」飞天，古字上了星空。",
+ storyEn:"舟 is a small boat in profile with its cross planks drawn in. “Cross the river in the same boat” became the Chinese byword for solidarity; Li Bai's light boat flew past ten thousand mountains. Today 神舟 (Sacred Boat) is China's spacecraft.",
+ ex:"我们在湖上划小舟。",exEn:"We row a small boat on the lake.",
+ q:{a:"中国载人飞船的名字是？",o:["神舟","天问","嫦娥","北斗"],r:0,exp:"神舟——把千年前的「舟」字，划到了星空之上。"}},
+{c:"田",py:"tián",en:"field",hsk:1,type:"象形",typeEn:"Pictograph",
+ evo:[{s:"甲骨文",d:"方框纵横：阡陌划出的田块"},{s:"金文",d:"田字方正，四块分明"},{s:"小篆",d:"结构定型"},{s:"隶书",d:"横平竖直"},{s:"楷书",big:1,d:"一个方框一个十字"}],
+ comp:[{c:"口",d:"外框 · 田的边界",col:"#3a6b35"},{c:"十",d:"内十 · 阡陌纵横",col:"#b08a3e"}],
+ story:"「田」是画得最工整的象形字：一块方形土地被阡陌分成四块。它是农耕文明的坐标系——「沧海桑田」是时间，「田园将芜胡不归」是乡愁，「耕读传家」是中国人最理想的活法。一个田字，半部中国史。",
+ storyEn:"田 is the neatest pictograph: a square of land divided by paths into four plots. It is the coordinate system of agrarian China — “seas become mulberry fields” means time itself; 耕读传家 (farming and reading) is the Chinese ideal of living.",
+ ex:"农民在田里干活。",exEn:"Farmers work in the fields.",
+ q:{a:"「沧海桑田」比喻什么？",o:["世事变迁巨大","农业丰收","海边很美","种树很难"],r:0,exp:"大海变桑田——以地质之变喻世事无常、变迁之大。"}},
+{c:"丝",py:"sī",en:"silk; thread",hsk:3,type:"象形",typeEn:"Pictograph",
+ evo:[{s:"甲骨文",d:"两束丝缕绞合之形"},{s:"金文",d:"丝缕卷曲末端分明"},{s:"小篆",d:"繁体「絲」定型"},{s:"简体",d:"简化为「丝」"},{s:"楷书",big:1,d:"一绞蚕丝，纤纤如缕"}],
+ comp:[{c:"纟",d:"绞丝 · 缫出的蚕丝",col:"#a63a2a"},{c:"一",d:"横 · 缕丝之束",col:"#2f5d78"}],
+ story:"「丝」画的是两束绞合的蚕丝。就是这缕纤细之物，纺出了丝绸、织出了汉字里的「绝」「继」「经」「纬」，也拉出了一条横贯欧亚的丝绸之路。一缕丝的强度曾撑起一个文明的贸易。今天的「一带一路」，仍是这缕丝的延长。",
+ storyEn:"丝 pictures two bundles of twisted silk thread. This fragile strand wove 绝, 继, 经, 纬 into Chinese writing, and pulled the Silk Road across Eurasia. Today's Belt and Road is still that thread, extended.",
+ ex:"这条丝巾是丝绸做的。",exEn:"This scarf is made of silk.",
+ q:{a:"「丝绸之路」因什么而得名？",o:["丝绸贸易","棉花出口","瓷器海运","茶叶北运"],r:0,exp:"德国地理学家李希霍芬以丝绸命名这条古道——一缕丝连接东西方。"}},
+{c:"纸",py:"zhǐ",en:"paper",hsk:2,type:"形声",typeEn:"Phono-semantic",
+ evo:[{s:"本字",d:"「紙」从糸、氏声"},{s:"古字",d:"初作「帋」：从巾"},{s:"演变",d:"蔡伦改进造纸术（公元105年）"},{s:"定型",d:"糸旁表材质，氏声定读音"},{s:"楷书",big:1,d:"简体「纸」，丝旁仍在"}],
+ comp:[{c:"纟",d:"形旁 · 缫丝的材质",col:"#a63a2a"},{c:"氏",d:"声旁 · 表音兼氏族制纸之说",col:"#2f5d78"}],
+ story:"「纸」从糸——因为最早的纸上真有丝的成分：漂絮的副产品。东汉蔡伦用树皮、麻头、破布造出廉价好用的纸，知识从此插上翅膀。四大发明里，「纸」是最温柔的一个：它让思想可以轻于鸿毛，又重于泰山。",
+ storyEn:"纸 carries the silk radical — early paper really contained silk fibers from waste. Cai Lun's cheap plant-fiber paper in 105 CE gave knowledge its wings. Of the Four Great Inventions, paper is the gentlest: thought now travels light.",
+ ex:"请把答案写在纸上。",exEn:"Please write your answer on paper.",
+ q:{a:"改进造纸术的东汉人物是？",o:["蔡伦","毕昇","张衡","华佗"],r:0,exp:"蔡伦以树皮麻头敝布造纸，天下称「蔡侯纸」。"}},
+{c:"礼",py:"lǐ",en:"ritual; courtesy",hsk:3,type:"会意",typeEn:"Associative",
+ evo:[{s:"甲骨文",d:"双玉置于器上：以玉事神"},{s:"金文",d:"加「示」旁：祭台之形"},{s:"小篆",d:"繁体「禮」结构定型"},{s:"隶书",d:"曲旁与豆旁笔画化"},{s:"楷书",big:1,d:"简体「礼」，示旁坚守"}],
+ comp:[{c:"礻",d:"示旁 · 祭台与神事",col:"#a63a2a"},{c:"乚",d:"竖弯 · 行礼之躬",col:"#2f5d78"}],
+ story:"「礼」最早的写法，是两串玉放在祭器上——用最美的东西敬奉天地。后来孔子把「礼」从祭祀拉进人间：「不学礼，无以立」。它不是繁文缛节，而是让陌生人在路上相遇时，彼此舒服的体贴。中国被称为「礼仪之邦」，名字就刻在这个字里。",
+ storyEn:"礼 was first written as two strings of jade on an altar — offering the most beautiful thing to heaven. Confucius then brought 礼 from ritual into daily life: “Without courtesy, one cannot stand.” China's name as “land of ritual and courtesy” is carved in this glyph.",
+ ex:"中国是礼仪之邦。",exEn:"China is a land of courtesy.",
+ q:{a:"「不学礼，无以立」出自谁？",o:["孔子","老子","韩非子","墨子"],r:0,exp:"《论语·季氏》记孔子庭训伯鱼——礼是立身之本。"}},
+{c:"诗",py:"shī",en:"poem; poetry",hsk:4,type:"形声",typeEn:"Phono-semantic",
+ evo:[{s:"本字",d:"「詩」从言、寺声"},{s:"古义",d:"寺通「志」：诗言志"},{s:"定型",d:"言旁表意，寺旁表音"},{s:"隶书",d:"言旁笔画化"},{s:"楷书",big:1,d:"简体「诗」，言旁为魂"}],
+ comp:[{c:"讠",d:"言旁 · 语言的艺术",col:"#a63a2a"},{c:"寺",d:"寺旁 · 表音（古通志）",col:"#2f5d78"}],
+ story:"「诗」字左边是「言」——诗首先是说话，但把话说到了极处。中国人的一切抒情几乎都有诗在先：「关关雎鸠」是初恋，「大江东去」是豪迈，「人生代代无穷已」是宇宙。唐诗三百首，是一个民族随身携带的家谱。",
+ storyEn:"诗 = speech + temple (originally “aspiration”): speech taken to its utmost. Nearly every Chinese feeling was first said in verse — first love, heroism, the cosmos. The 300 Tang Poems are a nation's portable family album.",
+ ex:"我会背很多唐诗。",exEn:"I can recite many Tang poems.",
+ q:{a:"「诗言志」最早表达了中国古人对诗的理解，「诗」的偏旁是什么？",o:["言（说话）","心","山","水"],r:0,exp:"诗从言——诗首先是语言，被推到极致的语言。"}},
+{c:"书",py:"shū",en:"book; to write",hsk:1,type:"象形",typeEn:"Pictograph",
+ evo:[{s:"甲骨文",d:"手执毛笔（聿）之形"},{s:"金文",d:"笔上加「口」，载言于册"},{s:"小篆",d:"繁体「書」从聿者声"},{s:"隶书",d:"日横与曰合体笔画化"},{s:"楷书",big:1,d:"简体「书」，一册在手"}],
+ comp:[{c:"乛",d:"横折 · 执笔之手",col:"#a63a2a"},{c:"丨",d:"竖 · 笔杆之遗",col:"#2f5d78"},{c:"丶",d:"点 · 笔端之墨",col:"#2a2622"}],
+ story:"「书」最早画的是一只握着毛笔的手。中国人对它敬若神明：「万般皆下品，惟有读书高」是信念，「书山有路勤为径」是方法，「为中华之崛起而读书」是少年志气。今天我们说「读书人」，说的仍是一种温润的身份。",
+ storyEn:"书 first pictured a hand holding a writing brush. Chinese reverence for it is proverbial: “Of all pursuits, reading stands highest”; “study is a mountain, diligence the path”; “study for the rise of China.” To be a 读书人 is still an identity, gentle and proud.",
+ ex:"我喜欢读这本书。",exEn:"I like reading this book.",
+ q:{a:"「书」字最初画的是什么？",o:["一只握笔的手","一栋房子","一片树叶","一张桌子"],r:0,exp:"甲骨文「书」即「聿」：手执笔而书——写字的动作成字。"}}
+];
+
+/* quiz data: 全字库 30 题，随机抽 15 题 */
+function pickQuiz(){
+  var arr=D.map(function(d){return d.q;});
+  for(var i=arr.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=arr[i];arr[i]=arr[j];arr[j]=t;}
+  return arr.slice(0,15);
+}
+var QUIZ=pickQuiz();
+
+var VOLMAP={
+"日":"nature","月":"nature","山":"nature","水":"nature","木":"nature","人":"nature","火":"nature","云":"nature","鸟":"nature",
+"车":"artifact","舟":"artifact","田":"artifact","丝":"artifact","纸":"artifact","茶":"artifact","桥":"artifact","门":"artifact",
+"家":"ethics","休":"ethics","明":"ethics","信":"ethics","好":"ethics","安":"ethics","和":"ethics","仁":"ethics","友":"ethics","礼":"ethics",
+"龙":"spread","诗":"spread","书":"spread"
+};
+var VOLNAME={nature:"自然卷",artifact:"器物卷",ethics:"伦理卷",spread:"传播卷"};
+var VOLNAME_EN={nature:"Nature",artifact:"Artifacts",ethics:"Virtues",spread:"Legacy"};
+D.forEach(function(d){d.vol=VOLMAP[d.c]||"spread";});
+
+/* ============ i18n ============ */
+var lang="zh";
+var I18N={
+brand:{zh:"字里乾坤",en:"ZiLi QianKun"},brandSub:{zh:"AI 汉字文化解码智能体 · ZiLi QianKun",en:"AI Chinese-Character Culture Decoder"},
+nav1:{zh:"字盘",en:"Board"},nav2:{zh:"AI 实验室",en:"AI Lab"},nav3:{zh:"研学测验",en:"Quiz"},nav4:{zh:"关于作品",en:"About"},nav5:{zh:"国际生说字",en:"Voices"},
+nav6:{zh:"四卷长卷",en:"Four Scrolls"},
+v1:{zh:"国际生说字 · 我们在字里相遇",en:"Global Voices · Meeting in Characters"},
+v2:{zh:"团队中的来华留学生，讲述他们与汉字的第一次相遇（正式版将配实地采访视频）",en:"International teammates on their first encounters with characters (full version includes field interviews)"},
+heroTitle:{zh:"一个汉字，<em>一部文明史</em>。",en:"One character, <em>a civilization</em>."},
+heroSub:{zh:"从甲骨文的图画，到今天笔尖的字——每个汉字都封存着三千年的智慧密码。<b>字里乾坤</b>带你拆字观形、溯源故事、双语研学，让世界透过汉字读懂中国。",
+en:"From oracle-bone drawings to today's script, every character holds 3,000 years of coded wisdom. <b>ZiLi QianKun</b> decodes forms, traces stories, and bridges cultures through characters."},
+cta1:{zh:"开始解码",en:"Start Decoding"},cta2:{zh:"进入 AI 实验室",en:"Enter AI Lab"},
+st1:{zh:"精选汉字全解",en:"Characters"},st2:{zh:"千年字形演变",en:"Evolution Stages"},st3:{zh:"语种对照研学",en:"Languages"},st4:{zh:"文化分卷体系",en:"Cultural Volumes"},
+heroHint:{zh:"每 2 秒轮换 · 点击字盘任选汉字",en:"Rotating · click any card"},
+k1:{zh:"CHARACTER BOARD",en:"CHARACTER BOARD"},t1:{zh:"字盘 · 选一字，解千年",en:"Board · Pick one, decode millennia"},
+d1:{zh:"点击汉字卡片，或输入框中直接输入内置汉字，进入解码台",en:"Click a card or type one of the built-in characters"},
+qph:{zh:"输入一个汉字…",en:"Type a character…"},qbtn:{zh:"解码",en:"Decode"},
+tab1:{zh:"字形演变",en:"Evolution"},tab2:{zh:"造字解码",en:"Structure"},tab3:{zh:"文化故事",en:"Story"},tab4:{zh:"双语研学",en:"Bilingual"},
+speak:{zh:"🔊 朗读此字",en:"🔊 Pronounce"},
+k2:{zh:"AI LAB",en:"AI LAB"},t2:{zh:"AI 实验室 · 智能体演示",en:"AI Lab · Agent Demo"},
+d2:{zh:"演示原型内置数据驱动 · 正式版将接入千问大模型实现全字库实时生成",en:"Demo prototype · full version will connect to Tongyi models"},
+lab1:{zh:"拍照识字",en:"Photo-to-Character"},lab1d:{zh:"上传一张含汉字的照片（如街拍招牌、书法作品），智能体识别后自动进入解码流程。",en:"Upload a photo containing a character; the agent recognizes it and starts decoding."},
+up:{zh:"点击选择图片，模拟视觉识别",en:"Select an image to simulate vision recognition"},
+ocr1:{zh:"识别完成 · 置信度 96.4%",en:"Recognized · confidence 96.4%"},ocr2:{zh:"解码此字",en:"Decode it"},
+lab2:{zh:"汉字学问答",en:"Ask the Agent"},lab2d:{zh:"向研学智能体提问，例如「桥为什么是木字旁」「家的甲骨文是什么」。基于内置知识库应答。",en:"Ask questions like “why does 桥 contain wood?”"},
+bot1:{zh:"你好！我是汉字研学智能体，问问我吧：试试「休是什么造字法」或「讲讲桥的故事」",en:"Hi! I'm the character-study agent. Try “what type is 休?” or “tell me about 桥”."},
+send:{zh:"提问",en:"Ask"},
+lab3:{zh:"文创灵感",en:"Cultural-Creative Ideas"},lab3d:{zh:"选择一个字，生成印章、纹样等文创设计意象（正式版接入千问图像生成）。",en:"Pick a character to generate seal & pattern design concepts."},
+gen:{zh:"生成",en:"Generate"},
+k3:{zh:"QUIZ",en:"QUIZ"},t3:{zh:"研学测验 · 字里闯关",en:"Quiz · Through Characters"},
+d3:{zh:"15 题随机闯关，答对 12 题以上，获得「字里乾坤 · 小小汉字学家」称号",en:"15 random questions · score 12+ to earn the Little Sinologist badge"},
+ab1:{zh:"关于《字里乾坤》",en:"About ZiLi QianKun"},
+ab1d1:{zh:"作品以汉字为中华文化的「基因片段」，用 AI 智能体将「识字」升级为「读文明」：字形演变可视化、造字法结构化解码、双语文化叙事、HSK 分级研学，让中国学生与国际学生在同一个字里相遇。",
+en:"Treating each character as a gene of Chinese civilization, the work upgrades “character learning” into “civilization reading”: visualized evolution, structured formation analysis, bilingual storytelling and HSK-leveled study."},
+ab1d2:{zh:"设计理念源自「字里行间见乾坤」——一撇一捺皆有故事，一字一词皆可传播。适用于国际中文教育课堂、博物馆研学、中外文化交流活动三类场景。",en:"From classroom to museum to cross-cultural exchange — every stroke tells a story."},
+ab1d3:{zh:"团队：中外学生联合创作（来华留学生 × 中国学生跨学科组队），呼应「美美与共、天下大同」的跨文化共创理念。",en:"Team: international & Chinese students co-creating — civilizations meeting in one character."},
+ab2:{zh:"技术路径（千问生态）",en:"Tech Stack (Tongyi Ecosystem)"},
+tech1:{zh:"多模态识别：拍照 → 汉字检测与识别 → 解码流程",en:"Vision recognition pipeline"},
+tech2:{zh:"大模型智能体：字源知识问答 + 多语种讲解生成",en:"LLM agent for Q&A & narration"},
+tech3:{zh:"图像生成：字形演变插图、印章文创纹样",en:"Image generation for evolution art & seals"},
+tech4:{zh:"交互页面：字盘 / 解码台 / AI 实验室 / 研学测验",en:"Interactive page modules"},
+k4:{zh:"FOUR SCROLLS",en:"FOUR SCROLLS"},t4:{zh:"四卷长卷 · 字中有画",en:"Four Scrolls · Paintings in Characters"},
+d4:{zh:"三十个字摊开是四卷画轴：自然、器物、伦理、传播。点击画轴里的字，直接进入解码台",en:"Thirty characters, four scrolls: Nature, Artifacts, Virtues, Legacy. Click any character to decode it"},
+sc1v:{zh:"自然卷 · 天地有大美",en:"NATURE · Beauty in Heaven and Earth"},sc1h:{zh:"抬头看见的世界",en:"The World They Looked Up To See"},sc1p:{zh:"日月山水、云鸟木火——三千年前先民抬头所见，全画进了字里。这些象形字是汉字最古老的根。",en:"Sun, moon, mountain, water, cloud, bird, tree, fire — what the first scribes saw, they drew. These pictographs are the oldest roots of Chinese writing."},
+sc2v:{zh:"器物卷 · 器以载道",en:"ARTIFACTS · Meaning in Objects"},sc2h:{zh:"耕织营建的双手",en:"Hands That Farmed, Wove and Built"},sc2p:{zh:"虹桥、大车、茶碗、丝缕——农耕与工坊里的中国发明，被一笔一笔铸进了字形。",en:"Rainbow bridges, chariots, tea bowls, silk threads — Chinese ingenuity cast stroke by stroke into the glyphs."},
+sc3v:{zh:"伦理卷 · 一字一做人",en:"VIRTUES · Ethics in Strokes"},sc3h:{zh:"屋檐下的伦理世界",en:"The Moral World Under One Roof"},sc3p:{zh:"家与安、信与仁、礼与友——中国人把「如何做人」直接写进了字形，道德就是构造本身。",en:"Home, peace, trust, benevolence, ritual, friendship — being a good person is written into the structure itself."},
+sc4v:{zh:"传播卷 · 字行万里",en:"LEGACY · Characters on the Road"},sc4h:{zh:"从甲骨到世界的航路",en:"From Oracle Bones to the World"},sc4p:{zh:"龙、诗、书——汉字沿丝绸之路远行，tea 等读音至今活在百种语言里，此刻正随你继续上路。",en:"Dragon, poetry, books — characters traveled the Silk Road; “tea” still lives in a hundred languages, and keeps traveling with you."},
+scnote:{zh:"＊四卷场景插图为作者手绘 SVG 矢量绘制（AI 辅助构图）· 正式版将依主题逐卷校订",en:"* Scroll scenes hand-drawn as SVG by the authors (AI-assisted composition); to be refined per theme in the full version"}
+};
+function applyLang(){
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var k=el.getAttribute("data-i18n"); if(I18N[k]) el.innerHTML=I18N[k][lang];
+  });
+  document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
+    var k=el.getAttribute("data-i18n-ph"); if(I18N[k]) el.placeholder=I18N[k][lang];
+  });
+  document.getElementById("langBtn").textContent = lang==="zh"?"EN":"中";
+  if(cur){document.getElementById("dMean").textContent = lang==="zh"? cur.en+" · "+cur.type : cur.typeEn;}
+  var c=document.getElementById("chat");
+  c.children[0].innerHTML=I18N.bot1[lang];
+}
+function toggleLang(){lang=lang==="zh"?"en":"zh";applyLang();refreshGrid();}
+
+/* ============ render ============ */
+var grid=document.getElementById("charGrid");
+var curVol="all";
+D.forEach(function(d,i){
+  var c=document.createElement("div");c.className="card";c.setAttribute("data-vol",d.vol);c.onclick=function(){select(i);};
+  c.innerHTML='<div class="vol">'+VOLNAME[d.vol]+'</div><div class="ch">'+d.c+'</div><div class="py">'+d.py+'</div><div class="tp">'+d.type+'</div>';
+  grid.appendChild(c);
+});
+function setVol(btn){
+  curVol=btn.getAttribute("data-vol");
+  document.querySelectorAll(".volbtn").forEach(function(b){b.classList.toggle("on",b===btn);});
+  Array.prototype.forEach.call(grid.children,function(el,i){
+    el.style.display=(curVol==="all"||D[i].vol===curVol)?"":"none";
+  });
+}
+function refreshGrid(){
+  Array.prototype.forEach.call(grid.children,function(el,i){
+    el.querySelector(".tp").textContent=lang==="zh"?D[i].type:D[i].typeEn;
+    el.querySelector(".vol").textContent=lang==="zh"?VOLNAME[D[i].vol]:VOLNAME_EN[D[i].vol];
+  });
+}
+
+var cur=null,curTab="evo",heroIdx=0;
+function select(i){
+  cur=D[i];heroIdx=i;
+  Array.prototype.forEach.call(grid.children,function(el,j){el.classList.toggle("active",j===i);});
+  var dec=document.getElementById("decode");dec.style.display="block";
+  document.getElementById("bigChar").textContent=cur.c;
+  document.getElementById("bigChar").dataset.stamp=cur.type.charAt(0);
+  document.getElementById("dPy").textContent=cur.py+" · HSK "+cur.hsk;
+  document.getElementById("dMean").textContent=lang==="zh"?cur.en+" · "+cur.type:cur.typeEn;
+  renderTab();
+  var hc=document.getElementById("heroChar");hc.style.opacity=0;
+  setTimeout(function(){hc.textContent=cur.c;
+    document.getElementById("heroPy").textContent=cur.py+" · "+cur.en;hc.style.opacity=1;},200);
+  dec.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function searchChar(){
+  var v=document.getElementById("q").value.trim();
+  var i=-1;
+  for(var j=0;j<D.length;j++){if(D[j].c===v||(D[j].c==="门"&&v==="門")){i=j;break;}}
+  if(i>=0){select(i);}else{alert(lang==="zh"?"原型内置 30 个汉字，分自然/器物/伦理/传播四卷。可尝试：日月山水木人火云鸟车舟田丝纸茶桥门家休明信好安和仁友礼龙诗书":"This prototype includes 30 built-in characters across four volumes.");}
+}
+function selC(c){
+  for(var j=0;j<D.length;j++){
+    if(D[j].c===c){select(j);document.getElementById("zi").scrollIntoView({behavior:"smooth"});return;}
+  }
+}
+document.querySelectorAll(".tab").forEach(function(t){t.onclick=function(){
+  document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on");});
+  t.classList.add("on");curTab=t.getAttribute("data-tab");renderTab();
+};});
+function renderTab(){
+  var b=document.getElementById("tabBody");
+  if(curTab==="evo"){
+    var html='<div class="evo-line">';
+    cur.evo.forEach(function(e,i){
+      var glyph;
+      if(i===0 && IMG[cur.c]){
+        glyph='<img src="'+IMG[cur.c]+'" alt="甲骨文'+cur.c+'">';
+      }else if(e.svg){
+        glyph=SVG[e.svg];
+      }else if(e.big){
+        glyph='<span class="zi">'+cur.c+'</span>';
+      }else{
+        glyph='<span style="font-size:22px;color:var(--ink2);font-family:var(--sans)">↷</span>';
+      }
+      html+='<div class="evo'+(i===0?" cur":"")+'"><div class="stage">'+e.s+'</div><div class="glyph">'+glyph+'</div><div class="dsc">'+e.d+'</div></div>';
+    });
+    b.innerHTML=html+'</div>'+
+      (IMG[cur.c]?'<p class="hint" style="margin-top:2px">＊甲骨文字形插图为 AI 辅助生成之示意图 · 正式版将依文字学字源资料校订</p>':'');
+  }else if(curTab==="comp"){
+    var parts='';var delay=0;
+    cur.comp.forEach(function(p){
+      parts+='<div class="comp" style="border-color:'+p.col+';animation-delay:'+(delay)+'s"><div class="cz">'+p.c+'</div><div class="cd">'+p.d+'</div></div><div class="op">+</div>';
+      delay+=0.15;
+    });
+    b.innerHTML='<div class="comp-eq">'+parts+'<div class="op">=</div><div class="comp eq-res" style="animation-delay:'+delay+'s"><div class="cz">'+cur.c+'</div><div class="cd">'+cur.type+' · '+cur.py+'</div></div></div>'+
+      '<p class="hint" style="margin-top:8px">'+cur.typeEn+' — structure tells the story</p>';
+  }else if(curTab==="story"){
+    b.innerHTML='<div class="story">'+(lang==="zh"?cur.story:cur.storyEn)+'</div>'+
+      '<div class="idiom">'+(lang==="zh"?"字里成语：含「"+cur.c+"」的成语与诗句，是这个字在语言中的回声。":"Idioms containing this character echo its cultural life.")+'</div>';
+  }else{
+    b.innerHTML='<div class="biling">'+
+      '<div class="row zh"><span class="tag">中文</span><span class="txt">'+cur.ex+'<span class="hsklvl">HSK '+cur.hsk+'</span></span></div>'+
+      '<div class="row"><span class="tag">English</span><span class="txt" style="font-family:var(--sans)">'+cur.exEn+'</span></div>'+
+      '<div class="row"><span class="tag">Pinyin</span><span class="txt" style="font-family:var(--sans);color:var(--cinnabar)">'+cur.py+'</span></div></div>';
+  }
+}
+function speak(){
+  try{var u=new SpeechSynthesisUtterance(cur.c+"，"+cur.py);u.lang="zh-CN";speechSynthesis.speak(u);}
+  catch(e){alert("Speech not supported");}
+}
+/* hero rotation */
+setInterval(function(){
+  if(document.getElementById("decode").style.display==="block")return;
+  heroIdx=(heroIdx+1)%D.length;
+  var el=document.getElementById("heroChar");el.style.opacity=0;
+  setTimeout(function(){var d=D[heroIdx];el.textContent=d.c;
+    document.getElementById("heroPy").textContent=d.py+" · "+d.en;el.style.opacity=1;},350);
+},2000);
+
+/* ============ AI Lab ============ */
+function ocrDemo(inp){
+  var d=D[Math.floor(Math.random()*D.length)];
+  var lb=document.getElementById("upLabel");
+  lb.innerHTML='<span class="plus" style="color:var(--gold)">◌</span><span>'+(lang==="zh"?"识别中…":"Recognizing…")+'</span>';
+  setTimeout(function(){
+    lb.innerHTML='<span class="plus">＋</span><span data-i18n="up">'+I18N.up[lang]+'</span><input type="file" accept="image/*" hidden onchange="ocrDemo(this)">';
+    var r=document.getElementById("ocrRes");r.style.display="block";
+    document.getElementById("ocrChar").textContent=d.c;
+    document.getElementById("ocrPy").textContent=d.py+" · "+d.en;
+    r.dataset.idx=D.indexOf(d);
+  },900);
+}
+function jumpFromOcr(){select(+document.getElementById("ocrRes").dataset.idx);document.getElementById("zi").scrollIntoView({behavior:"smooth"});}
+
+function ask(){
+  var q=document.getElementById("chatQ").value.trim();if(!q)return;
+  var c=document.getElementById("chat");
+  c.insertAdjacentHTML("beforeend",'<div class="msg me">'+q.replace(/</g,"&lt;")+'</div>');
+  var lower=q.toLowerCase();
+  var hit=null;
+  for(var j=0;j<D.length;j++){if(q.indexOf(D[j].c)>=0||(D[j].c==="门"&&q.indexOf("門")>=0)){hit=D[j];break;}}
+  var topic = q.indexOf("造字")>=0||q.indexOf("怎么造")>=0||q.indexOf("为什么")>=0||lower.indexOf("why")>=0||lower.indexOf("how")>=0;
+  var ans;
+  if(hit){
+    if(topic){
+      var parts=hit.comp.map(function(p){return p.c+"（"+p.d.split(" · ").pop()+"）";}).join(" + ");
+      ans="「"+hit.c+"」是"+hit.type+"字："+parts+" ＝ "+hit.c+"。"+hit.evo[0].d+"。";
+    }else if(q.indexOf("故事")>=0||q.indexOf("讲")>=0||lower.indexOf("story")>=0){
+      ans="「"+hit.c+"」的故事："+(lang==="zh"?hit.story:hit.storyEn).slice(0,120)+"……";
+    }else if(q.indexOf("甲骨")>=0||q.indexOf("演变")>=0||lower.indexOf("evolve")>=0){
+      var ev=hit.evo.map(function(e){return e.s+"——"+e.d;}).join("；");
+      ans="「"+hit.c+"」的演变："+ev+"。";
+    }else if(q.indexOf("读")>=0||q.indexOf("拼音")>=0||lower.indexOf("pinyin")>=0){
+      ans="「"+hit.c+"」拼音 "+hit.py+"，意思是 "+hit.en+"。例句："+hit.ex;
+    }else{
+      ans="「"+hit.c+"」（"+hit.py+"）· "+hit.type+"字 · "+hit.en+"。想听造字法、字形演变还是文化故事？继续问我就好。";
+    }
+  }else{
+    ans=lang==="zh"?"这个问题超出原型知识库啦～正式版接入千问大模型后可以自由问答。目前内置 30 字，分自然/器物/伦理/传播四卷。试试问「茶是什么造字法」「讲讲丝的故事」？":"This is beyond the demo knowledge base — the full version connects to the Tongyi LLM. 30 characters across 4 volumes are built in.";
+  }
+  setTimeout(function(){c.insertAdjacentHTML("beforeend",'<div class="msg bot">'+ans+'</div>');},500);
+  document.getElementById("chatQ").value="";c.scrollTop=c.scrollHeight;
+}
+
+/* cre */
+var sel=document.getElementById("creSel");
+D.forEach(function(d,i){var o=document.createElement("option");o.value=i;o.textContent=d.c+" "+d.py;sel.appendChild(o);});
+function genCre(){
+  var g=document.getElementById("creGrid");g.innerHTML="";
+  var d=D[+sel.value];
+  var styles=["印章","圆形纹样","方形纹样","彩笺"];
+  styles.forEach(function(s,i){
+    var e=document.createElement("div");e.className="cre";e.textContent=d.c;
+    e.style.transform="rotate("+(i*7-10)+"deg)";
+    e.style.background=i===0?"#a63a2a":i===3?"#fdf3ec":"#fff";
+    e.style.color=i===0?"#fff":"#a63a2a";
+    if(i===1){e.style.borderRadius="50%";e.style.border="2px dashed var(--gold)";}
+    if(i===2){e.style.borderRadius="4px";e.style.border="3px double var(--cinnabar)";}
+    e.title=s;e.onclick=function(){select(+sel.value);};
+    g.appendChild(e);
+  });
+}
+
+/* quiz */
+var qi=0,score=0,answered=false;
+function renderQuiz(){
+  answered=false;
+  var b=document.getElementById("quizBox");
+  if(qi>=QUIZ.length){
+    var title=score>=12?"字里乾坤 · 小小汉字学家":"研学之旅 · 再接再厉";
+    b.innerHTML='<div class="q-done"><div class="score">'+score+' / '+QUIZ.length+'</div>'+
+      '<div style="font-size:20px;margin:10px 0">'+title+'</div>'+
+      '<div style="font-family:var(--sans);color:var(--ink2);font-size:14px">'+(lang==="zh"?"每一个字，都是一扇文明的门。":"Every character is a door to civilization.")+'</div>'+
+      '<button class="btn btn-primary" style="margin-top:20px" onclick="qi=0;score=0;QUIZ=pickQuiz();renderQuiz()">'+(lang==="zh"?"再来一轮":"Retry")+'</button></div>';
+    return;
+  }
+  var q=QUIZ[qi];
+  var opts=q.o.map(function(o,i){return '<button class="q-opt" onclick="ans('+i+',this)">'+o+'</button>';}).join("");
+  b.innerHTML='<div class="q-prog"><span>'+(lang==="zh"?"第 ":"Q ")+(qi+1)+" / "+QUIZ.length+'</span><span>✓ '+score+'</span></div>'+
+    '<div class="q-ask">'+q.a+'</div>'+opts+
+    '<div class="q-meta" id="qMeta"></div>'+
+    '<button class="q-next" id="qNext" onclick="qi++;renderQuiz()">'+(lang==="zh"?"下一题":"Next")+'</button>';
+}
+function ans(i,el){
+  if(answered)return;answered=true;
+  var q=QUIZ[qi];
+  var opts=document.querySelectorAll(".q-opt");
+  for(var j=0;j<opts.length;j++){if(j===q.r)opts[j].classList.add("right");}
+  if(i===q.r){score++;}else{el.classList.add("wrong");}
+  document.getElementById("qMeta").textContent=(i===q.r?"✓ ":"✗ ")+q.exp;
+  document.getElementById("qNext").style.display="inline-block";
+}
+renderQuiz();
+applyLang();refreshGrid();genCre();
+</script>
+</body>
+</html>
